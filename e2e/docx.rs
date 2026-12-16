@@ -22,3 +22,7 @@ docx_case!(ontario, "docx/ontario/input.docx");
 docx_case!(workbook, "docx/workbook/input.docx");
 docx_case!(wsu, "docx/wsu/input.docx");
 docx_case!(formatted_report, "docx/formatted-report/input.docx");
+docx_case!(method_digital, "docx/method-digital/input.docx");
+docx_case!(method_reading, "docx/method-reading/input.docx");
+docx_case!(method_plants, "docx/method-plants/input.docx");
+docx_case!(method_sorting, "docx/method-sorting/input.docx");
