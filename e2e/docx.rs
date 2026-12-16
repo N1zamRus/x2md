@@ -26,3 +26,4 @@ docx_case!(method_digital, "docx/method-digital/input.docx");
 docx_case!(method_reading, "docx/method-reading/input.docx");
 docx_case!(method_plants, "docx/method-plants/input.docx");
 docx_case!(method_sorting, "docx/method-sorting/input.docx");
+docx_case!(russian_english, "docx/russian-english/input.docx");
