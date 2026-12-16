@@ -97,26 +97,21 @@ A note about the report¹
 
 ## Combined and empty cells
 
-<table>
-  <tr><th>Category</th><th colspan="2">Quarterly results</th></tr>
-  <tr><th>Product</th><th>Q1</th><th>Q2</th></tr>
-  <tr><td>Books</td><td>120</td><td>150</td></tr>
-  <tr><td>Tools</td><td></td><td>80</td></tr>
-</table>
+| Category | Quarterly results | Quarterly results |
+| --- | --- | --- |
+| Product | Q1 | Q2 |
+| Books | 120 | 150 |
+| Tools |  | 80 |
 
 ## Two-column section
 
-<table>
-  <tr>
-    <td>Left column begins here.<br>Read this column first.<br>The final left sentence.</td>
-    <td>Right column begins here.<br>Read this column second.<br>The final right sentence.</td>
-  </tr>
-</table>
+|  |  |
+| --- | --- |
+| Left column begins here. Read this column first. The final left sentence. | Right column begins here. Read this column second. The final right sentence. |
 
 # Table with merged cells
 
-<table>
-  <tr><th rowspan="2">Team</th><th colspan="2">Quarterly results</th></tr>
-  <tr><th>Q1</th><th>Q2</th></tr>
-  <tr><td>Sales</td><td>120</td><td>150</td></tr>
-</table>
+| Team | Quarterly results | Quarterly results |
+| --- | --- | --- |
+| Team | Q1 | Q2 |
+| Sales | 120 | 150 |
