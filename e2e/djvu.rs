@@ -87,3 +87,8 @@ fn russian_layout() {
 fn russian_mixed_hybrid() {
     assert_golden("djvu/russian-mixed-hybrid/input.djvu", FileFormat::Djvu);
 }
+
+#[test]
+fn russian_english() {
+    assert_golden("djvu/russian-english/input.djvu", FileFormat::Djvu);
+}
