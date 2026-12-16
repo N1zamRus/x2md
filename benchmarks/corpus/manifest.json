@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "description": "Synthetic observatory reports",
+  "cases": [
+    {
+      "id": "report-small-csv",
+      "file": "report-small.csv",
+      "format": "csv",
+      "sections": 1,
+      "bytes": 55,
+      "sha256": "69cb1964935b6eb212124d56a11d6cf9783ea67ec72142e742a9cb375135205b",
+      "reference": "report-small.csv",
+      "structure_checks": {
+        "table": [
+          "Record",
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-small-docx",
+      "file": "report-small.docx",
+      "format": "docx",
+      "sections": 1,
+      "bytes": 36990,
+      "sha256": "dc6c65e51362e65695f1853cd94651a47591ee26dab43e0c7425795186b5205e",
+      "reference": "reference-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      }
+    },
+    {
+      "id": "report-small-epub",
+      "file": "report-small.epub",
+      "format": "epub",
+      "sections": 1,
+      "bytes": 1529,
+      "sha256": "71cbd05fbd14a0155a9886cb8a5670273b424c81f64c1adcff8e3e58ad651b4c",
+      "reference": "report-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-small-html",
+      "file": "report-small.html",
+      "format": "html",
+      "sections": 1,
+      "bytes": 549,
+      "sha256": "40da925c735fb6ef78e99bcff93a41fe034598b1ab5a403b5cb47b6895905bb9",
+      "reference": "reference-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      }
+    },
+    {
+      "id": "report-small-pdf",
+      "file": "report-small.pdf",
+      "format": "pdf",
+      "sections": 1,
+      "bytes": 1756,
+      "sha256": "888aff55bb4e040bb9601ecacf0005e4fe770b30c9388c1dd3c8fabc23cab631",
+      "reference": "report-small.txt",
+      "structure_checks": {}
+    },
+    {
+      "id": "report-small-pptx",
+      "file": "report-small.pptx",
+      "format": "pptx",
+      "sections": 1,
+      "bytes": 28730,
+      "sha256": "45c2e17b51ec78012d42eb5351d3bde1e54370e3adadc32190a89aa43822882e",
+      "reference": "report-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-small-txt",
+      "file": "report-small.txt",
+      "format": "txt",
+      "sections": 1,
+      "bytes": 221,
+      "sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "reference": "report-small.txt",
+      "structure_checks": {}
+    },
+    {
+      "id": "report-medium-csv",
+      "file": "report-medium.csv",
+      "format": "csv",
+      "sections": 25,
+      "bytes": 823,
+      "sha256": "abd22ee66c7d6e9a39cc38ad5b2b4624ef29bff0af0057072d878d2fbb1fba8a",
+      "reference": "report-medium.csv",
+      "structure_checks": {
+        "table": [
+          "Record",
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-medium-docx",
+      "file": "report-medium.docx",
+      "format": "docx",
+      "sections": 25,
+      "bytes": 37512,
+      "sha256": "e402f3cd38c1c3bcf7721a98ed2ec27c4516de932da7a77311166021245b32b4",
+      "reference": "reference-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      }
+    },
+    {
+      "id": "report-medium-epub",
+      "file": "report-medium.epub",
+      "format": "epub",
+      "sections": 25,
+      "bytes": 12231,
+      "sha256": "9cf8bdd0739e8b703b92efff4cc7eb3528e826902f265a7637dd430670761275",
+      "reference": "report-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-medium-html",
+      "file": "report-medium.html",
+      "format": "html",
+      "sections": 25,
+      "bytes": 9261,
+      "sha256": "6c3cdfb3050339afd6aee5634f9302eb95ec313317e4725cba5f14fa999be44a",
+      "reference": "reference-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      }
+    },
+    {
+      "id": "report-medium-pdf",
+      "file": "report-medium.pdf",
+      "format": "pdf",
+      "sections": 25,
+      "bytes": 18301,
+      "sha256": "3cc95bee8882f747b7c9d95af848f67e5fee267868262b9ef24511875e61f953",
+      "reference": "report-medium.txt",
+      "structure_checks": {}
+    },
+    {
+      "id": "report-medium-pptx",
+      "file": "report-medium.pptx",
+      "format": "pptx",
+      "sections": 25,
+      "bytes": 60501,
+      "sha256": "5f283f660b08cb8667039caa0cd7849e05a8e1eac3e0e4b345965c6cf9b74ff9",
+      "reference": "report-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-medium-txt",
+      "file": "report-medium.txt",
+      "format": "txt",
+      "sections": 25,
+      "bytes": 5549,
+      "sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "reference": "report-medium.txt",
+      "structure_checks": {}
+    },
+    {
+      "id": "report-large-csv",
+      "file": "report-large.csv",
+      "format": "csv",
+      "sections": 100,
+      "bytes": 3223,
+      "sha256": "b8b66a0db264e3f2a01262330f4623fa0ec08218232613e9274fcaf3579f3c7e",
+      "reference": "report-large.csv",
+      "structure_checks": {
+        "table": [
+          "Record",
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-large-docx",
+      "file": "report-large.docx",
+      "format": "docx",
+      "sections": 100,
+      "bytes": 38871,
+      "sha256": "ca5f82e27cec9947130067df0ab06939cda90f6d686fe09030157caaa470f581",
+      "reference": "reference-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      }
+    },
+    {
+      "id": "report-large-epub",
+      "file": "report-large.epub",
+      "format": "epub",
+      "sections": 100,
+      "bytes": 45531,
+      "sha256": "1660028a3c05de700699784542636c0df0195901feb7cfe16467f172467315db",
+      "reference": "report-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-large-html",
+      "file": "report-large.html",
+      "format": "html",
+      "sections": 100,
+      "bytes": 36486,
+      "sha256": "b8e8a64e784aa80ec9e53c79dfa1850a740cce2f0a509f7cf388a46f1dc090bb",
+      "reference": "reference-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      }
+    },
+    {
+      "id": "report-large-pdf",
+      "file": "report-large.pdf",
+      "format": "pdf",
+      "sections": 100,
+      "bytes": 70319,
+      "sha256": "fc9a7ad356b69a3f5d94ee48318e81031049378e401669c234e66f3b3307d373",
+      "reference": "report-large.txt",
+      "structure_checks": {}
+    },
+    {
+      "id": "report-large-pptx",
+      "file": "report-large.pptx",
+      "format": "pptx",
+      "sections": 100,
+      "bytes": 159762,
+      "sha256": "738dae1d11e9bba1271bdd219f0e812dd720ba7f65f75bf5bfbcf2d11cdac6ff",
+      "reference": "report-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      }
+    },
+    {
+      "id": "report-large-txt",
+      "file": "report-large.txt",
+      "format": "txt",
+      "sections": 100,
+      "bytes": 22199,
+      "sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "reference": "report-large.txt",
+      "structure_checks": {}
+    }
+  ]
+}

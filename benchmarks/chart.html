@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>x2md / MarkItDown benchmark</title>
+  <style>
+    body { font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground, #242424); }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    select { font: inherit; color: inherit; background: var(--secondary, #f3f4f6);
+      border: 1px solid var(--border, #bfc6ce); border-radius: var(--radius, 6px); padding: 6px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 0; font-size: 13px; }
+    .key { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
+    .x { background: var(--chart-1, #2563eb); }
+    .m { background: var(--chart-2, #d97706); }
+    svg { width: 100%; height: 440px; display: block; overflow: visible; }
+    svg text { fill: var(--foreground, #242424); font-family: var(--font-mono, monospace); }
+    .grid { stroke: var(--border, #d4d7dc); stroke-dasharray: 2 4; }
+    .xbar { fill: var(--chart-1, #2563eb); }
+    .mbar { fill: var(--chart-2, #d97706); }
+    .note { color: var(--muted-foreground, #687282); font-size: 12px; line-height: 1.5; }
+    .table { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--border, #d4d7dc); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <label>Size <select id="size"><option value="large">Large (100)</option>
+      <option value="medium">Medium (25)</option><option value="small">Small (1)</option></select></label>
+    <label>Measure <select id="metric"><option value="warm_median_ms">Warm conversion, ms</option>
+      <option value="startup_to_first_median_ms">First result, ms</option>
+      <option value="peak_worker_rss_median_mib">Peak worker RSS, MiB</option></select></label>
+    <label><input id="log" type="checkbox" checked> Log scale</label>
+  </div>
+  <div class="legend"><span><i class="key x"></i>x2md <span id="x-version"></span></span>
+    <span><i class="key m"></i>MarkItDown <span id="m-version"></span></span></div>
+  <svg id="plot" viewBox="0 0 700 440" role="img" aria-label="Converter comparison"></svg>
+  <div class="table"><table><thead><tr><th>Format</th><th>x2md</th><th>MarkItDown</th>
+    <th>MarkItDown / x2md</th></tr></thead><tbody id="values"></tbody></table></div>
+  <p class="note" id="host"></p>
+  <p class="note">Lower is better. <span id="sampling"></span>
+    First result includes interpreter startup and imports; OS caches are retained.
+    Peak RSS includes the interpreter, imports and repeated conversions.
+    Synthetic English documents; seven formats, three sizes. These results do not cover OCR
+    or complex real-world layouts. See report.md and results.json for content checks and raw evidence.</p>
+  <script id="data" type="application/json">__RESULTS_JSON__</script>
+  <script>
+    const data = JSON.parse(document.getElementById('data').textContent);
+    const ns = 'http://www.w3.org/2000/svg';
+    const element = (tag, attrs, text) => {
+      const el = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      if (text !== undefined) el.textContent = text;
+      return el;
+    };
+    const fmt = value => value == null ? 'n/a' : value.toFixed(3);
+    document.getElementById('x-version').textContent = data.environment.versions.x2md;
+    document.getElementById('m-version').textContent = data.environment.versions.markitdown;
+    document.getElementById('host').textContent = data.environment.created_at.split('T')[0]
+      + ' · ' + data.environment.cpu + ' · Python ' + data.environment.python.split(' ')[0];
+    document.getElementById('sampling').textContent = 'Medians of ' + data.environment.settings.samples
+      + ' independent workers, ' + data.environment.settings.iterations + ' timed repeats each.';
+    const sizes = document.getElementById('size');
+    Array.from(sizes.options).forEach(option => {
+      option.disabled = !data.cases.some(row => row.id.includes('-' + option.value + '-'));
+    });
+    sizes.value = Array.from(sizes.options).find(option => !option.disabled)?.value || 'large';
+    function draw() {
+      const metric = document.getElementById('metric').value;
+      const size = document.getElementById('size').value;
+      const log = document.getElementById('log').checked;
+      const rows = data.cases.filter(row => row.id.includes('-' + size + '-'));
+      const measurement = engine => engine.status === 'success' ? engine[metric] : null;
+      const values = rows.flatMap(row => ['x2md', 'markitdown'].map(e => measurement(row.engines[e])))
+        .filter(value => value != null && value > 0);
+      const plot = document.getElementById('plot');
+      plot.replaceChildren();
+      const tbody = document.getElementById('values');
+      tbody.replaceChildren();
+      rows.forEach(row => {
+        const a = measurement(row.engines.x2md), b = measurement(row.engines.markitdown);
+        const label = engine => engine.status === 'success' ? fmt(measurement(engine)) : engine.status;
+        const tr = document.createElement('tr');
+        [row.format.toUpperCase(), label(row.engines.x2md), label(row.engines.markitdown),
+          a && b ? (b/a).toFixed(2) + '×' : 'n/a']
+          .forEach(value => {const td = document.createElement('td'); td.textContent = value; tr.append(td);});
+        tbody.append(tr);
+      });
+      if (!values.length) {
+        plot.append(element('text', {x:20, y:40, 'font-size':14}, 'No measurements for this selection.'));
+        return;
+      }
+      const lo = log ? Math.pow(10, Math.floor(Math.log10(Math.min(...values)))) : 0;
+      const hi = log ? Math.pow(10, Math.ceil(Math.log10(Math.max(...values)))) : Math.max(...values) * 1.1;
+      const canvasWidth = Math.max(300, plot.getBoundingClientRect().width);
+      plot.setAttribute('viewBox', '0 0 ' + canvasWidth + ' 440');
+      const left = 64, width = canvasWidth - left - 72;
+      const x = value => left + width * (log
+        ? (Math.log10(value) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))
+        : value / hi);
+      const ticks = log
+        ? Array.from({length: Math.round(Math.log10(hi / lo)) + 1}, (_, i) => lo * Math.pow(10, i))
+        : Array.from({length: 5}, (_, i) => hi * i / 4);
+      ticks.forEach(tick => {
+        plot.append(element('line', {x1:x(tick), x2:x(tick), y1:12, y2:400, class:'grid'}));
+        plot.append(element('text', {x:x(tick), y:422, 'text-anchor':'middle', 'font-size':11},
+          Number(tick.toPrecision(3)).toString()));
+      });
+      rows.forEach((row, i) => {
+        const top = 20 + i * 54;
+        plot.append(element('text', {x:0, y:top + 20, 'font-size':12}, row.format.toUpperCase()));
+        ['x2md', 'markitdown'].forEach((engine, j) => {
+          const value = measurement(row.engines[engine]);
+          if (value == null) return;
+          const bar = element('rect', {x:left, y:top + j * 18, width:Math.max(1, x(value) - left),
+            height:13, rx:2, class:engine === 'x2md' ? 'xbar' : 'mbar'});
+          bar.append(element('title', {}, engine + ': ' + fmt(value)));
+          plot.append(bar);
+          plot.append(element('text', {x:x(value) + 5, y:top + j * 18 + 11, 'font-size':10}, fmt(value)));
+        });
+      });
+    }
+    ['size', 'metric', 'log'].forEach(id => document.getElementById(id).addEventListener('change', draw));
+    window.addEventListener('resize', draw);
+    draw();
+  </script>
+</body>
+</html>

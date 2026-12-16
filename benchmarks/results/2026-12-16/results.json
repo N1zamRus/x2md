@@ -1,0 +1,5524 @@
+{
+  "schema": 1,
+  "environment": {
+    "created_at": "2026-12-16T07:57:13.721691+00:00",
+    "python": "3.13.14 (main, Jul 18 2026, 17:02:37) [Clang 22.1.3 ]",
+    "platform": "Linux-7.3.8-zen1-1-zen-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "cpu": "AMD Ryzen 5 5500U with Radeon Graphics",
+    "logical_cpus": 12,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "system_before": {
+      "load_average": [
+        1.3515625,
+        1.29345703125,
+        1.22216796875
+      ],
+      "memory_bytes": {
+        "MemTotal": 16040157184,
+        "MemAvailable": 5796708352,
+        "SwapTotal": 4294963200,
+        "SwapFree": 2262413312
+      }
+    },
+    "thread_environment": {},
+    "git_commit": "485e4eb94c2acc95bd07821786aa901eec7aa47d",
+    "git_status": "M ../.gitattributes\n M ../README.md\n?? ./",
+    "uv": "uv 0.13.15 (4beab0863 2026-12-12 x86_64-unknown-linux-gnu)",
+    "versions": {
+      "beautifulsoup4": "4.15.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cobble": "0.1.4",
+      "cryptography": "51.0.1",
+      "defusedxml": "0.7.1",
+      "flatbuffers": "26.12.11",
+      "idna": "3.22",
+      "lxml": "6.2.1",
+      "magika": "1.0.3",
+      "mammoth": "1.13.1",
+      "markdown-it-py": "4.0.0",
+      "markdownify": "1.2.4",
+      "markitdown": "0.1.10",
+      "mdurl": "0.1.2",
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "packaging": "26.4",
+      "pdfminer.six": "20260107",
+      "pdfplumber": "0.11.11",
+      "pillow": "13.0.0",
+      "protobuf": "7.37.0",
+      "pycparser": "3.12",
+      "pypdfium2": "5.15.2",
+      "python-pptx": "1.0.2",
+      "requests": "2.34.2",
+      "ruff": "0.17.7",
+      "soupsieve": "4.1.5",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.1",
+      "x2md": "0.1.4",
+      "xlsxwriter": "3.3.6"
+    },
+    "source_sha256": {
+      "run.py": "0283fb9d0261fa7214fe9ed76bf295b2bcaa9af5d9daca0d5d8de0e47e3a9a5f",
+      "generate_corpus.py": "f2b4ac5de5a55d20d3a53ad5b9018925e1826cbfd6c5c2b2861f53045dc7644d",
+      "chart.html": "03a846493b141be9d042a5616b04ca6ae9300e4aeef8272887556b96d38ba8b2",
+      "pyproject.toml": "a7ccdfe1892d78c49e0733524c0c84bbb0aa834d19e343641065af88b5640ce5",
+      ".python-version": "f8faecf2505680716c6279bf2cdec3d5a5ba2ba852f0d7df45d51ac1ce8d9ade",
+      "uv.lock": "36b62159b72b1a0a831ff8638deceef0220df3408b8f65e63ac03a6f436da368",
+      "corpus/manifest.json": "8d4205f1ac10047b1ec94215e542d8e3a62d7f0b705fd78c5a6ccf9b7b5ba113"
+    },
+    "reference_sha256": {
+      "reference-large.txt": "99bbb56f19d47b1cb69effb9a6e964e4f26bafb5823ebf91444580c60717c376",
+      "reference-medium.txt": "287d5dd36ae49af40d25595b5e6738c11476d4e3d5299976f8b1054c02545cc0",
+      "reference-small.txt": "cae537c7265cbd2d8daa8498513464f27eaf8854735b562aaa8ea50ad1965100",
+      "report-large.txt": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "report-medium.txt": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "report-small.txt": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828"
+    },
+    "settings": {
+      "samples": 3,
+      "iterations": 5,
+      "warmups": 1,
+      "seed": 20261215,
+      "timeout_seconds": 180,
+      "formats": [
+        "csv",
+        "docx",
+        "epub",
+        "html",
+        "pdf",
+        "pptx",
+        "txt"
+      ],
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "pythonhashseed": "0",
+      "ocr": "off",
+      "plugins": false,
+      "input": "file path",
+      "workers": "sequential, fresh process per engine/case/sample"
+    },
+    "system_after": {
+      "load_average": [
+        5.75390625,
+        2.80419921875,
+        1.76904296875
+      ],
+      "memory_bytes": {
+        "MemTotal": 16040157184,
+        "MemAvailable": 5606592512,
+        "SwapTotal": 4294963200,
+        "SwapFree": 2262564864
+      }
+    },
+    "completed_at": "2026-12-16T07:58:51.872191+00:00"
+  },
+  "cases": [
+    {
+      "id": "report-small-csv",
+      "file": "report-small.csv",
+      "format": "csv",
+      "sections": 1,
+      "bytes": 55,
+      "sha256": "69cb1964935b6eb212124d56a11d6cf9783ea67ec72142e742a9cb375135205b",
+      "reference": "report-small.csv",
+      "structure_checks": {
+        "table": [
+          "Record",
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.025893,
+          "warm_worker_medians_ms": [
+            0.025003,
+            0.02835,
+            0.025893
+          ],
+          "warm_min_ms": 0.024231,
+          "warm_max_ms": 0.033649,
+          "startup_to_first_median_ms": 57.00111,
+          "first_conversion_median_ms": 0.15116,
+          "peak_worker_rss_median_mib": 28.1640625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "table": true
+            }
+          },
+          "output": "outputs/report-small-csv-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 5.275509,
+          "warm_worker_medians_ms": [
+            5.535131,
+            5.275509,
+            5.133763
+          ],
+          "warm_min_ms": 5.075445,
+          "warm_max_ms": 8.768305,
+          "startup_to_first_median_ms": 439.793881,
+          "first_conversion_median_ms": 10.094878,
+          "peak_worker_rss_median_mib": 116.12109375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "table": true
+            }
+          },
+          "output": "outputs/report-small-csv-markitdown-0.md"
+        }
+      }
+    },
+    {
+      "id": "report-small-docx",
+      "file": "report-small.docx",
+      "format": "docx",
+      "sections": 1,
+      "bytes": 36990,
+      "sha256": "dc6c65e51362e65695f1853cd94651a47591ee26dab43e0c7425795186b5205e",
+      "reference": "reference-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 3.608098,
+          "warm_worker_medians_ms": [
+            6.650564,
+            3.391959,
+            3.608098
+          ],
+          "warm_min_ms": 3.324587,
+          "warm_max_ms": 7.0634,
+          "startup_to_first_median_ms": 69.19917,
+          "first_conversion_median_ms": 4.602519,
+          "peak_worker_rss_median_mib": 30.7421875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-small-docx-x2md-2.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 193.516309,
+          "warm_worker_medians_ms": [
+            156.867936,
+            193.516309,
+            201.609579
+          ],
+          "warm_min_ms": 151.58953,
+          "warm_max_ms": 289.687998,
+          "startup_to_first_median_ms": 635.395925,
+          "first_conversion_median_ms": 177.795142,
+          "peak_worker_rss_median_mib": 145.27734375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-small-docx-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-small-epub",
+      "file": "report-small.epub",
+      "format": "epub",
+      "sections": 1,
+      "bytes": 1529,
+      "sha256": "71cbd05fbd14a0155a9886cb8a5670273b424c81f64c1adcff8e3e58ad651b4c",
+      "reference": "report-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.089527,
+          "warm_worker_medians_ms": [
+            0.09537,
+            0.089527,
+            0.087601
+          ],
+          "warm_min_ms": 0.083854,
+          "warm_max_ms": 0.120542,
+          "startup_to_first_median_ms": 60.152994,
+          "first_conversion_median_ms": 0.495404,
+          "peak_worker_rss_median_mib": 29.08984375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-small-epub-x2md-2.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 8.622478,
+          "warm_worker_medians_ms": [
+            8.622478,
+            8.100131,
+            10.65043
+          ],
+          "warm_min_ms": 7.540569,
+          "warm_max_ms": 13.577734,
+          "startup_to_first_median_ms": 463.165876,
+          "first_conversion_median_ms": 17.747206,
+          "peak_worker_rss_median_mib": 116.6484375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-small-epub-markitdown-1.md"
+        }
+      }
+    },
+    {
+      "id": "report-small-html",
+      "file": "report-small.html",
+      "format": "html",
+      "sections": 1,
+      "bytes": 549,
+      "sha256": "40da925c735fb6ef78e99bcff93a41fe034598b1ab5a403b5cb47b6895905bb9",
+      "reference": "reference-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.038802,
+          "warm_worker_medians_ms": [
+            0.038802,
+            0.038791,
+            0.039462
+          ],
+          "warm_min_ms": 0.037329,
+          "warm_max_ms": 0.044322,
+          "startup_to_first_median_ms": 56.043795,
+          "first_conversion_median_ms": 0.299144,
+          "peak_worker_rss_median_mib": 28.1640625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-small-html-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 8.096309,
+          "warm_worker_medians_ms": [
+            9.112866,
+            8.013947,
+            8.096309
+          ],
+          "warm_min_ms": 7.074571,
+          "warm_max_ms": 10.287249,
+          "startup_to_first_median_ms": 471.414175,
+          "first_conversion_median_ms": 12.243474,
+          "peak_worker_rss_median_mib": 116.22265625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-small-html-markitdown-1.md"
+        }
+      }
+    },
+    {
+      "id": "report-small-pdf",
+      "file": "report-small.pdf",
+      "format": "pdf",
+      "sections": 1,
+      "bytes": 1756,
+      "sha256": "888aff55bb4e040bb9601ecacf0005e4fe770b30c9388c1dd3c8fabc23cab631",
+      "reference": "report-small.txt",
+      "structure_checks": {},
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.603671,
+          "warm_worker_medians_ms": [
+            0.845074,
+            0.599265,
+            0.603671
+          ],
+          "warm_min_ms": 0.580634,
+          "warm_max_ms": 1.106423,
+          "startup_to_first_median_ms": 62.826247,
+          "first_conversion_median_ms": 3.87739,
+          "peak_worker_rss_median_mib": 35.08203125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-small-pdf-x2md-1.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 17.976701,
+          "warm_worker_medians_ms": [
+            17.976701,
+            16.641992,
+            19.255014
+          ],
+          "warm_min_ms": 15.968574,
+          "warm_max_ms": 29.846026,
+          "startup_to_first_median_ms": 441.937553,
+          "first_conversion_median_ms": 21.4165,
+          "peak_worker_rss_median_mib": 116.6796875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-small-pdf-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-small-pptx",
+      "file": "report-small.pptx",
+      "format": "pptx",
+      "sections": 1,
+      "bytes": 28730,
+      "sha256": "45c2e17b51ec78012d42eb5351d3bde1e54370e3adadc32190a89aa43822882e",
+      "reference": "report-small.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.160932,
+          "warm_worker_medians_ms": [
+            0.286539,
+            0.152577,
+            0.160932
+          ],
+          "warm_min_ms": 0.140663,
+          "warm_max_ms": 0.329901,
+          "startup_to_first_median_ms": 60.166951,
+          "first_conversion_median_ms": 0.478227,
+          "peak_worker_rss_median_mib": 28.71875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-small-pptx-x2md-2.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 23.381879,
+          "warm_worker_medians_ms": [
+            14.847819,
+            33.331087,
+            23.381879
+          ],
+          "warm_min_ms": 14.402715,
+          "warm_max_ms": 40.881316,
+          "startup_to_first_median_ms": 464.532437,
+          "first_conversion_median_ms": 23.652709,
+          "peak_worker_rss_median_mib": 117.0703125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-small-pptx-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-small-txt",
+      "file": "report-small.txt",
+      "format": "txt",
+      "sections": 1,
+      "bytes": 221,
+      "sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "reference": "report-small.txt",
+      "structure_checks": {},
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.008719,
+          "warm_worker_medians_ms": [
+            0.008678,
+            0.008719,
+            0.008868
+          ],
+          "warm_min_ms": 0.007847,
+          "warm_max_ms": 0.011504,
+          "startup_to_first_median_ms": 56.620225,
+          "first_conversion_median_ms": 0.118013,
+          "peak_worker_rss_median_mib": 28.2890625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-small-txt-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 6.682263,
+          "warm_worker_medians_ms": [
+            5.998086,
+            7.179875,
+            6.682263
+          ],
+          "warm_min_ms": 5.000924,
+          "warm_max_ms": 12.204406,
+          "startup_to_first_median_ms": 443.114381,
+          "first_conversion_median_ms": 10.806202,
+          "peak_worker_rss_median_mib": 116.3359375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 1,
+            "markers_expected": 1,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-small-txt-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-medium-csv",
+      "file": "report-medium.csv",
+      "format": "csv",
+      "sections": 25,
+      "bytes": 823,
+      "sha256": "abd22ee66c7d6e9a39cc38ad5b2b4624ef29bff0af0057072d878d2fbb1fba8a",
+      "reference": "report-medium.csv",
+      "structure_checks": {
+        "table": [
+          "Record",
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.035574,
+          "warm_worker_medians_ms": [
+            0.035985,
+            0.035574,
+            0.032527
+          ],
+          "warm_min_ms": 0.031175,
+          "warm_max_ms": 0.041847,
+          "startup_to_first_median_ms": 60.286937,
+          "first_conversion_median_ms": 0.138188,
+          "peak_worker_rss_median_mib": 28.6640625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "table": true
+            }
+          },
+          "output": "outputs/report-medium-csv-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 6.253779,
+          "warm_worker_medians_ms": [
+            6.253779,
+            5.843084,
+            9.945608
+          ],
+          "warm_min_ms": 5.363934,
+          "warm_max_ms": 15.968805,
+          "startup_to_first_median_ms": 454.156729,
+          "first_conversion_median_ms": 10.037582,
+          "peak_worker_rss_median_mib": 116.36328125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "table": true
+            }
+          },
+          "output": "outputs/report-medium-csv-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-medium-docx",
+      "file": "report-medium.docx",
+      "format": "docx",
+      "sections": 25,
+      "bytes": 37512,
+      "sha256": "e402f3cd38c1c3bcf7721a98ed2ec27c4516de932da7a77311166021245b32b4",
+      "reference": "reference-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 3.706244,
+          "warm_worker_medians_ms": [
+            3.535924,
+            3.937777,
+            3.706244
+          ],
+          "warm_min_ms": 3.514288,
+          "warm_max_ms": 3.962308,
+          "startup_to_first_median_ms": 60.162216,
+          "first_conversion_median_ms": 4.278908,
+          "peak_worker_rss_median_mib": 31.01171875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-medium-docx-x2md-1.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 300.669181,
+          "warm_worker_medians_ms": [
+            283.549331,
+            309.103148,
+            300.669181
+          ],
+          "warm_min_ms": 218.553685,
+          "warm_max_ms": 411.650641,
+          "startup_to_first_median_ms": 664.347457,
+          "first_conversion_median_ms": 250.246956,
+          "peak_worker_rss_median_mib": 147.17578125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-medium-docx-markitdown-1.md"
+        }
+      }
+    },
+    {
+      "id": "report-medium-epub",
+      "file": "report-medium.epub",
+      "format": "epub",
+      "sections": 25,
+      "bytes": 12231,
+      "sha256": "9cf8bdd0739e8b703b92efff4cc7eb3528e826902f265a7637dd430670761275",
+      "reference": "report-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.901094,
+          "warm_worker_medians_ms": [
+            0.901094,
+            1.208819,
+            0.891178
+          ],
+          "warm_min_ms": 0.876918,
+          "warm_max_ms": 1.467699,
+          "startup_to_first_median_ms": 55.37805,
+          "first_conversion_median_ms": 1.268822,
+          "peak_worker_rss_median_mib": 29.08203125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-medium-epub-x2md-1.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 48.457976,
+          "warm_worker_medians_ms": [
+            48.428685,
+            48.457976,
+            56.224143
+          ],
+          "warm_min_ms": 47.269707,
+          "warm_max_ms": 75.454199,
+          "startup_to_first_median_ms": 490.579659,
+          "first_conversion_median_ms": 55.837876,
+          "peak_worker_rss_median_mib": 117.8203125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-medium-epub-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-medium-html",
+      "file": "report-medium.html",
+      "format": "html",
+      "sections": 25,
+      "bytes": 9261,
+      "sha256": "6c3cdfb3050339afd6aee5634f9302eb95ec313317e4725cba5f14fa999be44a",
+      "reference": "reference-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.393225,
+          "warm_worker_medians_ms": [
+            0.393225,
+            0.389576,
+            0.40037
+          ],
+          "warm_min_ms": 0.377322,
+          "warm_max_ms": 0.414228,
+          "startup_to_first_median_ms": 57.869655,
+          "first_conversion_median_ms": 0.672151,
+          "peak_worker_rss_median_mib": 28.2890625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-medium-html-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 32.422695,
+          "warm_worker_medians_ms": [
+            30.237396,
+            43.091271,
+            32.422695
+          ],
+          "warm_min_ms": 29.909667,
+          "warm_max_ms": 55.954936,
+          "startup_to_first_median_ms": 476.311353,
+          "first_conversion_median_ms": 36.25138,
+          "peak_worker_rss_median_mib": 117.90625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-medium-html-markitdown-0.md"
+        }
+      }
+    },
+    {
+      "id": "report-medium-pdf",
+      "file": "report-medium.pdf",
+      "format": "pdf",
+      "sections": 25,
+      "bytes": 18301,
+      "sha256": "3cc95bee8882f747b7c9d95af848f67e5fee267868262b9ef24511875e61f953",
+      "reference": "report-medium.txt",
+      "structure_checks": {},
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 13.475181,
+          "warm_worker_medians_ms": [
+            18.88724,
+            13.387969,
+            13.475181
+          ],
+          "warm_min_ms": 12.760198,
+          "warm_max_ms": 21.607655,
+          "startup_to_first_median_ms": 74.577202,
+          "first_conversion_median_ms": 20.480203,
+          "peak_worker_rss_median_mib": 36.0390625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-medium-pdf-x2md-1.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 155.921682,
+          "warm_worker_medians_ms": [
+            155.921682,
+            155.082428,
+            157.161602
+          ],
+          "warm_min_ms": 151.802951,
+          "warm_max_ms": 168.46726,
+          "startup_to_first_median_ms": 580.924427,
+          "first_conversion_median_ms": 161.805563,
+          "peak_worker_rss_median_mib": 117.47265625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-medium-pdf-markitdown-0.md"
+        }
+      }
+    },
+    {
+      "id": "report-medium-pptx",
+      "file": "report-medium.pptx",
+      "format": "pptx",
+      "sections": 25,
+      "bytes": 60501,
+      "sha256": "5f283f660b08cb8667039caa0cd7849e05a8e1eac3e0e4b345965c6cf9b74ff9",
+      "reference": "report-medium.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 1.17175,
+          "warm_worker_medians_ms": [
+            1.17175,
+            1.409262,
+            1.142596
+          ],
+          "warm_min_ms": 1.123145,
+          "warm_max_ms": 1.488356,
+          "startup_to_first_median_ms": 58.348784,
+          "first_conversion_median_ms": 1.539707,
+          "peak_worker_rss_median_mib": 28.7109375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-medium-pptx-x2md-1.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 94.325916,
+          "warm_worker_medians_ms": [
+            95.288868,
+            92.790047,
+            94.325916
+          ],
+          "warm_min_ms": 88.064216,
+          "warm_max_ms": 104.445039,
+          "startup_to_first_median_ms": 554.183613,
+          "first_conversion_median_ms": 102.903718,
+          "peak_worker_rss_median_mib": 122.96484375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-medium-pptx-markitdown-0.md"
+        }
+      }
+    },
+    {
+      "id": "report-medium-txt",
+      "file": "report-medium.txt",
+      "format": "txt",
+      "sections": 25,
+      "bytes": 5549,
+      "sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "reference": "report-medium.txt",
+      "structure_checks": {},
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.010101,
+          "warm_worker_medians_ms": [
+            0.016324,
+            0.010101,
+            0.00995
+          ],
+          "warm_min_ms": 0.009138,
+          "warm_max_ms": 0.020473,
+          "startup_to_first_median_ms": 55.820018,
+          "first_conversion_median_ms": 0.116629,
+          "peak_worker_rss_median_mib": 28.6640625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-medium-txt-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 6.727244,
+          "warm_worker_medians_ms": [
+            12.23842,
+            6.242342,
+            6.727244
+          ],
+          "warm_min_ms": 5.565064,
+          "warm_max_ms": 13.318093,
+          "startup_to_first_median_ms": 562.470218,
+          "first_conversion_median_ms": 13.048048,
+          "peak_worker_rss_median_mib": 116.19921875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 25,
+            "markers_expected": 25,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-medium-txt-markitdown-1.md"
+        }
+      }
+    },
+    {
+      "id": "report-large-csv",
+      "file": "report-large.csv",
+      "format": "csv",
+      "sections": 100,
+      "bytes": 3223,
+      "sha256": "b8b66a0db264e3f2a01262330f4623fa0ec08218232613e9274fcaf3579f3c7e",
+      "reference": "report-large.csv",
+      "structure_checks": {
+        "table": [
+          "Record",
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.05746,
+          "warm_worker_medians_ms": [
+            0.05746,
+            0.05817,
+            0.05367
+          ],
+          "warm_min_ms": 0.052678,
+          "warm_max_ms": 0.073393,
+          "startup_to_first_median_ms": 58.057071,
+          "first_conversion_median_ms": 0.159798,
+          "peak_worker_rss_median_mib": 28.6640625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "table": true
+            }
+          },
+          "output": "outputs/report-large-csv-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 6.616266,
+          "warm_worker_medians_ms": [
+            6.472083,
+            6.616266,
+            7.297878
+          ],
+          "warm_min_ms": 6.138786,
+          "warm_max_ms": 9.026518,
+          "startup_to_first_median_ms": 448.914782,
+          "first_conversion_median_ms": 11.640695,
+          "peak_worker_rss_median_mib": 116.1875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "table": true
+            }
+          },
+          "output": "outputs/report-large-csv-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-large-docx",
+      "file": "report-large.docx",
+      "format": "docx",
+      "sections": 100,
+      "bytes": 38871,
+      "sha256": "ca5f82e27cec9947130067df0ab06939cda90f6d686fe09030157caaa470f581",
+      "reference": "reference-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 4.907645,
+          "warm_worker_medians_ms": [
+            4.791361,
+            4.907645,
+            5.530036
+          ],
+          "warm_min_ms": 4.69183,
+          "warm_max_ms": 5.857321,
+          "startup_to_first_median_ms": 63.407264,
+          "first_conversion_median_ms": 5.684935,
+          "peak_worker_rss_median_mib": 31.87890625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-large-docx-x2md-0.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 478.664334,
+          "warm_worker_medians_ms": [
+            478.664334,
+            477.863504,
+            487.007593
+          ],
+          "warm_min_ms": 406.898119,
+          "warm_max_ms": 581.6247,
+          "startup_to_first_median_ms": 955.348944,
+          "first_conversion_median_ms": 476.374018,
+          "peak_worker_rss_median_mib": 145.07421875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-large-docx-markitdown-2.md"
+        }
+      }
+    },
+    {
+      "id": "report-large-epub",
+      "file": "report-large.epub",
+      "format": "epub",
+      "sections": 100,
+      "bytes": 45531,
+      "sha256": "1660028a3c05de700699784542636c0df0195901feb7cfe16467f172467315db",
+      "reference": "report-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 3.424608,
+          "warm_worker_medians_ms": [
+            3.424608,
+            3.372592,
+            3.831723
+          ],
+          "warm_min_ms": 3.334577,
+          "warm_max_ms": 7.025591,
+          "startup_to_first_median_ms": 63.626101,
+          "first_conversion_median_ms": 3.773615,
+          "peak_worker_rss_median_mib": 29.21484375,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-large-epub-x2md-2.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 120.521076,
+          "warm_worker_medians_ms": [
+            113.821149,
+            124.187909,
+            120.521076
+          ],
+          "warm_min_ms": 110.895043,
+          "warm_max_ms": 137.858971,
+          "startup_to_first_median_ms": 572.857707,
+          "first_conversion_median_ms": 137.430003,
+          "peak_worker_rss_median_mib": 118.6875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-large-epub-markitdown-1.md"
+        }
+      }
+    },
+    {
+      "id": "report-large-html",
+      "file": "report-large.html",
+      "format": "html",
+      "sections": 100,
+      "bytes": 36486,
+      "sha256": "b8e8a64e784aa80ec9e53c79dfa1850a740cce2f0a509f7cf388a46f1dc090bb",
+      "reference": "reference-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ],
+        "link": {
+          "text": "Reference guide",
+          "url": "https://example.org/reference"
+        }
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 1.530015,
+          "warm_worker_medians_ms": [
+            1.425381,
+            1.586526,
+            1.530015
+          ],
+          "warm_min_ms": 1.416344,
+          "warm_max_ms": 1.739381,
+          "startup_to_first_median_ms": 58.127111,
+          "first_conversion_median_ms": 1.936497,
+          "peak_worker_rss_median_mib": 28.6640625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-large-html-x2md-1.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 120.11162,
+          "warm_worker_medians_ms": [
+            121.559037,
+            120.11162,
+            86.330992
+          ],
+          "warm_min_ms": 84.228437,
+          "warm_max_ms": 179.544037,
+          "startup_to_first_median_ms": 809.376982,
+          "first_conversion_median_ms": 126.75809,
+          "peak_worker_rss_median_mib": 122.1953125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true,
+              "link": true
+            }
+          },
+          "output": "outputs/report-large-html-markitdown-1.md"
+        }
+      }
+    },
+    {
+      "id": "report-large-pdf",
+      "file": "report-large.pdf",
+      "format": "pdf",
+      "sections": 100,
+      "bytes": 70319,
+      "sha256": "fc9a7ad356b69a3f5d94ee48318e81031049378e401669c234e66f3b3307d373",
+      "reference": "report-large.txt",
+      "structure_checks": {},
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 59.798655,
+          "warm_worker_medians_ms": [
+            57.726834,
+            63.178152,
+            59.798655
+          ],
+          "warm_min_ms": 55.685219,
+          "warm_max_ms": 69.537218,
+          "startup_to_first_median_ms": 120.318029,
+          "first_conversion_median_ms": 65.367003,
+          "peak_worker_rss_median_mib": 36.828125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-large-pdf-x2md-1.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 511.913213,
+          "warm_worker_medians_ms": [
+            500.881512,
+            515.453986,
+            511.913213
+          ],
+          "warm_min_ms": 490.082714,
+          "warm_max_ms": 659.913299,
+          "startup_to_first_median_ms": 1014.47188,
+          "first_conversion_median_ms": 538.606066,
+          "peak_worker_rss_median_mib": 119.0,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-large-pdf-markitdown-0.md"
+        }
+      }
+    },
+    {
+      "id": "report-large-pptx",
+      "file": "report-large.pptx",
+      "format": "pptx",
+      "sections": 100,
+      "bytes": 159762,
+      "sha256": "738dae1d11e9bba1271bdd219f0e812dd720ba7f65f75bf5bfbcf2d11cdac6ff",
+      "reference": "report-large.txt",
+      "structure_checks": {
+        "heading": "Section 00001",
+        "table": [
+          "Item",
+          "Units",
+          "Cost"
+        ]
+      },
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 4.342847,
+          "warm_worker_medians_ms": [
+            4.256657,
+            4.342847,
+            4.559509
+          ],
+          "warm_min_ms": 4.161798,
+          "warm_max_ms": 4.769951,
+          "startup_to_first_median_ms": 59.529584,
+          "first_conversion_median_ms": 4.72208,
+          "peak_worker_rss_median_mib": 28.8671875,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-large-pptx-x2md-2.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 276.330571,
+          "warm_worker_medians_ms": [
+            277.454584,
+            273.620899,
+            276.330571
+          ],
+          "warm_min_ms": 260.754331,
+          "warm_max_ms": 304.623175,
+          "startup_to_first_median_ms": 706.296911,
+          "first_conversion_median_ms": 281.202776,
+          "peak_worker_rss_median_mib": 130.76953125,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {
+              "heading": true,
+              "table": true
+            }
+          },
+          "output": "outputs/report-large-pptx-markitdown-0.md"
+        }
+      }
+    },
+    {
+      "id": "report-large-txt",
+      "file": "report-large.txt",
+      "format": "txt",
+      "sections": 100,
+      "bytes": 22199,
+      "sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "reference": "report-large.txt",
+      "structure_checks": {},
+      "engines": {
+        "x2md": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 0.01928,
+          "warm_worker_medians_ms": [
+            0.025173,
+            0.01928,
+            0.015171
+          ],
+          "warm_min_ms": 0.012206,
+          "warm_max_ms": 0.036227,
+          "startup_to_first_median_ms": 60.803816,
+          "first_conversion_median_ms": 0.152701,
+          "peak_worker_rss_median_mib": 28.2890625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-large-txt-x2md-2.md"
+        },
+        "markitdown": {
+          "status": "success",
+          "samples": 3,
+          "successful_samples": 3,
+          "warm_median_ms": 7.238666,
+          "warm_worker_medians_ms": [
+            7.218949,
+            7.288497,
+            7.238666
+          ],
+          "warm_min_ms": 6.734697,
+          "warm_max_ms": 8.740112,
+          "startup_to_first_median_ms": 451.965701,
+          "first_conversion_median_ms": 12.523612,
+          "peak_worker_rss_median_mib": 116.19140625,
+          "output_stable_across_samples": true,
+          "quality": {
+            "token_recall": 1.0,
+            "markers_found": 100,
+            "markers_expected": 100,
+            "markers_in_order": true,
+            "duplicate_markers": 0,
+            "structure": {}
+          },
+          "output": "outputs/report-large-txt-markitdown-0.md"
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "import_init_ns": 1042947454,
+      "first_conversion_ns": 60820431,
+      "warm_ns": [
+        13318093,
+        11597288,
+        12238420,
+        12199107,
+        13119522
+      ],
+      "peak_worker_rss_bytes": 120422400,
+      "output_sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "output_bytes": 5549,
+      "startup_to_first_ns": 1224965858,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-txt-markitdown-1.md",
+      "status": "success",
+      "case": "report-medium-txt",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 18219195,
+      "first_conversion_ns": 7962756,
+      "warm_ns": [
+        329901,
+        286539,
+        290156,
+        249380,
+        276617
+      ],
+      "peak_worker_rss_bytes": 29675520,
+      "output_sha256": "5301b2ee2d7c2540aee8f05d2b75c45e88c569f710238ead2163339c61414473",
+      "output_bytes": 249,
+      "startup_to_first_ns": 112794093,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-pptx-x2md-2.md",
+      "status": "success",
+      "case": "report-small-pptx",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 626054244,
+      "first_conversion_ns": 137627386,
+      "warm_ns": [
+        119686191,
+        123328775,
+        121559037,
+        121235530,
+        179544037
+      ],
+      "peak_worker_rss_bytes": 128131072,
+      "output_sha256": "d0ab0f7ba8bda3212be84433ea40b5dde50e4d0fcc03034e5c693dc2f3f9977a",
+      "output_bytes": 26548,
+      "startup_to_first_ns": 863934971,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-html-markitdown-1.md",
+      "status": "success",
+      "case": "report-large-html",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 11963459,
+      "first_conversion_ns": 11021439,
+      "warm_ns": [
+        6650564,
+        6535209,
+        6492428,
+        7063400,
+        6817559
+      ],
+      "peak_worker_rss_bytes": 32104448,
+      "output_sha256": "2401b4b85abc330ae18d5103cd0a559c3d5342c4ae90d1b706cef0b4cfcf500d",
+      "output_bytes": 331,
+      "startup_to_first_ns": 130926049,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-docx-x2md-2.md",
+      "status": "success",
+      "case": "report-small-docx",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 623105227,
+      "first_conversion_ns": 19043733,
+      "warm_ns": [
+        10458212,
+        8527147,
+        8574287,
+        9641630,
+        8622478
+      ],
+      "peak_worker_rss_bytes": 122314752,
+      "output_sha256": "c46b6fd9af2772433577a8312cbd040874069f17e4abc5eaf8107bb4ce625c0f",
+      "output_bytes": 348,
+      "startup_to_first_ns": 730557550,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-epub-markitdown-1.md",
+      "status": "success",
+      "case": "report-small-epub",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 587373681,
+      "first_conversion_ns": 126758090,
+      "warm_ns": [
+        125217193,
+        119125960,
+        120111620,
+        116347340,
+        130377119
+      ],
+      "peak_worker_rss_bytes": 127889408,
+      "output_sha256": "d0ab0f7ba8bda3212be84433ea40b5dde50e4d0fcc03034e5c693dc2f3f9977a",
+      "output_bytes": 26548,
+      "startup_to_first_ns": 809376982,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-html-markitdown-0.md",
+      "status": "success",
+      "case": "report-large-html",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 7284374,
+      "first_conversion_ns": 660108,
+      "warm_ns": [
+        25173,
+        36227,
+        33481,
+        20934,
+        20043
+      ],
+      "peak_worker_rss_bytes": 29532160,
+      "output_sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "output_bytes": 22199,
+      "startup_to_first_ns": 86545053,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-txt-x2md-2.md",
+      "status": "success",
+      "case": "report-large-txt",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 488233039,
+      "first_conversion_ns": 137430003,
+      "warm_ns": [
+        113821149,
+        113561319,
+        110895043,
+        117778189,
+        132210893
+      ],
+      "peak_worker_rss_bytes": 124452864,
+      "output_sha256": "ded80f3ba657dcb6ba416e65c07f3ca4ebc9311a2d47226f296bff304f0cedf4",
+      "output_bytes": 26583,
+      "startup_to_first_ns": 701763505,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-epub-markitdown-1.md",
+      "status": "success",
+      "case": "report-large-epub",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 394851487,
+      "first_conversion_ns": 101569552,
+      "warm_ns": [
+        95288868,
+        103306329,
+        104445039,
+        92153592,
+        88064216
+      ],
+      "peak_worker_rss_bytes": 128946176,
+      "output_sha256": "dabae03c7ab9933db37b6734731acffee571e45441edf43c9c3a139a2d7701b0",
+      "output_bytes": 7139,
+      "startup_to_first_ns": 548042989,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-pptx-markitdown-0.md",
+      "status": "success",
+      "case": "report-medium-pptx",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4655519,
+      "first_conversion_ns": 112147,
+      "warm_ns": [
+        10964,
+        9009,
+        8678,
+        8268,
+        8017
+      ],
+      "peak_worker_rss_bytes": 29532160,
+      "output_sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "output_bytes": 221,
+      "startup_to_first_ns": 56620225,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-txt-x2md-0.md",
+      "status": "success",
+      "case": "report-small-txt",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 372778794,
+      "first_conversion_ns": 161014178,
+      "warm_ns": [
+        156867936,
+        250768450,
+        151589530,
+        238207179,
+        152639580
+      ],
+      "peak_worker_rss_bytes": 152244224,
+      "output_sha256": "11515d8650d121d717bfc4bd435ee205abb76011ff616808c5dc78ea11457c12",
+      "output_bytes": 324,
+      "startup_to_first_ns": 583982712,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-docx-markitdown-2.md",
+      "status": "success",
+      "case": "report-small-docx",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4707139,
+      "first_conversion_ns": 91984876,
+      "warm_ns": [
+        61087306,
+        57816252,
+        55899522,
+        57726834,
+        55685219
+      ],
+      "peak_worker_rss_bytes": 37982208,
+      "output_sha256": "927e00e7c6e999075df5cda3aca6e0c5661d4e56014bf13b3b70c0b2451b341c",
+      "output_bytes": 23198,
+      "startup_to_first_ns": 146567394,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-pdf-x2md-1.md",
+      "status": "success",
+      "case": "report-large-pdf",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4745881,
+      "first_conversion_ns": 206496,
+      "warm_ns": [
+        28240,
+        25484,
+        25003,
+        24281,
+        24231
+      ],
+      "peak_worker_rss_bytes": 29532160,
+      "output_sha256": "fe7702d8021f9f274781a37f654a99af04da63cd42766de3ab811b7fd98f68b7",
+      "output_bytes": 101,
+      "startup_to_first_ns": 56553083,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-csv-x2md-0.md",
+      "status": "success",
+      "case": "report-small-csv",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 5493590,
+      "first_conversion_ns": 151160,
+      "warm_ns": [
+        31797,
+        28771,
+        28350,
+        27438,
+        27629
+      ],
+      "peak_worker_rss_bytes": 29532160,
+      "output_sha256": "fe7702d8021f9f274781a37f654a99af04da63cd42766de3ab811b7fd98f68b7",
+      "output_bytes": 101,
+      "startup_to_first_ns": 57001110,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-csv-x2md-2.md",
+      "status": "success",
+      "case": "report-small-csv",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4748044,
+      "first_conversion_ns": 3173537,
+      "warm_ns": [
+        43822,
+        39834,
+        38802,
+        38181,
+        37329
+      ],
+      "peak_worker_rss_bytes": 29532160,
+      "output_sha256": "2288aa2a71db0fc573da51ef60695bd7f45d7402b88314d26c0c91659abcdfaf",
+      "output_bytes": 310,
+      "startup_to_first_ns": 59285647,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-html-x2md-0.md",
+      "status": "success",
+      "case": "report-small-html",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4904175,
+      "first_conversion_ns": 3773615,
+      "warm_ns": [
+        3629581,
+        3424608,
+        3449570,
+        3334577,
+        3392540
+      ],
+      "peak_worker_rss_bytes": 30674944,
+      "output_sha256": "256056c3f0ee18088a52034cf80a4ce3fb08950f614bb7cc4db1e1fb0470fd72",
+      "output_bytes": 26099,
+      "startup_to_first_ns": 63626101,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-epub-x2md-2.md",
+      "status": "success",
+      "case": "report-large-epub",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4785053,
+      "first_conversion_ns": 1268822,
+      "warm_ns": [
+        921688,
+        907608,
+        901094,
+        894932,
+        891995
+      ],
+      "peak_worker_rss_bytes": 30494720,
+      "output_sha256": "0d8a9f67891dd7e7e6fb6e7ef0e45fa9d33bb38f4e7a5a70282aa3e2fb046779",
+      "output_bytes": 6524,
+      "startup_to_first_ns": 54990110,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-epub-x2md-1.md",
+      "status": "success",
+      "case": "report-medium-epub",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 419356994,
+      "first_conversion_ns": 14303204,
+      "warm_ns": [
+        6771394,
+        7218949,
+        6899254,
+        7467554,
+        7404922
+      ],
+      "peak_worker_rss_bytes": 121794560,
+      "output_sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "output_bytes": 22199,
+      "startup_to_first_ns": 485790617,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-txt-markitdown-0.md",
+      "status": "success",
+      "case": "report-large-txt",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 396830006,
+      "first_conversion_ns": 573079337,
+      "warm_ns": [
+        517828186,
+        496342810,
+        490082714,
+        507244471,
+        500881512
+      ],
+      "peak_worker_rss_bytes": 124780544,
+      "output_sha256": "3d92f78a78004d5399942fa8ef7cefd34f7ae42e27dcca1cf716e19b125d4280",
+      "output_bytes": 28198,
+      "startup_to_first_ns": 1018660963,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-pdf-markitdown-0.md",
+      "status": "success",
+      "case": "report-large-pdf",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 366213436,
+      "first_conversion_ns": 21416500,
+      "warm_ns": [
+        20089493,
+        17976701,
+        18367394,
+        16148419,
+        16031102
+      ],
+      "peak_worker_rss_bytes": 122454016,
+      "output_sha256": "53ea0d9b21d46cc9bfbf92a776d9021c90d0e778f78ef19219e9efcca6ae3bed",
+      "output_bytes": 280,
+      "startup_to_first_ns": 439436883,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-pdf-markitdown-2.md",
+      "status": "success",
+      "case": "report-small-pdf",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 400924022,
+      "first_conversion_ns": 13682488,
+      "warm_ns": [
+        8201946,
+        8100131,
+        7773884,
+        8290000,
+        7581448
+      ],
+      "peak_worker_rss_bytes": 122347520,
+      "output_sha256": "c46b6fd9af2772433577a8312cbd040874069f17e4abc5eaf8107bb4ce625c0f",
+      "output_bytes": 348,
+      "startup_to_first_ns": 463165876,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-epub-markitdown-2.md",
+      "status": "success",
+      "case": "report-small-epub",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 369235185,
+      "first_conversion_ns": 23312772,
+      "warm_ns": [
+        20412644,
+        15968574,
+        18262445,
+        16134654,
+        16641992
+      ],
+      "peak_worker_rss_bytes": 122347520,
+      "output_sha256": "53ea0d9b21d46cc9bfbf92a776d9021c90d0e778f78ef19219e9efcca6ae3bed",
+      "output_bytes": 280,
+      "startup_to_first_ns": 441937553,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-pdf-markitdown-1.md",
+      "status": "success",
+      "case": "report-small-pdf",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 377604820,
+      "first_conversion_ns": 36114690,
+      "warm_ns": [
+        30237396,
+        30174855,
+        29909667,
+        30401863,
+        30600411
+      ],
+      "peak_worker_rss_bytes": 123629568,
+      "output_sha256": "a7541adfd7f30020d66ae281e3d13fef39fd767c03cc7a88d4e158fc0d5a3418",
+      "output_bytes": 6673,
+      "startup_to_first_ns": 476311353,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-html-markitdown-0.md",
+      "status": "success",
+      "case": "report-medium-html",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4727352,
+      "first_conversion_ns": 4278908,
+      "warm_ns": [
+        3654083,
+        3514288,
+        3535924,
+        3519429,
+        3685479
+      ],
+      "peak_worker_rss_bytes": 32518144,
+      "output_sha256": "cdf39f1090053fbbbc7a282938d32c957e6cf75de6a22d7d5ff2362ec81c1bd6",
+      "output_bytes": 7099,
+      "startup_to_first_ns": 60162216,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-docx-x2md-1.md",
+      "status": "success",
+      "case": "report-medium-docx",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 367886369,
+      "first_conversion_ns": 55837876,
+      "warm_ns": [
+        51893827,
+        47337579,
+        47269707,
+        49932690,
+        48428685
+      ],
+      "peak_worker_rss_bytes": 123600896,
+      "output_sha256": "60aa1d35c0d5e149ca1e3857483445a35cfafc6312c07fcca6351ae35533916a",
+      "output_bytes": 6708,
+      "startup_to_first_ns": 475791138,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-epub-markitdown-2.md",
+      "status": "success",
+      "case": "report-medium-epub",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 5032039,
+      "first_conversion_ns": 4815362,
+      "warm_ns": [
+        4306683,
+        4256657,
+        4627798,
+        4226584,
+        4161798
+      ],
+      "peak_worker_rss_bytes": 30269440,
+      "output_sha256": "644bdf18f9fbae3252677564692ea7c696737877a5a017c7f12cf035a3b52712",
+      "output_bytes": 24900,
+      "startup_to_first_ns": 59529584,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-pptx-x2md-2.md",
+      "status": "success",
+      "case": "report-large-pptx",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 376729259,
+      "first_conversion_ns": 266165600,
+      "warm_ns": [
+        260754331,
+        262369846,
+        292183632,
+        292237665,
+        277454584
+      ],
+      "peak_worker_rss_bytes": 137121792,
+      "output_sha256": "4bec77b70a7e4ab3f53d5e2aac00e805e11fa118033990c9c91026a20f65908f",
+      "output_bytes": 28590,
+      "startup_to_first_ns": 693499433,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-pptx-markitdown-0.md",
+      "status": "success",
+      "case": "report-large-pptx",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 368622286,
+      "first_conversion_ns": 9646941,
+      "warm_ns": [
+        5085065,
+        5075445,
+        6647889,
+        8768305,
+        5535131
+      ],
+      "peak_worker_rss_bytes": 121769984,
+      "output_sha256": "728f9d2ef3d0534e45f28e30885958eb7dba098ba91dd2cf79de942c7b345b87",
+      "output_bytes": 100,
+      "startup_to_first_ns": 427517891,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-csv-markitdown-0.md",
+      "status": "success",
+      "case": "report-small-csv",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 6923898,
+      "first_conversion_ns": 22858662,
+      "warm_ns": [
+        19498107,
+        18824368,
+        21607655,
+        18887240,
+        18877490
+      ],
+      "peak_worker_rss_bytes": 37609472,
+      "output_sha256": "b1e1c511681e52dc64b880546a91449dbb91d2992b06e57e1f38075a386dd461",
+      "output_bytes": 5798,
+      "startup_to_first_ns": 93059782,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-pdf-x2md-1.md",
+      "status": "success",
+      "case": "report-medium-pdf",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 467843657,
+      "first_conversion_ns": 10567626,
+      "warm_ns": [
+        6873838,
+        6242342,
+        6709131,
+        5781133,
+        5885131
+      ],
+      "peak_worker_rss_bytes": 121843712,
+      "output_sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "output_bytes": 5549,
+      "startup_to_first_ns": 562470218,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-txt-markitdown-0.md",
+      "status": "success",
+      "case": "report-medium-txt",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 375754697,
+      "first_conversion_ns": 10037582,
+      "warm_ns": [
+        6921290,
+        6253779,
+        8457656,
+        5452106,
+        5525561
+      ],
+      "peak_worker_rss_bytes": 121798656,
+      "output_sha256": "9462719a21fee30b381010e7d596bd958134db5be6754809f2aa7c3c0f3ce862",
+      "output_bytes": 1108,
+      "startup_to_first_ns": 454156729,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-csv-markitdown-2.md",
+      "status": "success",
+      "case": "report-medium-csv",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4735071,
+      "first_conversion_ns": 3877390,
+      "warm_ns": [
+        845074,
+        1106423,
+        919100,
+        686701,
+        633310
+      ],
+      "peak_worker_rss_bytes": 36802560,
+      "output_sha256": "280c7fdd23082272e9294166d1ddeead8d4f72760741ccb57d9a5ae5daad0036",
+      "output_bytes": 230,
+      "startup_to_first_ns": 58246051,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-pdf-x2md-1.md",
+      "status": "success",
+      "case": "report-small-pdf",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4640592,
+      "first_conversion_ns": 291923,
+      "warm_ns": [
+        43621,
+        39994,
+        38791,
+        38722,
+        37730
+      ],
+      "peak_worker_rss_bytes": 29532160,
+      "output_sha256": "2288aa2a71db0fc573da51ef60695bd7f45d7402b88314d26c0c91659abcdfaf",
+      "output_bytes": 310,
+      "startup_to_first_ns": 54638447,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-html-x2md-1.md",
+      "status": "success",
+      "case": "report-small-html",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 5572839,
+      "first_conversion_ns": 5664663,
+      "warm_ns": [
+        3937777,
+        3961807,
+        3962308,
+        3871097,
+        3883172
+      ],
+      "peak_worker_rss_bytes": 32542720,
+      "output_sha256": "cdf39f1090053fbbbc7a282938d32c957e6cf75de6a22d7d5ff2362ec81c1bd6",
+      "output_bytes": 7099,
+      "startup_to_first_ns": 62375049,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-docx-x2md-2.md",
+      "status": "success",
+      "case": "report-medium-docx",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4762007,
+      "first_conversion_ns": 1497324,
+      "warm_ns": [
+        1171750,
+        1173283,
+        1134783,
+        1187373,
+        1137759
+      ],
+      "peak_worker_rss_bytes": 30109696,
+      "output_sha256": "3caba3847cf852bd319e94c08101e4521f3b0202f847d2d4ea06029a045a564f",
+      "output_bytes": 6225,
+      "startup_to_first_ns": 57529336,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-pptx-x2md-1.md",
+      "status": "success",
+      "case": "report-medium-pptx",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4714086,
+      "first_conversion_ns": 4590878,
+      "warm_ns": [
+        4297191,
+        4339310,
+        4349571,
+        4371558,
+        4342847
+      ],
+      "peak_worker_rss_bytes": 30285824,
+      "output_sha256": "644bdf18f9fbae3252677564692ea7c696737877a5a017c7f12cf035a3b52712",
+      "output_bytes": 24900,
+      "startup_to_first_ns": 58517360,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-pptx-x2md-1.md",
+      "status": "success",
+      "case": "report-large-pptx",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 381795509,
+      "first_conversion_ns": 9942423,
+      "warm_ns": [
+        6229141,
+        6633189,
+        5091343,
+        5998086,
+        5000924
+      ],
+      "peak_worker_rss_bytes": 122032128,
+      "output_sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "output_bytes": 221,
+      "startup_to_first_ns": 443114381,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-txt-markitdown-2.md",
+      "status": "success",
+      "case": "report-small-txt",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4625346,
+      "first_conversion_ns": 1910809,
+      "warm_ns": [
+        1419629,
+        1485467,
+        1425381,
+        1424800,
+        1426393
+      ],
+      "peak_worker_rss_bytes": 29945856,
+      "output_sha256": "f1badf58aebb6373c05affee52a306134fe0a4c31c37cfb6252c7b16b9e3a973",
+      "output_bytes": 26149,
+      "startup_to_first_ns": 55785950,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-html-x2md-1.md",
+      "status": "success",
+      "case": "report-large-html",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 5286353,
+      "first_conversion_ns": 130444,
+      "warm_ns": [
+        11504,
+        9690,
+        8719,
+        8428,
+        7847
+      ],
+      "peak_worker_rss_bytes": 29663232,
+      "output_sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "output_bytes": 221,
+      "startup_to_first_ns": 56053151,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-txt-x2md-1.md",
+      "status": "success",
+      "case": "report-small-txt",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4837460,
+      "first_conversion_ns": 672151,
+      "warm_ns": [
+        388746,
+        393225,
+        398186,
+        377322,
+        410020
+      ],
+      "peak_worker_rss_bytes": 29663232,
+      "output_sha256": "7ba3d1b1c8262f2af17a6f1e756f0457ca1ad4948586990abf483883aae5c6e2",
+      "output_bytes": 6574,
+      "startup_to_first_ns": 62952048,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-html-x2md-0.md",
+      "status": "success",
+      "case": "report-medium-html",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 397343124,
+      "first_conversion_ns": 114206779,
+      "warm_ns": [
+        92790047,
+        99121728,
+        95242040,
+        91536749,
+        92156940
+      ],
+      "peak_worker_rss_bytes": 128937984,
+      "output_sha256": "dabae03c7ab9933db37b6734731acffee571e45441edf43c9c3a139a2d7701b0",
+      "output_bytes": 7139,
+      "startup_to_first_ns": 561395318,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-pptx-markitdown-2.md",
+      "status": "success",
+      "case": "report-medium-pptx",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 5541177,
+      "first_conversion_ns": 4722080,
+      "warm_ns": [
+        4671424,
+        4769951,
+        4447053,
+        4559509,
+        4260623
+      ],
+      "peak_worker_rss_bytes": 30248960,
+      "output_sha256": "644bdf18f9fbae3252677564692ea7c696737877a5a017c7f12cf035a3b52712",
+      "output_bytes": 24900,
+      "startup_to_first_ns": 64683950,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-pptx-x2md-0.md",
+      "status": "success",
+      "case": "report-large-pptx",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 7034057,
+      "first_conversion_ns": 152701,
+      "warm_ns": [
+        19280,
+        30464,
+        26585,
+        15793,
+        14821
+      ],
+      "peak_worker_rss_bytes": 29663232,
+      "output_sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "output_bytes": 22199,
+      "startup_to_first_ns": 60803816,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-txt-x2md-1.md",
+      "status": "success",
+      "case": "report-large-txt",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 383967441,
+      "first_conversion_ns": 23652709,
+      "warm_ns": [
+        14735623,
+        16980770,
+        14847819,
+        22191174,
+        14402715
+      ],
+      "peak_worker_rss_bytes": 122757120,
+      "output_sha256": "792703a3ad67e6cbd7cc53be24c9abdae0a1555ca2057bb603110c6c151b1ba6",
+      "output_bytes": 283,
+      "startup_to_first_ns": 464532437,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-pptx-markitdown-2.md",
+      "status": "success",
+      "case": "report-small-pptx",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 5183127,
+      "first_conversion_ns": 537968,
+      "warm_ns": [
+        120542,
+        95370,
+        87433,
+        84768,
+        108608
+      ],
+      "peak_worker_rss_bytes": 30408704,
+      "output_sha256": "7f562bba3cc1f07e814b213d6e2c73625e2ac81613a582511a09627e369aabae",
+      "output_bytes": 260,
+      "startup_to_first_ns": 60199359,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-epub-x2md-2.md",
+      "status": "success",
+      "case": "report-small-epub",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 6500513,
+      "first_conversion_ns": 198896,
+      "warm_ns": [
+        20473,
+        17306,
+        16324,
+        15813,
+        14972
+      ],
+      "peak_worker_rss_bytes": 29663232,
+      "output_sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "output_bytes": 5549,
+      "startup_to_first_ns": 67293581,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-txt-x2md-0.md",
+      "status": "success",
+      "case": "report-medium-txt",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4736666,
+      "first_conversion_ns": 3871233,
+      "warm_ns": [
+        3454359,
+        3391959,
+        3394684,
+        3339719,
+        3324587
+      ],
+      "peak_worker_rss_bytes": 32235520,
+      "output_sha256": "2401b4b85abc330ae18d5103cd0a559c3d5342c4ae90d1b706cef0b4cfcf500d",
+      "output_bytes": 331,
+      "startup_to_first_ns": 64634361,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-docx-x2md-0.md",
+      "status": "success",
+      "case": "report-small-docx",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 366889477,
+      "first_conversion_ns": 11640695,
+      "warm_ns": [
+        6207218,
+        6571592,
+        7517945,
+        6472083,
+        6175010
+      ],
+      "peak_worker_rss_bytes": 121901056,
+      "output_sha256": "4d4f5c9cf7548eb143876d9ab1acbcaafcc2acffc870a584eda2adee308ed03f",
+      "output_bytes": 4258,
+      "startup_to_first_ns": 430996883,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-csv-markitdown-2.md",
+      "status": "success",
+      "case": "report-large-csv",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4755947,
+      "first_conversion_ns": 4008019,
+      "warm_ns": [
+        613415,
+        599265,
+        614759,
+        584876,
+        593694
+      ],
+      "peak_worker_rss_bytes": 36786176,
+      "output_sha256": "280c7fdd23082272e9294166d1ddeead8d4f72760741ccb57d9a5ae5daad0036",
+      "output_bytes": 230,
+      "startup_to_first_ns": 63178679,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-pdf-x2md-2.md",
+      "status": "success",
+      "case": "report-small-pdf",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4807044,
+      "first_conversion_ns": 647006,
+      "warm_ns": [
+        402523,
+        390258,
+        388273,
+        389576,
+        380116
+      ],
+      "peak_worker_rss_bytes": 29663232,
+      "output_sha256": "7ba3d1b1c8262f2af17a6f1e756f0457ca1ad4948586990abf483883aae5c6e2",
+      "output_bytes": 6574,
+      "startup_to_first_ns": 55611632,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-html-x2md-2.md",
+      "status": "success",
+      "case": "report-medium-html",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 419020486,
+      "first_conversion_ns": 38529405,
+      "warm_ns": [
+        31655968,
+        37535072,
+        43091271,
+        55954936,
+        49394373
+      ],
+      "peak_worker_rss_bytes": 123633664,
+      "output_sha256": "a7541adfd7f30020d66ae281e3d13fef39fd767c03cc7a88d4e158fc0d5a3418",
+      "output_bytes": 6673,
+      "startup_to_first_ns": 509209932,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-html-markitdown-2.md",
+      "status": "success",
+      "case": "report-medium-html",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4638496,
+      "first_conversion_ns": 4215680,
+      "warm_ns": [
+        3905661,
+        3752770,
+        3664266,
+        3641268,
+        3706244
+      ],
+      "peak_worker_rss_bytes": 32493568,
+      "output_sha256": "cdf39f1090053fbbbc7a282938d32c957e6cf75de6a22d7d5ff2362ec81c1bd6",
+      "output_bytes": 7099,
+      "startup_to_first_ns": 58454411,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-docx-x2md-0.md",
+      "status": "success",
+      "case": "report-medium-docx",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 407005834,
+      "first_conversion_ns": 177795142,
+      "warm_ns": [
+        158359488,
+        240770245,
+        158087911,
+        279412401,
+        193516309
+      ],
+      "peak_worker_rss_bytes": 152494080,
+      "output_sha256": "11515d8650d121d717bfc4bd435ee205abb76011ff616808c5dc78ea11457c12",
+      "output_bytes": 324,
+      "startup_to_first_ns": 635395925,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-docx-markitdown-0.md",
+      "status": "success",
+      "case": "report-small-docx",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 6332668,
+      "first_conversion_ns": 4602519,
+      "warm_ns": [
+        3718198,
+        3628360,
+        3608098,
+        3477074,
+        3533863
+      ],
+      "peak_worker_rss_bytes": 32305152,
+      "output_sha256": "2401b4b85abc330ae18d5103cd0a559c3d5342c4ae90d1b706cef0b4cfcf500d",
+      "output_bytes": 331,
+      "startup_to_first_ns": 69199170,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-docx-x2md-1.md",
+      "status": "success",
+      "case": "report-small-docx",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 430113757,
+      "first_conversion_ns": 472603149,
+      "warm_ns": [
+        581624700,
+        406898119,
+        457054802,
+        495112820,
+        478664334
+      ],
+      "peak_worker_rss_bytes": 152121344,
+      "output_sha256": "800a799dea5998895e2a1f67d37bad5ae388700c8afa2f199b45bec753fc6e94",
+      "output_bytes": 27648,
+      "startup_to_first_ns": 955348944,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-docx-markitdown-2.md",
+      "status": "success",
+      "case": "report-large-docx",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4870041,
+      "first_conversion_ns": 16462710,
+      "warm_ns": [
+        13732739,
+        12760198,
+        13387969,
+        13881240,
+        12827489
+      ],
+      "peak_worker_rss_bytes": 37797888,
+      "output_sha256": "b1e1c511681e52dc64b880546a91449dbb91d2992b06e57e1f38075a386dd461",
+      "output_bytes": 5798,
+      "startup_to_first_ns": 74381949,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-pdf-x2md-0.md",
+      "status": "success",
+      "case": "report-medium-pdf",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 476760651,
+      "first_conversion_ns": 294024391,
+      "warm_ns": [
+        302159278,
+        266099191,
+        281651206,
+        273620899,
+        265927645
+      ],
+      "peak_worker_rss_bytes": 137080832,
+      "output_sha256": "4bec77b70a7e4ab3f53d5e2aac00e805e11fa118033990c9c91026a20f65908f",
+      "output_bytes": 28590,
+      "startup_to_first_ns": 822812166,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-pptx-markitdown-2.md",
+      "status": "success",
+      "case": "report-large-pptx",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 378591791,
+      "first_conversion_ns": 21340334,
+      "warm_ns": [
+        29846026,
+        17135603,
+        19255014,
+        17795610,
+        20914596
+      ],
+      "peak_worker_rss_bytes": 122175488,
+      "output_sha256": "53ea0d9b21d46cc9bfbf92a776d9021c90d0e778f78ef19219e9efcca6ae3bed",
+      "output_bytes": 280,
+      "startup_to_first_ns": 450308476,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-pdf-markitdown-0.md",
+      "status": "success",
+      "case": "report-small-pdf",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 5903293,
+      "first_conversion_ns": 495404,
+      "warm_ns": [
+        100580,
+        89527,
+        86600,
+        97504,
+        88394
+      ],
+      "peak_worker_rss_bytes": 30502912,
+      "output_sha256": "7f562bba3cc1f07e814b213d6e2c73625e2ac81613a582511a09627e369aabae",
+      "output_bytes": 260,
+      "startup_to_first_ns": 60152994,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-epub-x2md-0.md",
+      "status": "success",
+      "case": "report-small-epub",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 386497562,
+      "first_conversion_ns": 12523612,
+      "warm_ns": [
+        6923356,
+        8232315,
+        7653488,
+        7288497,
+        6749634
+      ],
+      "peak_worker_rss_bytes": 121843712,
+      "output_sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "output_bytes": 22199,
+      "startup_to_first_ns": 451965701,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-txt-markitdown-2.md",
+      "status": "success",
+      "case": "report-large-txt",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 396574866,
+      "first_conversion_ns": 10094878,
+      "warm_ns": [
+        5277594,
+        5123052,
+        6552453,
+        5275509,
+        5264306
+      ],
+      "peak_worker_rss_bytes": 121761792,
+      "output_sha256": "728f9d2ef3d0534e45f28e30885958eb7dba098ba91dd2cf79de942c7b345b87",
+      "output_bytes": 100,
+      "startup_to_first_ns": 457553178,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-csv-markitdown-1.md",
+      "status": "success",
+      "case": "report-small-csv",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4788170,
+      "first_conversion_ns": 1278564,
+      "warm_ns": [
+        948758,
+        991837,
+        1208819,
+        1467699,
+        1217758
+      ],
+      "peak_worker_rss_bytes": 30478336,
+      "output_sha256": "0d8a9f67891dd7e7e6fb6e7ef0e45fa9d33bb38f4e7a5a70282aa3e2fb046779",
+      "output_bytes": 6524,
+      "startup_to_first_ns": 59773398,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-epub-x2md-2.md",
+      "status": "success",
+      "case": "report-medium-epub",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4714095,
+      "first_conversion_ns": 299144,
+      "warm_ns": [
+        44322,
+        40775,
+        39462,
+        38671,
+        37960
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "2288aa2a71db0fc573da51ef60695bd7f45d7402b88314d26c0c91659abcdfaf",
+      "output_bytes": 310,
+      "startup_to_first_ns": 56043795,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-html-x2md-2.md",
+      "status": "success",
+      "case": "report-small-html",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4639018,
+      "first_conversion_ns": 138188,
+      "warm_ns": [
+        35985,
+        33210,
+        32077,
+        40584,
+        41847
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "83afe05d2f7f0fc3af8d1b190b99987e9d40315988a50afd0aedc3a099d6e0cd",
+      "output_bytes": 1109,
+      "startup_to_first_ns": 54206996,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-csv-x2md-0.md",
+      "status": "success",
+      "case": "report-medium-csv",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 371733866,
+      "first_conversion_ns": 538606066,
+      "warm_ns": [
+        505761230,
+        545184624,
+        659913299,
+        513332131,
+        515453986
+      ],
+      "peak_worker_rss_bytes": 124788736,
+      "output_sha256": "3d92f78a78004d5399942fa8ef7cefd34f7ae42e27dcca1cf716e19b125d4280",
+      "output_bytes": 28198,
+      "startup_to_first_ns": 960664006,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-pdf-markitdown-2.md",
+      "status": "success",
+      "case": "report-large-pdf",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 388031818,
+      "first_conversion_ns": 36251380,
+      "warm_ns": [
+        30229142,
+        31202647,
+        32500818,
+        33632351,
+        32422695
+      ],
+      "peak_worker_rss_bytes": 123949056,
+      "output_sha256": "a7541adfd7f30020d66ae281e3d13fef39fd767c03cc7a88d4e158fc0d5a3418",
+      "output_bytes": 6673,
+      "startup_to_first_ns": 474653785,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-html-markitdown-1.md",
+      "status": "success",
+      "case": "report-medium-html",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 366244896,
+      "first_conversion_ns": 14037059,
+      "warm_ns": [
+        7070227,
+        5509611,
+        7179875,
+        8533151,
+        8172641
+      ],
+      "peak_worker_rss_bytes": 121987072,
+      "output_sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "output_bytes": 221,
+      "startup_to_first_ns": 429887774,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-txt-markitdown-1.md",
+      "status": "success",
+      "case": "report-small-txt",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4810383,
+      "first_conversion_ns": 443522,
+      "warm_ns": [
+        229156,
+        152959,
+        152577,
+        140663,
+        144631
+      ],
+      "peak_worker_rss_bytes": 30113792,
+      "output_sha256": "5301b2ee2d7c2540aee8f05d2b75c45e88c569f710238ead2163339c61414473",
+      "output_bytes": 249,
+      "startup_to_first_ns": 58705888,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-pptx-x2md-0.md",
+      "status": "success",
+      "case": "report-small-pptx",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4759326,
+      "first_conversion_ns": 116743,
+      "warm_ns": [
+        15171,
+        23008,
+        21685,
+        12786,
+        12206
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "output_bytes": 22199,
+      "startup_to_first_ns": 53793624,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-txt-x2md-0.md",
+      "status": "success",
+      "case": "report-large-txt",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 364379648,
+      "first_conversion_ns": 168762680,
+      "warm_ns": [
+        156842718,
+        154211708,
+        166937179,
+        153830656,
+        155921682
+      ],
+      "peak_worker_rss_bytes": 123158528,
+      "output_sha256": "60f5a919f106e0fda89f032193338e4f4eb098a5794b0969bd37844f75e0fe51",
+      "output_bytes": 7048,
+      "startup_to_first_ns": 582493955,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-pdf-markitdown-0.md",
+      "status": "success",
+      "case": "report-medium-pdf",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 444023881,
+      "first_conversion_ns": 517012410,
+      "warm_ns": [
+        511913213,
+        516794511,
+        500863069,
+        507332143,
+        555476320
+      ],
+      "peak_worker_rss_bytes": 124764160,
+      "output_sha256": "3d92f78a78004d5399942fa8ef7cefd34f7ae42e27dcca1cf716e19b125d4280",
+      "output_bytes": 28198,
+      "startup_to_first_ns": 1014471880,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-pdf-markitdown-1.md",
+      "status": "success",
+      "case": "report-large-pdf",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4716084,
+      "first_conversion_ns": 158609,
+      "warm_ns": [
+        57600,
+        57460,
+        73393,
+        56768,
+        55315
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "fde047c60746c2dd8f9cb4e12b5fa88515a06e3bf795a1d9c196b4c2b177adb7",
+      "output_bytes": 4259,
+      "startup_to_first_ns": 56963441,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-csv-x2md-0.md",
+      "status": "success",
+      "case": "report-large-csv",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4949358,
+      "first_conversion_ns": 169582,
+      "warm_ns": [
+        62520,
+        58722,
+        58170,
+        57860,
+        56598
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "fde047c60746c2dd8f9cb4e12b5fa88515a06e3bf795a1d9c196b4c2b177adb7",
+      "output_bytes": 4259,
+      "startup_to_first_ns": 58057071,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-csv-x2md-2.md",
+      "status": "success",
+      "case": "report-large-csv",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4641589,
+      "first_conversion_ns": 5358828,
+      "warm_ns": [
+        4791361,
+        4806633,
+        4822956,
+        4723660,
+        4778173
+      ],
+      "peak_worker_rss_bytes": 33505280,
+      "output_sha256": "3739c63cadd09d1f82f8abcf6aa340713b2ebf6793b16de45951e523d05c4ee2",
+      "output_bytes": 28249,
+      "startup_to_first_ns": 60301447,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-docx-x2md-0.md",
+      "status": "success",
+      "case": "report-large-docx",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 384485581,
+      "first_conversion_ns": 11621882,
+      "warm_ns": [
+        7871280,
+        6616266,
+        6724111,
+        6357520,
+        6138786
+      ],
+      "peak_worker_rss_bytes": 121831424,
+      "output_sha256": "4d4f5c9cf7548eb143876d9ab1acbcaafcc2acffc870a584eda2adee308ed03f",
+      "output_bytes": 4258,
+      "startup_to_first_ns": 448914782,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-csv-markitdown-1.md",
+      "status": "success",
+      "case": "report-large-csv",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 513488238,
+      "first_conversion_ns": 51708070,
+      "warm_ns": [
+        33331087,
+        29984196,
+        32928983,
+        40881316,
+        39856320
+      ],
+      "peak_worker_rss_bytes": 122806272,
+      "output_sha256": "792703a3ad67e6cbd7cc53be24c9abdae0a1555ca2057bb603110c6c151b1ba6",
+      "output_bytes": 283,
+      "startup_to_first_ns": 624842331,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-pptx-markitdown-1.md",
+      "status": "success",
+      "case": "report-small-pptx",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 5674374,
+      "first_conversion_ns": 1793268,
+      "warm_ns": [
+        1434544,
+        1384090,
+        1488356,
+        1363777,
+        1409262
+      ],
+      "peak_worker_rss_bytes": 30093312,
+      "output_sha256": "3caba3847cf852bd319e94c08101e4521f3b0202f847d2d4ea06029a045a564f",
+      "output_bytes": 6225,
+      "startup_to_first_ns": 74093992,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-pptx-x2md-2.md",
+      "status": "success",
+      "case": "report-medium-pptx",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4839563,
+      "first_conversion_ns": 484314,
+      "warm_ns": [
+        98564,
+        91159,
+        87601,
+        84686,
+        83854
+      ],
+      "peak_worker_rss_bytes": 30523392,
+      "output_sha256": "7f562bba3cc1f07e814b213d6e2c73625e2ac81613a582511a09627e369aabae",
+      "output_bytes": 260,
+      "startup_to_first_ns": 55530526,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-epub-x2md-1.md",
+      "status": "success",
+      "case": "report-small-epub",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4802397,
+      "first_conversion_ns": 136593,
+      "warm_ns": [
+        35574,
+        37167,
+        38349,
+        32177,
+        31175
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "83afe05d2f7f0fc3af8d1b190b99987e9d40315988a50afd0aedc3a099d6e0cd",
+      "output_bytes": 1109,
+      "startup_to_first_ns": 60286937,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-csv-x2md-1.md",
+      "status": "success",
+      "case": "report-medium-csv",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 380612196,
+      "first_conversion_ns": 11708764,
+      "warm_ns": [
+        5133763,
+        5786918,
+        5133142,
+        5104353,
+        5655395
+      ],
+      "peak_worker_rss_bytes": 121626624,
+      "output_sha256": "728f9d2ef3d0534e45f28e30885958eb7dba098ba91dd2cf79de942c7b345b87",
+      "output_bytes": 100,
+      "startup_to_first_ns": 439793881,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-csv-markitdown-2.md",
+      "status": "success",
+      "case": "report-small-csv",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4721849,
+      "first_conversion_ns": 1265965,
+      "warm_ns": [
+        889444,
+        1079478,
+        891178,
+        876918,
+        898363
+      ],
+      "peak_worker_rss_bytes": 30511104,
+      "output_sha256": "0d8a9f67891dd7e7e6fb6e7ef0e45fa9d33bb38f4e7a5a70282aa3e2fb046779",
+      "output_bytes": 6524,
+      "startup_to_first_ns": 55378050,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-epub-x2md-0.md",
+      "status": "success",
+      "case": "report-medium-epub",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 452916046,
+      "first_conversion_ns": 12243474,
+      "warm_ns": [
+        9112866,
+        10287249,
+        9762492,
+        7074571,
+        8117363
+      ],
+      "peak_worker_rss_bytes": 121823232,
+      "output_sha256": "60280750351d5529cc3bc79efeb489b07688cc5e185fbdcb7f4e477bec0aec6b",
+      "output_bytes": 313,
+      "startup_to_first_ns": 516950152,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-html-markitdown-1.md",
+      "status": "success",
+      "case": "report-small-html",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 360918676,
+      "first_conversion_ns": 250934733,
+      "warm_ns": [
+        283549331,
+        218553685,
+        342407912,
+        230980250,
+        298985927
+      ],
+      "peak_worker_rss_bytes": 154324992,
+      "output_sha256": "68f60f32015ba49161c7a3ff2046961c0e78f3d93b281759fc00bf30dde31f9b",
+      "output_bytes": 6948,
+      "startup_to_first_ns": 661950613,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-docx-markitdown-1.md",
+      "status": "success",
+      "case": "report-medium-docx",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4690340,
+      "first_conversion_ns": 3771518,
+      "warm_ns": [
+        3372592,
+        3356569,
+        3348653,
+        3385279,
+        3730984
+      ],
+      "peak_worker_rss_bytes": 30633984,
+      "output_sha256": "256056c3f0ee18088a52034cf80a4ce3fb08950f614bb7cc4db1e1fb0470fd72",
+      "output_bytes": 26099,
+      "startup_to_first_ns": 56871256,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-epub-x2md-0.md",
+      "status": "success",
+      "case": "report-large-epub",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4719300,
+      "first_conversion_ns": 1539707,
+      "warm_ns": [
+        1142596,
+        1162036,
+        1151233,
+        1127043,
+        1123145
+      ],
+      "peak_worker_rss_bytes": 30105600,
+      "output_sha256": "3caba3847cf852bd319e94c08101e4521f3b0202f847d2d4ea06029a045a564f",
+      "output_bytes": 6225,
+      "startup_to_first_ns": 58348784,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-pptx-x2md-0.md",
+      "status": "success",
+      "case": "report-medium-pptx",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 380035383,
+      "first_conversion_ns": 476374018,
+      "warm_ns": [
+        483602797,
+        409231544,
+        468430851,
+        477863504,
+        490598602
+      ],
+      "peak_worker_rss_bytes": 152420352,
+      "output_sha256": "800a799dea5998895e2a1f67d37bad5ae388700c8afa2f199b45bec753fc6e94",
+      "output_bytes": 27648,
+      "startup_to_first_ns": 913283311,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-docx-markitdown-1.md",
+      "status": "success",
+      "case": "report-large-docx",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 406235137,
+      "first_conversion_ns": 12136761,
+      "warm_ns": [
+        8013947,
+        9842398,
+        8218050,
+        7285833,
+        7985779
+      ],
+      "peak_worker_rss_bytes": 121868288,
+      "output_sha256": "60280750351d5529cc3bc79efeb489b07688cc5e185fbdcb7f4e477bec0aec6b",
+      "output_bytes": 313,
+      "startup_to_first_ns": 471414175,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-html-markitdown-0.md",
+      "status": "success",
+      "case": "report-small-html",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 379433107,
+      "first_conversion_ns": 231567665,
+      "warm_ns": [
+        387177646,
+        309103148,
+        347326477,
+        225339335,
+        300702836
+      ],
+      "peak_worker_rss_bytes": 154501120,
+      "output_sha256": "68f60f32015ba49161c7a3ff2046961c0e78f3d93b281759fc00bf30dde31f9b",
+      "output_bytes": 6948,
+      "startup_to_first_ns": 664347457,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-docx-markitdown-2.md",
+      "status": "success",
+      "case": "report-medium-docx",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 373271877,
+      "first_conversion_ns": 13048048,
+      "warm_ns": [
+        7681806,
+        6104618,
+        6727244,
+        5565064,
+        7017313
+      ],
+      "peak_worker_rss_bytes": 121946112,
+      "output_sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "output_bytes": 5549,
+      "startup_to_first_ns": 438768720,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-txt-markitdown-2.md",
+      "status": "success",
+      "case": "report-medium-txt",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4670613,
+      "first_conversion_ns": 20480203,
+      "warm_ns": [
+        13475181,
+        15758034,
+        12940096,
+        15481543,
+        12926899
+      ],
+      "peak_worker_rss_bytes": 37789696,
+      "output_sha256": "b1e1c511681e52dc64b880546a91449dbb91d2992b06e57e1f38075a386dd461",
+      "output_bytes": 5798,
+      "startup_to_first_ns": 74577202,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-pdf-x2md-2.md",
+      "status": "success",
+      "case": "report-medium-pdf",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4813077,
+      "first_conversion_ns": 1994779,
+      "warm_ns": [
+        1586526,
+        1739381,
+        1663544,
+        1533967,
+        1416344
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "f1badf58aebb6373c05affee52a306134fe0a4c31c37cfb6252c7b16b9e3a973",
+      "output_bytes": 26149,
+      "startup_to_first_ns": 58199780,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-html-x2md-2.md",
+      "status": "success",
+      "case": "report-large-html",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 378814561,
+      "first_conversion_ns": 10030639,
+      "warm_ns": [
+        5843084,
+        8276839,
+        12977363,
+        5640064,
+        5363934
+      ],
+      "peak_worker_rss_bytes": 122109952,
+      "output_sha256": "9462719a21fee30b381010e7d596bd958134db5be6754809f2aa7c3c0f3ce862",
+      "output_bytes": 1108,
+      "startup_to_first_ns": 440874981,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-csv-markitdown-1.md",
+      "status": "success",
+      "case": "report-medium-csv",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 379965590,
+      "first_conversion_ns": 58797126,
+      "warm_ns": [
+        47535332,
+        48439979,
+        48457976,
+        50824571,
+        66474131
+      ],
+      "peak_worker_rss_bytes": 123543552,
+      "output_sha256": "60aa1d35c0d5e149ca1e3857483445a35cfafc6312c07fcca6351ae35533916a",
+      "output_bytes": 6708,
+      "startup_to_first_ns": 490579659,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-epub-markitdown-0.md",
+      "status": "success",
+      "case": "report-medium-epub",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 5337837,
+      "first_conversion_ns": 5903816,
+      "warm_ns": [
+        5022868,
+        4890172,
+        4907645,
+        4691830,
+        4932907
+      ],
+      "peak_worker_rss_bytes": 33415168,
+      "output_sha256": "3739c63cadd09d1f82f8abcf6aa340713b2ebf6793b16de45951e523d05c4ee2",
+      "output_bytes": 28249,
+      "startup_to_first_ns": 64696252,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-docx-x2md-1.md",
+      "status": "success",
+      "case": "report-large-docx",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 410329133,
+      "first_conversion_ns": 55736998,
+      "warm_ns": [
+        51528816,
+        49370051,
+        56224143,
+        71025802,
+        75454199
+      ],
+      "peak_worker_rss_bytes": 123338752,
+      "output_sha256": "60aa1d35c0d5e149ca1e3857483445a35cfafc6312c07fcca6351ae35533916a",
+      "output_bytes": 6708,
+      "startup_to_first_ns": 520533810,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-epub-markitdown-1.md",
+      "status": "success",
+      "case": "report-medium-epub",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 5179513,
+      "first_conversion_ns": 478227,
+      "warm_ns": [
+        164198,
+        159740,
+        162765,
+        160932,
+        156193
+      ],
+      "peak_worker_rss_bytes": 30126080,
+      "output_sha256": "5301b2ee2d7c2540aee8f05d2b75c45e88c569f710238ead2163339c61414473",
+      "output_bytes": 249,
+      "startup_to_first_ns": 60166951,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-pptx-x2md-1.md",
+      "status": "success",
+      "case": "report-small-pptx",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4679993,
+      "first_conversion_ns": 5684935,
+      "warm_ns": [
+        5857321,
+        5530036,
+        5562403,
+        5288848,
+        5075829
+      ],
+      "peak_worker_rss_bytes": 33427456,
+      "output_sha256": "3739c63cadd09d1f82f8abcf6aa340713b2ebf6793b16de45951e523d05c4ee2",
+      "output_bytes": 28249,
+      "startup_to_first_ns": 63407264,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-docx-x2md-2.md",
+      "status": "success",
+      "case": "report-large-docx",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 5647558,
+      "first_conversion_ns": 4075386,
+      "warm_ns": [
+        3770217,
+        3831723,
+        3807212,
+        6173002,
+        7025591
+      ],
+      "peak_worker_rss_bytes": 30629888,
+      "output_sha256": "256056c3f0ee18088a52034cf80a4ce3fb08950f614bb7cc4db1e1fb0470fd72",
+      "output_bytes": 26099,
+      "startup_to_first_ns": 64234460,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-epub-x2md-1.md",
+      "status": "success",
+      "case": "report-large-epub",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4812616,
+      "first_conversion_ns": 61119506,
+      "warm_ns": [
+        58467105,
+        69537218,
+        58276642,
+        63437066,
+        63178152
+      ],
+      "peak_worker_rss_bytes": 38617088,
+      "output_sha256": "927e00e7c6e999075df5cda3aca6e0c5661d4e56014bf13b3b70c0b2451b341c",
+      "output_bytes": 23198,
+      "startup_to_first_ns": 115473517,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-pdf-x2md-2.md",
+      "status": "success",
+      "case": "report-large-pdf",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 382550650,
+      "first_conversion_ns": 11641254,
+      "warm_ns": [
+        7238666,
+        6788117,
+        6734697,
+        8740112,
+        7350536
+      ],
+      "peak_worker_rss_bytes": 121835520,
+      "output_sha256": "278ff0c8eb82273f730eb38b67708b266fafe358cbe8ed6c01ceb45ad3a3c8ff",
+      "output_bytes": 22199,
+      "startup_to_first_ns": 445417913,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-txt-markitdown-1.md",
+      "status": "success",
+      "case": "report-large-txt",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 420389907,
+      "first_conversion_ns": 10806202,
+      "warm_ns": [
+        5465977,
+        7393700,
+        12204406,
+        6092217,
+        6682263
+      ],
+      "peak_worker_rss_bytes": 121917440,
+      "output_sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "output_bytes": 221,
+      "startup_to_first_ns": 484237659,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-txt-markitdown-0.md",
+      "status": "success",
+      "case": "report-small-txt",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 5452209,
+      "first_conversion_ns": 144387,
+      "warm_ns": [
+        35733,
+        32858,
+        32527,
+        31796,
+        31425
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "83afe05d2f7f0fc3af8d1b190b99987e9d40315988a50afd0aedc3a099d6e0cd",
+      "output_bytes": 1109,
+      "startup_to_first_ns": 88401266,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-csv-x2md-2.md",
+      "status": "success",
+      "case": "report-medium-csv",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4677742,
+      "first_conversion_ns": 110147,
+      "warm_ns": [
+        12626,
+        10742,
+        10101,
+        9710,
+        9359
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "output_bytes": 5549,
+      "startup_to_first_ns": 55820018,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-txt-x2md-2.md",
+      "status": "success",
+      "case": "report-medium-txt",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 377077304,
+      "first_conversion_ns": 15803445,
+      "warm_ns": [
+        7163907,
+        7223099,
+        8096309,
+        8398200,
+        8271570
+      ],
+      "peak_worker_rss_bytes": 121942016,
+      "output_sha256": "60280750351d5529cc3bc79efeb489b07688cc5e185fbdcb7f4e477bec0aec6b",
+      "output_bytes": 313,
+      "startup_to_first_ns": 443380742,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-html-markitdown-2.md",
+      "status": "success",
+      "case": "report-small-html",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 421119834,
+      "first_conversion_ns": 508672917,
+      "warm_ns": [
+        494871429,
+        426766783,
+        564277864,
+        487007593,
+        484958093
+      ],
+      "peak_worker_rss_bytes": 151982080,
+      "output_sha256": "800a799dea5998895e2a1f67d37bad5ae388700c8afa2f199b45bec753fc6e94",
+      "output_bytes": 27648,
+      "startup_to_first_ns": 984797644,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-docx-markitdown-0.md",
+      "status": "success",
+      "case": "report-large-docx",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 380423476,
+      "first_conversion_ns": 17747206,
+      "warm_ns": [
+        9632184,
+        10935226,
+        10650430,
+        7540569,
+        13577734
+      ],
+      "peak_worker_rss_bytes": 122089472,
+      "output_sha256": "c46b6fd9af2772433577a8312cbd040874069f17e4abc5eaf8107bb4ce625c0f",
+      "output_bytes": 348,
+      "startup_to_first_ns": 446217197,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-epub-markitdown-0.md",
+      "status": "success",
+      "case": "report-small-epub",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4599576,
+      "first_conversion_ns": 65367003,
+      "warm_ns": [
+        59783372,
+        57780639,
+        60750231,
+        59798655,
+        60515260
+      ],
+      "peak_worker_rss_bytes": 38699008,
+      "output_sha256": "927e00e7c6e999075df5cda3aca6e0c5661d4e56014bf13b3b70c0b2451b341c",
+      "output_bytes": 23198,
+      "startup_to_first_ns": 120318029,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-large-pdf-x2md-0.md",
+      "status": "success",
+      "case": "report-large-pdf",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 376130427,
+      "first_conversion_ns": 128960185,
+      "warm_ns": [
+        137858971,
+        134449155,
+        124187909,
+        119044309,
+        120527620
+      ],
+      "peak_worker_rss_bytes": 124661760,
+      "output_sha256": "ded80f3ba657dcb6ba416e65c07f3ca4ebc9311a2d47226f296bff304f0cedf4",
+      "output_bytes": 26583,
+      "startup_to_first_ns": 555638413,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-epub-markitdown-2.md",
+      "status": "success",
+      "case": "report-large-epub",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 386078403,
+      "first_conversion_ns": 23137496,
+      "warm_ns": [
+        19049431,
+        23381879,
+        24226837,
+        24520089,
+        15344882
+      ],
+      "peak_worker_rss_bytes": 122191872,
+      "output_sha256": "792703a3ad67e6cbd7cc53be24c9abdae0a1555ca2057bb603110c6c151b1ba6",
+      "output_bytes": 283,
+      "startup_to_first_ns": 461234725,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-pptx-markitdown-0.md",
+      "status": "success",
+      "case": "report-small-pptx",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 380871156,
+      "first_conversion_ns": 137566921,
+      "warm_ns": [
+        121918258,
+        120521076,
+        117603148,
+        116490601,
+        127809458
+      ],
+      "peak_worker_rss_bytes": 124248064,
+      "output_sha256": "ded80f3ba657dcb6ba416e65c07f3ca4ebc9311a2d47226f296bff304f0cedf4",
+      "output_bytes": 26583,
+      "startup_to_first_ns": 572857707,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-epub-markitdown-0.md",
+      "status": "success",
+      "case": "report-large-epub",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4735304,
+      "first_conversion_ns": 159798,
+      "warm_ns": [
+        57037,
+        53670,
+        53189,
+        52678,
+        66316
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "fde047c60746c2dd8f9cb4e12b5fa88515a06e3bf795a1d9c196b4c2b177adb7",
+      "output_bytes": 4259,
+      "startup_to_first_ns": 58059077,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-csv-x2md-1.md",
+      "status": "success",
+      "case": "report-large-csv",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4814738,
+      "first_conversion_ns": 3859243,
+      "warm_ns": [
+        591756,
+        748348,
+        719329,
+        603671,
+        580634
+      ],
+      "peak_worker_rss_bytes": 36777984,
+      "output_sha256": "280c7fdd23082272e9294166d1ddeead8d4f72760741ccb57d9a5ae5daad0036",
+      "output_bytes": 230,
+      "startup_to_first_ns": 62826247,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-pdf-x2md-0.md",
+      "status": "success",
+      "case": "report-small-pdf",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 366989814,
+      "first_conversion_ns": 160114506,
+      "warm_ns": [
+        155047944,
+        159420089,
+        155082428,
+        151802951,
+        155852250
+      ],
+      "peak_worker_rss_bytes": 123301888,
+      "output_sha256": "60f5a919f106e0fda89f032193338e4f4eb098a5794b0969bd37844f75e0fe51",
+      "output_bytes": 7048,
+      "startup_to_first_ns": 578847305,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-pdf-markitdown-2.md",
+      "status": "success",
+      "case": "report-medium-pdf",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 426741566,
+      "first_conversion_ns": 15208163,
+      "warm_ns": [
+        9026518,
+        7279841,
+        7297878,
+        7685675,
+        6248594
+      ],
+      "peak_worker_rss_bytes": 121827328,
+      "output_sha256": "4d4f5c9cf7548eb143876d9ab1acbcaafcc2acffc870a584eda2adee308ed03f",
+      "output_bytes": 4258,
+      "startup_to_first_ns": 498618217,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-csv-markitdown-0.md",
+      "status": "success",
+      "case": "report-large-csv",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 4654349,
+      "first_conversion_ns": 118013,
+      "warm_ns": [
+        11313,
+        9289,
+        8868,
+        8448,
+        7876
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "10d9bdc08309632e71c656f5052fb6937764e757a57ee223031730a7570b4828",
+      "output_bytes": 221,
+      "startup_to_first_ns": 58053628,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-small-txt-x2md-2.md",
+      "status": "success",
+      "case": "report-small-txt",
+      "engine": "x2md",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 391918194,
+      "first_conversion_ns": 250246956,
+      "warm_ns": [
+        300669181,
+        292149448,
+        411650641,
+        241504219,
+        318645963
+      ],
+      "peak_worker_rss_bytes": 154198016,
+      "output_sha256": "68f60f32015ba49161c7a3ff2046961c0e78f3d93b281759fc00bf30dde31f9b",
+      "output_bytes": 6948,
+      "startup_to_first_ns": 691766489,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-docx-markitdown-0.md",
+      "status": "success",
+      "case": "report-medium-docx",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 386707477,
+      "first_conversion_ns": 102726216,
+      "warm_ns": [
+        86330992,
+        90293333,
+        84228437,
+        85726371,
+        90355145
+      ],
+      "peak_worker_rss_bytes": 128290816,
+      "output_sha256": "d0ab0f7ba8bda3212be84433ea40b5dde50e4d0fcc03034e5c693dc2f3f9977a",
+      "output_bytes": 26548,
+      "startup_to_first_ns": 545739654,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-html-markitdown-2.md",
+      "status": "success",
+      "case": "report-large-html",
+      "engine": "markitdown",
+      "sample": 2
+    },
+    {
+      "import_init_ns": 4720113,
+      "first_conversion_ns": 116629,
+      "warm_ns": [
+        12436,
+        10591,
+        9950,
+        9490,
+        9138
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "2479cbe070c613c2bc00ada14c660a6becf2bceed2c60996f0f7f66fd0ff97da",
+      "output_bytes": 5549,
+      "startup_to_first_ns": 55697223,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-txt-x2md-1.md",
+      "status": "success",
+      "case": "report-medium-txt",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4693279,
+      "first_conversion_ns": 149757,
+      "warm_ns": [
+        33649,
+        25893,
+        27636,
+        24601,
+        24771
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "fe7702d8021f9f274781a37f654a99af04da63cd42766de3ab811b7fd98f68b7",
+      "output_bytes": 101,
+      "startup_to_first_ns": 61118005,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-small-csv-x2md-1.md",
+      "status": "success",
+      "case": "report-small-csv",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 376378635,
+      "first_conversion_ns": 281202776,
+      "warm_ns": [
+        289667506,
+        271299656,
+        304623175,
+        276330571,
+        275881480
+      ],
+      "peak_worker_rss_bytes": 137265152,
+      "output_sha256": "4bec77b70a7e4ab3f53d5e2aac00e805e11fa118033990c9c91026a20f65908f",
+      "output_bytes": 28590,
+      "startup_to_first_ns": 706296911,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-large-pptx-markitdown-1.md",
+      "status": "success",
+      "case": "report-large-pptx",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 395386981,
+      "first_conversion_ns": 102903718,
+      "warm_ns": [
+        94325916,
+        98639568,
+        93432354,
+        90378866,
+        95415731
+      ],
+      "peak_worker_rss_bytes": 128774144,
+      "output_sha256": "dabae03c7ab9933db37b6734731acffee571e45441edf43c9c3a139a2d7701b0",
+      "output_bytes": 7139,
+      "startup_to_first_ns": 554183613,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-pptx-markitdown-1.md",
+      "status": "success",
+      "case": "report-medium-pptx",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 367692314,
+      "first_conversion_ns": 161805563,
+      "warm_ns": [
+        157161602,
+        168467260,
+        164964914,
+        156809657,
+        152909818
+      ],
+      "peak_worker_rss_bytes": 123179008,
+      "output_sha256": "60f5a919f106e0fda89f032193338e4f4eb098a5794b0969bd37844f75e0fe51",
+      "output_bytes": 7048,
+      "startup_to_first_ns": 580924427,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {}
+      },
+      "output": "outputs/report-medium-pdf-markitdown-1.md",
+      "status": "success",
+      "case": "report-medium-pdf",
+      "engine": "markitdown",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 4654716,
+      "first_conversion_ns": 1936497,
+      "warm_ns": [
+        1422494,
+        1532149,
+        1653066,
+        1530015,
+        1423907
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "f1badf58aebb6373c05affee52a306134fe0a4c31c37cfb6252c7b16b9e3a973",
+      "output_bytes": 26149,
+      "startup_to_first_ns": 58127111,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 100,
+        "markers_expected": 100,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-large-html-x2md-0.md",
+      "status": "success",
+      "case": "report-large-html",
+      "engine": "x2md",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 6034492,
+      "first_conversion_ns": 758164,
+      "warm_ns": [
+        414228,
+        408257,
+        400370,
+        394358,
+        395891
+      ],
+      "peak_worker_rss_bytes": 30056448,
+      "output_sha256": "7ba3d1b1c8262f2af17a6f1e756f0457ca1ad4948586990abf483883aae5c6e2",
+      "output_bytes": 6574,
+      "startup_to_first_ns": 57869655,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-medium-html-x2md-1.md",
+      "status": "success",
+      "case": "report-medium-html",
+      "engine": "x2md",
+      "sample": 1
+    },
+    {
+      "import_init_ns": 455419538,
+      "first_conversion_ns": 15591732,
+      "warm_ns": [
+        15968805,
+        9945608,
+        6808324,
+        6235781,
+        12054357
+      ],
+      "peak_worker_rss_bytes": 122015744,
+      "output_sha256": "9462719a21fee30b381010e7d596bd958134db5be6754809f2aa7c3c0f3ce862",
+      "output_bytes": 1108,
+      "startup_to_first_ns": 531309563,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 25,
+        "markers_expected": 25,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "table": true
+        }
+      },
+      "output": "outputs/report-medium-csv-markitdown-0.md",
+      "status": "success",
+      "case": "report-medium-csv",
+      "engine": "markitdown",
+      "sample": 0
+    },
+    {
+      "import_init_ns": 412442718,
+      "first_conversion_ns": 183291914,
+      "warm_ns": [
+        165210772,
+        264008852,
+        165249801,
+        289687998,
+        201609579
+      ],
+      "peak_worker_rss_bytes": 152334336,
+      "output_sha256": "11515d8650d121d717bfc4bd435ee205abb76011ff616808c5dc78ea11457c12",
+      "output_bytes": 324,
+      "startup_to_first_ns": 648749307,
+      "quality": {
+        "token_recall": 1.0,
+        "markers_found": 1,
+        "markers_expected": 1,
+        "markers_in_order": true,
+        "duplicate_markers": 0,
+        "structure": {
+          "heading": true,
+          "table": true,
+          "link": true
+        }
+      },
+      "output": "outputs/report-small-docx-markitdown-1.md",
+      "status": "success",
+      "case": "report-small-docx",
+      "engine": "markitdown",
+      "sample": 1
+    }
+  ]
+}
