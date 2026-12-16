@@ -2,3 +2,8 @@ tests/fixtures/pdf/*.pdf binary
 
 # Preserve fixture bytes, including text samples with intentional CRLF or spaces.
 e2e/fixtures/** -text
+
+# Benchmark hashes refer to the committed bytes on every platform.
+benchmarks/corpus/** -text
+benchmarks/corpus/*.pdf binary
+benchmarks/results/** -text

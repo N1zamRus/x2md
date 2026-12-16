@@ -3,6 +3,12 @@
 Write in plain English. Start with the [README](README.md) or
 [conversion guide](docs/guide.md) for usage and format details.
 
+## License
+
+Unless explicitly stated otherwise, contributions intentionally submitted for
+inclusion in x2md are dual-licensed under [MIT](LICENSE-MIT) and
+[Apache-2.0](LICENSE-APACHE), without additional terms or conditions.
+
 ## No signatures
 
 Do not add generated-by lines, tool attribution or signatures to commits,
@@ -44,6 +50,9 @@ Keep commits focused, inspect the staged diff and omit the commit body.
 Install stable Rust, rustfmt, Clippy and `just`. Run `just ci` before submitting
 code changes. [CI](.github/workflows/ci.yml) runs lint and tests on pull requests
 and also builds the release crate on `main`.
+Checks are selected by changed paths: core changes check Rust and Python,
+Python adapter changes check Python, and documentation-only changes skip builds.
+Releases always run all checks.
 
 | Command | Purpose |
 | --- | --- |
@@ -52,6 +61,13 @@ and also builds the release crate on `main`.
 | `just type` | Check all targets with Cargo |
 | `just test` | Run unit tests, integration tests and doctests |
 | `just build` | Build the release crate |
+
+The root is a Cargo workspace. Default commands check the Rust core; language
+adapters have explicit commands and do not add toolchain requirements to normal
+Rust development. For Python, install uv and run `just lint`, `just test` and
+`just package` from `bindings/python/`. See the
+[adapter conventions](https://github.com/deyna256/x2md/blob/main/bindings/README.md)
+and [Python guide](https://github.com/deyna256/x2md/blob/main/bindings/python/README.md).
 
 Install the PDF/DjVu tools and English/Russian OCR data listed in the
 [guide](docs/guide.md#ocr-settings) before running integration tests.
@@ -106,21 +122,34 @@ still need attention. Open a separate issue for work outside the PR's scope.
 
 ## Releases
 
-Update the version in `Cargo.toml` and `Cargo.lock` together. From a clean `main`,
+Update `workspace.package.version` in `Cargo.toml` and the root `Cargo.lock`
+together. The core and language adapters inherit this version. From a clean `main`,
 open [Actions → Release](https://github.com/deyna256/x2md/actions/workflows/release.yml)
 and select **Run workflow**. Enable **Run release checks without publishing**
 to test the release without publishing or creating a tag.
 
-The workflow runs CI and checks the package with `just publish-check`. A full
-release publishes to crates.io, tags the tested commit as `v<version>` and creates
-a GitHub Release. Pre-release versions are marked on GitHub. An existing tag
-and published crate must match the tested commit. To retry, use **Re-run failed
-jobs** on the original run.
+The workflow runs CI, including Python wheel checks, and checks the Rust package
+with `just publish-check`. A full release tags the tested commit as `v<version>`
+and creates a draft GitHub Release, publishes to crates.io and PyPI, then publishes
+the GitHub Release after both succeed. Pre-release versions are marked on GitHub.
+An existing tag and published crate must match the tested commit.
+
+To retry, use **Re-run failed jobs** on the original run, retaining its tested
+distribution artifacts. Matching PyPI uploads are skipped by filename and SHA-256;
+conflicting uploads stop the release. A failed publication leaves the tag and
+draft available for retry. A preview builds and checks packages without creating
+tags, releases or uploads.
 
 Publishing uses the configured [crates.io Trusted Publisher](https://crates.io/docs/trusted-publishing):
 repository `deyna256/x2md`, workflow `release.yml`, environment `crates-io`.
 GitHub OIDC provides a short-lived credential; no repository token secret is needed.
 `just package` builds and verifies a local `.crate` archive.
+
+For the existing PyPI `x2md` project, configure a GitHub Actions Trusted Publisher
+with owner `deyna256`, repository `x2md`, workflow filename `release.yml`, and
+environment `pypi`. Python publication uses the wheels and sdist from the same
+successful CI run. Keep the old `x2md-py` publisher until the first release from
+this repository succeeds, then remove its authorization.
 
 ## Documentation
 

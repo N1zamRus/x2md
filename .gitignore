@@ -1,4 +1,14 @@
 /target/
+/e2e/fixtures/*/*/actual.md
+
+# Python development and native build outputs
+__pycache__/
+.venv/
+.ruff_cache/
+*.pyc
+*.so
+*.pyd
+/bindings/python/dist/
 
 # Local credentials
 .env
