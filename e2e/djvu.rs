@@ -67,3 +67,23 @@ fn topography() {
 fn yellowstone() {
     assert_golden("djvu/yellowstone/input.djvu", FileFormat::Djvu);
 }
+
+#[test]
+fn russian_columns() {
+    assert_golden("djvu/russian-columns/input.djvu", FileFormat::Djvu);
+}
+
+#[test]
+fn russian_forms() {
+    assert_golden("djvu/russian-forms/input.djvu", FileFormat::Djvu);
+}
+
+#[test]
+fn russian_layout() {
+    assert_golden("djvu/russian-layout/input.djvu", FileFormat::Djvu);
+}
+
+#[test]
+fn russian_mixed_hybrid() {
+    assert_golden("djvu/russian-mixed-hybrid/input.djvu", FileFormat::Djvu);
+}
