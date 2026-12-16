@@ -3,92 +3,30 @@
 use crate::support::assert_golden;
 use x2md::FileFormat;
 
-#[test]
-fn formatted_report() {
-    assert_golden("djvu/formatted-report/input.djvu", FileFormat::Djvu);
+macro_rules! djvu_case {
+    ($name:ident, $path:literal) => {
+        #[test]
+        fn $name() {
+            assert_golden($path, FileFormat::Djvu);
+        }
+    };
 }
 
-#[test]
-fn annotation() {
-    assert_golden("djvu/annotation/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn biology_edna() {
-    assert_golden("djvu/biology-edna/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn climate_reading() {
-    assert_golden("djvu/climate-reading/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn food_security() {
-    assert_golden("djvu/food-security/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn food_systems() {
-    assert_golden("djvu/food-systems/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn groundwater() {
-    assert_golden("djvu/groundwater/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn lead_health() {
-    assert_golden("djvu/lead-health/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn physics_forces() {
-    assert_golden("djvu/physics-forces/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn programming_csharp() {
-    assert_golden("djvu/programming-csharp/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn strain() {
-    assert_golden("djvu/strain/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn topography() {
-    assert_golden("djvu/topography/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn yellowstone() {
-    assert_golden("djvu/yellowstone/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn russian_columns() {
-    assert_golden("djvu/russian-columns/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn russian_forms() {
-    assert_golden("djvu/russian-forms/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn russian_layout() {
-    assert_golden("djvu/russian-layout/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn russian_mixed_hybrid() {
-    assert_golden("djvu/russian-mixed-hybrid/input.djvu", FileFormat::Djvu);
-}
-
-#[test]
-fn russian_english() {
-    assert_golden("djvu/russian-english/input.djvu", FileFormat::Djvu);
-}
+djvu_case!(formatted_report, "djvu/formatted-report/input.djvu");
+djvu_case!(annotation, "djvu/annotation/input.djvu");
+djvu_case!(biology_edna, "djvu/biology-edna/input.djvu");
+djvu_case!(climate_reading, "djvu/climate-reading/input.djvu");
+djvu_case!(food_security, "djvu/food-security/input.djvu");
+djvu_case!(food_systems, "djvu/food-systems/input.djvu");
+djvu_case!(groundwater, "djvu/groundwater/input.djvu");
+djvu_case!(lead_health, "djvu/lead-health/input.djvu");
+djvu_case!(physics_forces, "djvu/physics-forces/input.djvu");
+djvu_case!(programming_csharp, "djvu/programming-csharp/input.djvu");
+djvu_case!(strain, "djvu/strain/input.djvu");
+djvu_case!(topography, "djvu/topography/input.djvu");
+djvu_case!(yellowstone, "djvu/yellowstone/input.djvu");
+djvu_case!(russian_columns, "djvu/russian-columns/input.djvu");
+djvu_case!(russian_forms, "djvu/russian-forms/input.djvu");
+djvu_case!(russian_layout, "djvu/russian-layout/input.djvu");
+djvu_case!(russian_mixed_hybrid, "djvu/russian-mixed-hybrid/input.djvu");
+djvu_case!(russian_english, "djvu/russian-english/input.djvu");
