@@ -67,3 +67,23 @@ fn topography() {
 fn yellowstone() {
     assert_golden("pdf/yellowstone/input.pdf", FileFormat::Pdf);
 }
+
+#[test]
+fn russian_columns() {
+    assert_golden("pdf/russian-columns/input.pdf", FileFormat::Pdf);
+}
+
+#[test]
+fn russian_forms() {
+    assert_golden("pdf/russian-forms/input.pdf", FileFormat::Pdf);
+}
+
+#[test]
+fn russian_layout() {
+    assert_golden("pdf/russian-layout/input.pdf", FileFormat::Pdf);
+}
+
+#[test]
+fn russian_mixed_hybrid() {
+    assert_golden("pdf/russian-mixed-hybrid/input.pdf", FileFormat::Pdf);
+}
