@@ -6,10 +6,17 @@ Markdown result with reviewed references. Run all cases or filter by format:
 ```sh
 cargo test --locked --test e2e
 cargo test --locked --test e2e docx::
+cargo test --locked --test e2e pdf::
 ```
 
 The target also runs with `cargo test --locked` and the existing `just ci`.
-The initial scaffold has helper checks only; format cases are added separately.
+PDF cases include a synthetic formatted report and educational documents; see
+their fixture READMEs for attribution, export details, and reuse restrictions.
+Their independent references currently expose PDF conversion differences, so the
+PDF golden tests do not all pass. Several references and third-party rights still
+need a full review before distribution.
+
+The educational cases are English-only; Russian coverage has been deferred.
 
 ## Layout
 
