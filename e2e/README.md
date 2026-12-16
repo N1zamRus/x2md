@@ -19,6 +19,7 @@ e2e/
   support.rs                    # shared conversion and exact comparison
   docx.rs                       # named DOCX tests
   pdf.rs                        # named PDF tests; other formats follow this pattern
+  djvu.rs                       # named DjVu tests
   fixtures/
     docx/
       report/
@@ -32,6 +33,11 @@ e2e/
     pdf/
       native-report/
         input.pdf
+        expected.md
+        README.md
+    djvu/
+      formatted-report/
+        input.djvu
         expected.md
         README.md
 ```
