@@ -87,3 +87,8 @@ fn russian_layout() {
 fn russian_mixed_hybrid() {
     assert_golden("pdf/russian-mixed-hybrid/input.pdf", FileFormat::Pdf);
 }
+
+#[test]
+fn russian_english() {
+    assert_golden("pdf/russian-english/input.pdf", FileFormat::Pdf);
+}
