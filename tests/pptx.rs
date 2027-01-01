@@ -10,9 +10,6 @@ const P: &str = "http://schemas.openxmlformats.org/presentationml/2006/main";
 const A: &str = "http://schemas.openxmlformats.org/drawingml/2006/main";
 const R: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 const REL: &str = "http://schemas.openxmlformats.org/package/2006/relationships";
-const MC: &str = "http://schemas.openxmlformats.org/markup-compatibility/2006";
-const A14: &str = "http://schemas.microsoft.com/office/drawing/2010/main";
-const M: &str = "http://schemas.openxmlformats.org/officeDocument/2006/math";
 
 type Deck = NamedTempFile;
 fn deck(slide: &str, extra: &[(&str, String)]) -> Deck {
@@ -56,75 +53,6 @@ fn slide(shapes: &str) -> String {
 }
 fn text_shape(text: &str) -> String {
     format!("<p:sp><p:txBody><a:p><a:r><a:t>{text}</a:t></a:r></a:p></p:txBody></p:sp>")
-}
-
-#[test]
-fn extracts_office_math_in_alternate_content_without_fallback_duplication() {
-    let shapes = format!(
-        r#"<mc:AlternateContent xmlns:mc="{MC}" xmlns:a14="{A14}"><mc:Choice Requires="a14"><p:sp><p:txBody><a:p><a:r><a:t>Before </a:t></a:r><a14:m><m:oMath xmlns:m="{M}"><m:f><m:num><m:r><m:t>1</m:t></m:r></m:num><m:den><m:r><m:t>2</m:t></m:r></m:den></m:f></m:oMath></a14:m><a:r><a:t> after</a:t></a:r></a:p></p:txBody></p:sp></mc:Choice><mc:Fallback>{}</mc:Fallback></mc:AlternateContent>"#,
-        text_shape("FALLBACK_SHOULD_NOT_APPEAR")
-    );
-    let input = deck(&slide(&shapes), &[]);
-    let markdown = convert(input.path()).unwrap();
-    assert!(markdown.contains("Before "), "{markdown:?}");
-    assert!(markdown.contains(r"\frac{1}{2}"), "{markdown:?}");
-    assert!(markdown.contains(" after"), "{markdown:?}");
-    assert!(
-        !markdown.contains("FALLBACK_SHOULD_NOT_APPEAR"),
-        "{markdown:?}"
-    );
-}
-
-#[test]
-fn uses_alternate_fallback_when_choice_namespace_is_not_supported() {
-    let shapes = format!(
-        r#"<mc:AlternateContent xmlns:mc="{MC}" xmlns:future="urn:unknown"><mc:Choice Requires="future">{}</mc:Choice><mc:Fallback>{}</mc:Fallback></mc:AlternateContent>"#,
-        text_shape("UNSUPPORTED_CHOICE"),
-        text_shape("Fallback text")
-    );
-    let input = deck(&slide(&shapes), &[]);
-    let markdown = convert(input.path()).unwrap();
-    assert!(markdown.contains("Fallback text"), "{markdown:?}");
-    assert!(!markdown.contains("UNSUPPORTED_CHOICE"), "{markdown:?}");
-}
-
-#[test]
-fn uses_fallback_for_unimplemented_a14_content() {
-    let shapes = format!(
-        r#"<mc:AlternateContent xmlns:mc="{MC}" xmlns:a14="{A14}"><mc:Choice Requires="a14"><a14:unknown>{}</a14:unknown></mc:Choice><mc:Fallback>{}</mc:Fallback></mc:AlternateContent>"#,
-        text_shape("UNSUPPORTED_CHOICE"),
-        text_shape("Fallback text")
-    );
-    let input = deck(&slide(&shapes), &[]);
-    let markdown = convert(input.path()).unwrap();
-    assert!(markdown.contains("Fallback text"), "{markdown:?}");
-    assert!(!markdown.contains("UNSUPPORTED_CHOICE"), "{markdown:?}");
-}
-
-#[test]
-fn reads_real_powerpoint_equations_in_display_and_inline_contexts() {
-    let fixtures = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/pptx");
-    let display = convert(&fixtures.join("math-omml.pptx")).unwrap();
-    let inline = convert(&fixtures.join("math-omml-inline.pptx")).unwrap();
-    for markdown in [&display, &inline] {
-        assert!(markdown.contains(r"\mathit{𝑥}^2"), "{markdown:?}");
-        assert!(markdown.contains(r"\text{+1=}"), "{markdown:?}");
-        assert!(markdown.contains(r"\mathit{𝑦}"), "{markdown:?}");
-    }
-    assert!(inline.contains("where "), "{inline:?}");
-    assert!(inline.contains(" holds"), "{inline:?}");
-}
-
-#[test]
-fn rejects_an_unsupported_powerpoint_equation_instead_of_dropping_it() {
-    let shapes = format!(
-        r#"<p:sp><p:txBody><a:p><a14:m xmlns:a14="{A14}"><m:oMath xmlns:m="{M}"><m:unknown><m:t>x</m:t></m:unknown></m:oMath></a14:m></a:p></p:txBody></p:sp>"#
-    );
-    let input = deck(&slide(&shapes), &[]);
-    assert!(matches!(
-        convert(input.path()),
-        Err(ConversionError::InvalidDocument(_))
-    ));
 }
 
 #[test]

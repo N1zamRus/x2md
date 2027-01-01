@@ -84,9 +84,6 @@ fn namespace_matches(prefix: &str, namespace: Option<&str>) -> bool {
                     | "http://purl.oclc.org/ooxml/officeDocument/relationships"
             )
         ),
-        "mc" => namespace == Some("http://schemas.openxmlformats.org/markup-compatibility/2006"),
-        "a14" => namespace == Some("http://schemas.microsoft.com/office/drawing/2010/main"),
-        "m" => namespace == Some(mt_omml::NAMESPACE),
         _ => false,
     }
 }
@@ -255,105 +252,14 @@ fn plain_text(node: Node<'_, '_>) -> String {
     }
     text
 }
-
-fn alternate_content<'a, 'd>(node: Node<'a, 'd>) -> Result<Node<'a, 'd>> {
-    for choice in node
-        .children()
-        .filter(|child| is_element(*child, "mc:Choice"))
-    {
-        let Some(requires) = choice.attribute("Requires") else {
-            continue;
-        };
-        let needs_a14 = requires.split_ascii_whitespace().any(|prefix| {
-            choice.lookup_namespace_uri(Some(prefix))
-                == Some("http://schemas.microsoft.com/office/drawing/2010/main")
-        });
-        let mut prefixes = requires.split_ascii_whitespace().peekable();
-        if prefixes.peek().is_some()
-            && prefixes.all(|prefix| {
-                matches!(
-                    choice.lookup_namespace_uri(Some(prefix)),
-                    Some("http://schemas.microsoft.com/office/drawing/2010/main")
-                        | Some("http://schemas.openxmlformats.org/drawingml/2006/main")
-                        | Some("http://schemas.openxmlformats.org/presentationml/2006/main")
-                )
-            })
-            && choice
-                .descendants()
-                .filter(|child| {
-                    child.is_element()
-                        && child.tag_name().namespace()
-                            == Some("http://schemas.microsoft.com/office/drawing/2010/main")
-                })
-                .all(|child| is_element(child, "a14:m"))
-            && (!needs_a14 || choice.descendants().any(|child| is_element(child, "a14:m")))
-        {
-            return Ok(choice);
-        }
-    }
-    child(node, "mc:Fallback").ok_or_else(|| invalid("Unsupported PPTX alternate content"))
-}
-
-fn render_math(node: Node<'_, '_>, cell: bool) -> Result<String> {
-    let math = if is_element(node, "m:oMath") || is_element(node, "m:oMathPara") {
-        node
-    } else {
-        node.children()
-            .find(|child| is_element(*child, "m:oMathPara") || is_element(*child, "m:oMath"))
-            .ok_or_else(|| invalid("Missing PPTX equation content"))?
-    };
-    let fragment = &math.document().input_text()[math.range()];
-    let formula = mt_omml::parse(fragment).map_err(|_| invalid("Unsupported PPTX equation"))?;
-    let latex = mt_tex::to_latex_standard(&formula);
-    if latex.trim().is_empty() {
-        return Err(invalid("Empty PPTX equation"));
-    }
-    let mut rendered = String::new();
-    md::push_inline_math(&mut rendered, &latex, cell, is_element(math, "m:oMathPara"));
-    if rendered.len() > MAX_SLIDE_MARKDOWN_BYTES {
-        return Err(invalid("PPTX equation exceeds slide Markdown limit"));
-    }
-    Ok(rendered)
-}
-
 fn render_paragraph(
     paragraph: Node<'_, '_>,
     relationships: &HashMap<String, Relationship>,
-    cell: bool,
 ) -> Result<String> {
     let mut output = String::new();
-    render_paragraph_children(paragraph, relationships, cell, &mut output, 0)?;
-    Ok(output)
-}
-
-fn render_paragraph_children(
-    paragraph: Node<'_, '_>,
-    relationships: &HashMap<String, Relationship>,
-    cell: bool,
-    output: &mut String,
-    depth: usize,
-) -> Result<()> {
-    if depth > MAX_GROUP_DEPTH {
-        return Err(invalid("PPTX alternate content nesting limit"));
-    }
     for run in paragraph.children().filter(Node::is_element) {
-        if is_element(run, "mc:AlternateContent") {
-            render_paragraph_children(
-                alternate_content(run)?,
-                relationships,
-                cell,
-                output,
-                depth + 1,
-            )?;
-            continue;
-        }
-        if is_element(run, "a14:m") || is_element(run, "m:oMath") || is_element(run, "m:oMathPara")
-        {
-            push_slide_text(output, &render_math(run, cell)?)?;
-            continue;
-        }
         if is_element(run, "a:br") {
-            push_slide_text(output, "<br>")?;
+            push_slide_text(&mut output, "<br>")?;
             continue;
         }
         if !(is_element(run, "a:r") || is_element(run, "a:fld")) {
@@ -376,9 +282,9 @@ fn render_paragraph_children(
             push_escaped(&mut destination, &rel.target, md::push_destination)?;
             value = format!("[{value}]({destination})");
         }
-        push_slide_text(output, &value)?;
+        push_slide_text(&mut output, &value)?;
     }
-    Ok(())
+    Ok(output)
 }
 fn render_body(
     body: Node<'_, '_>,
@@ -392,7 +298,7 @@ fn render_body(
         .children()
         .filter(|paragraph| is_element(*paragraph, "a:p"))
     {
-        let value = render_paragraph(paragraph, relationships, cell)?;
+        let value = render_paragraph(paragraph, relationships)?;
         if value.is_empty() {
             continue;
         }
@@ -758,15 +664,6 @@ fn render_shape(
 ) -> Result<()> {
     if depth > MAX_GROUP_DEPTH {
         return Err(invalid("group nesting limit"));
-    }
-    if is_element(shape, "mc:AlternateContent") {
-        for selected in alternate_content(shape)?
-            .children()
-            .filter(Node::is_element)
-        {
-            render_shape(package, selected, relationships, output, depth + 1)?;
-        }
-        return Ok(());
     }
     if is_element(shape, "p:grpSp") {
         for child in shape.children().filter(Node::is_element) {
