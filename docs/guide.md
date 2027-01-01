@@ -213,12 +213,15 @@ simplified fallback. Single-row layout tables with multiple lines also flatten
 line breaks and report `docx_table_simplified`. A missing or unsupported link target leaves the label as text
 and adds a warning. x2md omits headers and footers and does not fetch linked content.
 
-Composite Word list labels such as `3.1.` use embedded HTML list roles so their
-full labels remain visible. Decimal, zero-padded decimal, Roman numerals (up to
-3999), and alphabetic counters are supported, including common starting and
-restart settings. A Markdown viewer must allow embedded HTML for the intended
-nesting and spacing. Unsupported label formats or unresolved referenced levels
-are simplified with `docx_list_simplified`.
+Lists use ordinary Markdown without embedded HTML. Composite Word labels such as
+`3.1.` become nested decimal items such as `1.`. Roman, alphabetic and
+zero-padded labels are also simplified to decimal; such changes are reported as
+`docx_list_simplified`. Common start and restart settings are preserved where
+they can be represented in Markdown. Adjacent independent numbered lists may
+alternate between `.` and `)` markers to retain their separate starting numbers.
+Internal links to headings use generated
+heading slugs and depend on the viewer using a compatible slug convention.
+Targets that cannot be represented unambiguously are left as text with a warning.
 
 Footnotes become Markdown references numbered by first use, with their definitions
 at the end. Repeated references share one definition; separator and unreferenced
@@ -232,17 +235,18 @@ tracked insertions and moves. It does not include deleted revision content.
 Heading levels and list properties follow paragraph styles and their `basedOn`
 chains unless overridden on the paragraph.
 
-Bold and italic use Markdown markers for simple runs and `<strong>` and `<em>`
-for more complex runs after applying document defaults, paragraph and character
+Bold and italic use Markdown markers for simple runs after applying document defaults, paragraph and character
 styles, and direct run formatting. Heading-level bold is represented by the heading
 itself unless directly applied to a run. `basedOn` chains
 respect Word's toggle rules; direct run formatting takes precedence. Cyclic
 chains are ignored with a warning. Table and numbering styles are not resolved
-for bold and italic.
+for bold and italic. Runs that cannot safely be represented with Markdown
+markers retain their text without the formatting and produce a warning.
 
 Word formulas (OMML) in paragraphs become LaTeX math with `$...$` or `$$...$$`
 delimiters. Formulas in table cells stay inline so the table remains valid.
-Ordinary Word superscript and subscript runs use `<sup>` and `<sub>`. Use a
+Ordinary Word superscript and subscript runs retain their text without the
+vertical positioning and produce a warning. Use a
 Markdown renderer with LaTeX math support. If a formula cannot be converted,
 x2md writes a visible placeholder and records `docx_math_unsupported`.
 

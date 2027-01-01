@@ -82,8 +82,13 @@ pub fn convert_docx_with_backend<'a>(
     let markdown = String::from_utf8(output.stdout).map_err(|error| {
         ConversionError::BackendFailed(format!("Pandoc returned invalid UTF-8: {error}"))
     })?;
-    let has_html = pulldown_cmark::Parser::new_ext(&markdown, pulldown_cmark::Options::all())
-        .any(|event| matches!(event, pulldown_cmark::Event::Html(_) | pulldown_cmark::Event::InlineHtml(_)));
+    let has_html =
+        pulldown_cmark::Parser::new_ext(&markdown, pulldown_cmark::Options::all()).any(|event| {
+            matches!(
+                event,
+                pulldown_cmark::Event::Html(_) | pulldown_cmark::Event::InlineHtml(_)
+            )
+        });
     if has_html || markdown.lines().any(|line| line.trim() == "[TABLE]") {
         return Err(ConversionError::BackendFailed(
             "Pandoc could not represent the document safely without HTML; use the native DOCX converter.".into(),
@@ -97,7 +102,7 @@ pub fn convert_docx_with_backend<'a>(
             page: None,
         });
     }
-    if options.media_dir.is_none() && (markdown.contains("![") || markdown.contains("<img")) {
+    if options.media_dir.is_none() && markdown.contains("![") {
         warnings.push(ConversionWarning {
             code: "pandoc_media_not_extracted",
             message:

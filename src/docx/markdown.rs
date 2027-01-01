@@ -86,6 +86,7 @@ pub(super) fn render(
     let mut previous_list = false;
     let mut previous_checkbox = false;
     let mut list_widths: Vec<usize> = Vec::new();
+    let mut list_sequences: Vec<Option<(&str, u64, char)>> = Vec::new();
     let mut counters: HashMap<(&str, usize), u64> = HashMap::new();
     let mut restarted_lists: HashMap<(&str, usize), (&str, u64)> = HashMap::new();
     let mut text = String::new();
@@ -157,47 +158,51 @@ pub(super) fn render(
                 continue;
             }
             let mut marker = String::new();
+            let mut separate_nested_list = false;
             // shortcut: Infer unlisted checkboxes only in adjacent paragraphs; native Word controls need separate handling.
             let bullet = list_info
                 .is_some_and(|(_, _, definition, _)| value(definition, "numFmt") == Some("bullet"));
             let checkbox =
                 (bullet || !list) && style.heading.is_none() && checkbox_marker(&text).is_some();
-            let next_checkbox = nodes.peek().is_some_and(|next| {
-                if !next.has_tag_name((W, "p")) {
-                    return false;
-                }
-                let mut ignored = Vec::new();
-                let style = styles.paragraph(child(*next, "pPr"), &mut ignored);
-                if style.heading.is_some() || style.numbering.is_some() {
-                    return false;
-                }
-                next.children()
-                    .find(|n| n.has_tag_name((W, "r")))
-                    .is_some_and(|run| {
-                        let emphasis = style.run.emphasis(child(run, "rPr"), &mut ignored);
-                        let starts_with_symbol = child(run, "t")
-                            .and_then(|node| node.text())
-                            .is_some_and(|text| text.starts_with(['☑', '☒', '☐']));
-                        let text: String = next
-                            .descendants()
-                            .filter(|node| node.has_tag_name((W, "t")))
-                            .filter(|node| {
-                                !node.ancestors().any(|parent| {
-                                    parent.tag_name().namespace() == Some(W)
-                                        && matches!(
-                                            parent.tag_name().name(),
-                                            "del" | "moveFrom" | "drawing" | "pict" | "object"
-                                        )
+            let next_checkbox = checkbox
+                && !bullet
+                && !previous_checkbox
+                && nodes.peek().is_some_and(|next| {
+                    if !next.has_tag_name((W, "p")) {
+                        return false;
+                    }
+                    let mut ignored = Vec::new();
+                    let style = styles.paragraph(child(*next, "pPr"), &mut ignored);
+                    if style.heading.is_some() || style.numbering.is_some() {
+                        return false;
+                    }
+                    next.children()
+                        .find(|n| n.has_tag_name((W, "r")))
+                        .is_some_and(|run| {
+                            let emphasis = style.run.emphasis(child(run, "rPr"), &mut ignored);
+                            let starts_with_symbol = child(run, "t")
+                                .and_then(|node| node.text())
+                                .is_some_and(|text| text.starts_with(['☑', '☒', '☐']));
+                            let text: String = next
+                                .descendants()
+                                .filter(|node| node.has_tag_name((W, "t")))
+                                .filter(|node| {
+                                    !node.ancestors().any(|parent| {
+                                        parent.tag_name().namespace() == Some(W)
+                                            && matches!(
+                                                parent.tag_name().name(),
+                                                "del" | "moveFrom" | "drawing" | "pict" | "object"
+                                            )
+                                    })
                                 })
-                            })
-                            .filter_map(|node| node.text())
-                            .collect();
-                        !emphasis.bold
-                            && !emphasis.italic
-                            && starts_with_symbol
-                            && checkbox_marker(&text).is_some()
-                    })
-            });
+                                .filter_map(|node| node.text())
+                                .collect();
+                            !emphasis.bold
+                                && !emphasis.italic
+                                && starts_with_symbol
+                                && checkbox_marker(&text).is_some()
+                        })
+                });
             let task = checkbox && (bullet || previous_checkbox || next_checkbox);
             let mut checked_task = false;
             if task {
@@ -212,9 +217,14 @@ pub(super) fn render(
             if let Some((id, level, definition, start_override)) = list_info {
                 if !previous_list {
                     list_widths.clear();
+                    list_sequences.clear();
                     restarted_lists.clear();
                 }
                 let actual_level = level.min(list_widths.len());
+                list_sequences.truncate(actual_level + 1);
+                if list_sequences.len() <= actual_level {
+                    list_sequences.push(None);
+                }
                 if actual_level != level {
                     simplified_list = true;
                 }
@@ -265,8 +275,27 @@ pub(super) fn render(
                     }
                     let format = format.unwrap_or("decimal");
                     let current_number = *counter;
-                    marker = format!("{}. ", *counter);
+                    let delimiter = match list_sequences[actual_level] {
+                        Some((previous_id, next, delimiter)) => {
+                            let continues_restart = start_override.is_none()
+                                && previous_restart == Some((previous_id, current_number));
+                            if next != current_number || (previous_id != id && !continues_restart) {
+                                if delimiter == '.' { ')' } else { '.' }
+                            } else {
+                                delimiter
+                            }
+                        }
+                        None => '.',
+                    };
+                    separate_nested_list = actual_level > 0
+                        && actual_level == list_widths.len()
+                        && current_number != 1;
+                    marker = format!(
+                        "{}{delimiter} ",
+                        if *counter > 999_999_999 { 1 } else { *counter }
+                    );
                     *counter = counter.saturating_add(1);
+                    list_sequences[actual_level] = Some((id, *counter, delimiter));
                     if start_override.is_some() || previous_restart.is_some() {
                         restarted_lists.insert(bridge_key, (id, *counter));
                     }
@@ -280,6 +309,7 @@ pub(super) fn render(
                         simplified_list = true;
                     }
                 } else {
+                    list_sequences[actual_level] = None;
                     marker.push_str("- ");
                 }
                 let indent: usize = list_widths.iter().take(actual_level).sum();
@@ -298,7 +328,11 @@ pub(super) fn render(
                 );
             }
             if !markdown.is_empty() {
-                markdown.push_str(if previous_list && list { "\n" } else { "\n\n" });
+                markdown.push_str(if previous_list && list && !separate_nested_list {
+                    "\n"
+                } else {
+                    "\n\n"
+                });
             }
             if let Some(level) = style.heading {
                 markdown.push_str(&"######"[..level]);
@@ -369,6 +403,9 @@ fn internal_anchors<'a>(body: Node<'a, '_>, styles: &Styles<'_>) -> HashMap<&'a 
         .filter_map(|node| node.attribute((W, "anchor")))
         .filter(|name| safe_anchor(name))
         .collect();
+    if targets.is_empty() {
+        return HashMap::new();
+    }
     let mut counts = HashMap::new();
     for bookmark in body
         .descendants()
@@ -395,11 +432,10 @@ fn internal_anchors<'a>(body: Node<'a, '_>, styles: &Styles<'_>) -> HashMap<&'a 
         }
     }
     let mut headings = HashMap::<String, usize>::new();
+    let mut used_slugs = HashSet::new();
     let mut result = HashMap::new();
-    for paragraph in body
-        .descendants()
-        .filter(|node| node.has_tag_name((W, "p")))
-    {
+    let mut unknown_slug_seen = false;
+    for paragraph in visible_children(body, false).filter(|node| node.has_tag_name((W, "p"))) {
         if paragraph.ancestors().any(|node| {
             node.has_tag_name((W, "tbl"))
                 || node.tag_name().namespace() == Some(W)
@@ -421,14 +457,37 @@ fn internal_anchors<'a>(body: Node<'a, '_>, styles: &Styles<'_>) -> HashMap<&'a 
         // shortcut: Only plain text headings get automatic links; complex bookmarks remain plain text.
         if paragraph.descendants().any(|node| {
             node.tag_name().namespace() == Some(M)
-                || node.has_tag_name((W, "drawing"))
-                || node.has_tag_name((W, "footnoteReference"))
+                || node.tag_name().namespace() == Some(W)
+                    && matches!(
+                        node.tag_name().name(),
+                        "drawing"
+                            | "pict"
+                            | "object"
+                            | "footnoteReference"
+                            | "br"
+                            | "cr"
+                            | "tab"
+                            | "noBreakHyphen"
+                    )
         }) {
+            unknown_slug_seen = true;
+            continue;
+        }
+        if unknown_slug_seen {
             continue;
         }
         let title: String = paragraph
             .descendants()
             .filter(|node| node.has_tag_name((W, "t")))
+            .filter(|node| {
+                !node.ancestors().any(|parent| {
+                    parent.tag_name().namespace() == Some(W)
+                        && matches!(
+                            parent.tag_name().name(),
+                            "del" | "moveFrom" | "drawing" | "object" | "pict"
+                        )
+                })
+            })
             .filter_map(|node| node.text())
             .collect();
         let slug: String = title
@@ -449,11 +508,16 @@ fn internal_anchors<'a>(body: Node<'a, '_>, styles: &Styles<'_>) -> HashMap<&'a 
             continue;
         }
         let count = headings.entry(slug.clone()).or_default();
-        let target = if *count == 0 {
-            slug
+        let mut target = if *count == 0 {
+            slug.clone()
         } else {
             format!("{slug}-{count}")
         };
+        while used_slugs.contains(&target) {
+            *count += 1;
+            target = format!("{slug}-{count}");
+        }
+        used_slugs.insert(target.clone());
         *count += 1;
         for bookmark in visible_children(paragraph, false)
             .filter(|node| node.has_tag_name((W, "bookmarkStart")))
@@ -541,38 +605,7 @@ fn table(
                 );
             }
             out.push(' ');
-            for (index, p) in visible_children(cell, true)
-                .filter(|n| n.has_tag_name((W, "p")))
-                .enumerate()
-            {
-                if index > 0 {
-                    out.push(' ');
-                    if !layout {
-                        warn(
-                            warnings,
-                            "docx_table_simplified",
-                            "Paragraph breaks in a table cell were flattened.",
-                        );
-                    }
-                }
-                let style = styles.paragraph(child(p, "pPr"), warnings);
-                let run_style = if child(p, "pPr").and_then(|props| value(props, "pStyle"))
-                    == Some("TableHeading")
-                {
-                    style.run.without_inherited_bold()
-                } else {
-                    style.run
-                };
-                inline(
-                    out,
-                    p,
-                    references,
-                    warnings,
-                    MathLayout::Cell,
-                    images,
-                    run_style,
-                )?;
-            }
+            table_cell(out, cell, references, warnings, images, styles, layout)?;
             out.push_str(" |");
             count += 1;
         }
@@ -593,6 +626,49 @@ fn table(
             }
         }
         check_size(out)?;
+    }
+    Ok(())
+}
+
+fn table_cell(
+    out: &mut String,
+    cell: Node<'_, '_>,
+    references: &mut References<'_, '_>,
+    warnings: &mut Vec<ConversionWarning>,
+    images: &mut Option<&mut ExportImage<'_>>,
+    styles: &Styles<'_>,
+    layout: bool,
+) -> Result<(), ConversionError> {
+    for (index, paragraph) in visible_children(cell, true)
+        .filter(|node| node.has_tag_name((W, "p")))
+        .enumerate()
+    {
+        if index > 0 {
+            out.push(' ');
+            if !layout {
+                warn(
+                    warnings,
+                    "docx_table_simplified",
+                    "Paragraph breaks in a table cell were flattened.",
+                );
+            }
+        }
+        let props = child(paragraph, "pPr");
+        let style = styles.paragraph(props, warnings);
+        let run_style = if props.and_then(|props| value(props, "pStyle")) == Some("TableHeading") {
+            style.run.without_inherited_bold()
+        } else {
+            style.run
+        };
+        inline(
+            out,
+            paragraph,
+            references,
+            warnings,
+            MathLayout::Cell,
+            images,
+            run_style,
+        )?;
     }
     Ok(())
 }
@@ -709,6 +785,9 @@ fn merged_table(
         return Ok(false);
     }
     let columns = expected_width.unwrap_or(0);
+    if grid.len().saturating_mul(columns) > 10_000 {
+        return Ok(false);
+    }
     let mut rows = vec![vec![None; columns]; grid.len()];
     for (row_index, row) in grid.iter().enumerate() {
         for (cell_index, cell) in row.iter().enumerate() {
@@ -729,36 +808,15 @@ fn merged_table(
         let mut rendered_row = Vec::new();
         for cell in row {
             let mut markdown = String::new();
-            for (index, paragraph) in visible_children(cell.node, true)
-                .filter(|node| node.has_tag_name((W, "p")))
-                .enumerate()
-            {
-                if index > 0 {
-                    markdown.push(' ');
-                    warn(
-                        warnings,
-                        "docx_table_simplified",
-                        "Paragraph breaks in a table cell were flattened.",
-                    );
-                }
-                let style = styles.paragraph(child(paragraph, "pPr"), warnings);
-                let run_style = if child(paragraph, "pPr").and_then(|props| value(props, "pStyle"))
-                    == Some("TableHeading")
-                {
-                    style.run.without_inherited_bold()
-                } else {
-                    style.run
-                };
-                inline(
-                    &mut markdown,
-                    paragraph,
-                    references,
-                    warnings,
-                    MathLayout::Cell,
-                    images,
-                    run_style,
-                )?;
-            }
+            table_cell(
+                &mut markdown,
+                cell.node,
+                references,
+                warnings,
+                images,
+                styles,
+                false,
+            )?;
             rendered_row.push(markdown);
         }
         rendered.push(rendered_row);
@@ -1057,7 +1115,13 @@ fn run(
         let trailing_space = content.len() > content.trim_end_matches(char::is_whitespace).len();
         let prior_marker = out[..start].ends_with('*');
         let safe_start = trimmed.chars().next().is_some_and(char::is_alphanumeric);
-        let safe_end = trimmed.chars().last().is_some_and(char::is_alphanumeric) || trailing_space;
+        let last_run = !run.next_siblings().skip(1).any(|node| {
+            node.is_element()
+                && !node.has_tag_name((W, "bookmarkEnd"))
+                && !node.has_tag_name((W, "proofErr"))
+        });
+        let safe_end =
+            trimmed.chars().last().is_some_and(char::is_alphanumeric) || trailing_space || last_run;
         if safe_start && safe_end && !prior_marker && !trimmed.contains(['\n', '[', ']', '`']) {
             let leading = content.len() - content.trim_start_matches(char::is_whitespace).len();
             let trailing = content.len() - content.trim_end_matches(char::is_whitespace).len();

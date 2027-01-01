@@ -49,8 +49,11 @@ fn pandoc_preserves_project_docx_structure() {
     ] {
         assert!(checklist.contains(item), "{item}");
     }
-    let cells = convert_docx_with_backend(fixture("merged-cells"), Ocr::default(), &backend).unwrap_err();
-    assert!(matches!(cells, ConversionError::BackendFailed(ref message) if message.contains("without HTML")));
+    let cells =
+        convert_docx_with_backend(fixture("merged-cells"), Ocr::default(), &backend).unwrap_err();
+    assert!(
+        matches!(cells, ConversionError::BackendFailed(ref message) if message.contains("without HTML"))
+    );
     let lists = convert("nested-lists");
     for text in [
         "  - Collect data",
@@ -74,8 +77,14 @@ fn pandoc_preserves_project_docx_structure() {
         assert!(formulas.contains(text), "{text}");
     }
     for markdown in [&checklist, &lists, &notes, &formulas] {
-        assert!(!pulldown_cmark::Parser::new_ext(markdown, pulldown_cmark::Options::all()).any(|event|
-            matches!(event, pulldown_cmark::Event::Html(_) | pulldown_cmark::Event::InlineHtml(_))));
+        assert!(
+            !pulldown_cmark::Parser::new_ext(markdown, pulldown_cmark::Options::all()).any(
+                |event| matches!(
+                    event,
+                    pulldown_cmark::Event::Html(_) | pulldown_cmark::Event::InlineHtml(_)
+                )
+            )
+        );
     }
     let bytes = std::fs::read(fixture("footnotes")).unwrap();
     let mut reader = Cursor::new(bytes.clone());
