@@ -142,3 +142,9 @@ Licensed under either the [MIT license](LICENSE-MIT) or the
 [Conversion guide](docs/guide.md) · [API reference](https://docs.rs/x2md) ·
 [Report a conversion bug](https://github.com/deyna256/x2md/issues/new?template=issue.md) ·
 [Contribute](CONTRIBUTING.md) · [Benchmarks](#benchmarks) · [License](#license)
+
+## Optional Pandoc DOCX backend
+
+Rust callers can select `DocxBackend::Pandoc(PandocOptions)` with `convert_docx_with_backend`. Pandoc is an independently installed executable. Options select its executable, optional data directory, and optional output directory for extracted media. Without a media directory, image links may require additional handling and a warning is emitted. A Lua filter turns consecutive top-level checkbox-prefixed paragraphs into Markdown task lists. Existing conversion APIs continue to use the native backend.
+
+Python callers can use `convert_docx(source, backend="pandoc", pandoc="pandoc", pandoc_data_dir=None, media_dir=None)` or select the default `backend="native"`. Pandoc is distributed under GPL-2.0-or-later; assess the distribution terms for the intended deployment.

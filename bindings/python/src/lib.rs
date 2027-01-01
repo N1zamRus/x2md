@@ -210,6 +210,38 @@ fn convert(py: Python<'_>, args: RawJob) -> PyResult<(String, Report)> {
 }
 
 #[pyfunction]
+fn convert_docx_backend(
+    py: Python<'_>,
+    args: RawJob,
+    backend: String,
+    executable: PathBuf,
+    data_dir: Option<PathBuf>,
+    media_dir: Option<PathBuf>,
+) -> PyResult<(String, Report)> {
+    let mut job = Job::new(py, args)?;
+    let selected = match backend.as_str() {
+        "native" => core::DocxBackend::Native,
+        "pandoc" => core::DocxBackend::Pandoc(core::PandocOptions {
+            executable,
+            data_dir,
+            media_dir,
+        }),
+        _ => {
+            return Err(PyValueError::new_err(
+                "backend must be 'native' or 'pandoc'",
+            ));
+        }
+    };
+    let doc = py
+        .detach(move || {
+            let (source, _, ocr) = job.args();
+            core::convert_docx_with_backend(source, ocr, &selected)
+        })
+        .map_err(|e| error(py, e))?;
+    Ok((doc.markdown, report(doc.report)))
+}
+
+#[pyfunction]
 fn convert_to(py: Python<'_>, args: RawJob, output: Py<PyAny>) -> PyResult<Report> {
     let mut job = Job::new(py, args)?;
     py.detach(move || {
@@ -336,6 +368,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     module.add("ConversionError", module.py().get_type::<ConversionError>())?;
     module.add_function(wrap_pyfunction!(convert, module)?)?;
+    module.add_function(wrap_pyfunction!(convert_docx_backend, module)?)?;
     module.add_function(wrap_pyfunction!(convert_to, module)?)?;
     module.add_function(wrap_pyfunction!(iter_markdown, module)?)?;
     module.add_function(wrap_pyfunction!(with_images, module)?)?;

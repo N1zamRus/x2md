@@ -76,6 +76,7 @@ pub(super) fn append(
 ) -> Result<(), ConversionError> {
     let mut references = References {
         links: hyperlinks(rels),
+        anchors: Default::default(),
         footnotes: Footnotes::default(),
     };
     for (index, note) in notes.into_iter().enumerate() {

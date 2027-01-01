@@ -83,11 +83,15 @@ impl<'s> Styles<'s> {
                         .unwrap_or("0"),
                 )
             });
+        let mut run_emphasis = self.defaults.toggled(inherited.emphasis);
+        if heading.is_some() {
+            run_emphasis.bold = false;
+        }
         ParagraphStyle {
             heading,
             numbering,
             run: RunStyle {
-                inherited: self.defaults.toggled(inherited.emphasis),
+                inherited: run_emphasis,
                 characters: &self.characters,
             },
         }
@@ -95,6 +99,11 @@ impl<'s> Styles<'s> {
 }
 
 impl RunStyle<'_, '_> {
+    pub(super) fn without_inherited_bold(mut self) -> Self {
+        self.inherited.bold = false;
+        self
+    }
+
     pub(super) fn emphasis(
         self,
         props: Option<Node<'_, '_>>,

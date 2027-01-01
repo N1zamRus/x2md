@@ -74,6 +74,15 @@ class ConversionTests(unittest.TestCase):
         chunks = list(x2md.iter_markdown(data, FileFormat.Pptx))
         self.assertEqual("".join(chunk.markdown for chunk in chunks), document.markdown)
 
+    def test_pptx_powerpoint_math_through_public_api(self):
+        fixtures = Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "pptx"
+        for name in ("math-omml.pptx", "math-omml-inline.pptx"):
+            with self.subTest(fixture=name):
+                document = x2md.convert(str(fixtures / name), FileFormat.Pptx, Ocr(OcrMode.Off))
+                self.assertIn(r"\mathit{𝑥}^2", document.markdown)
+                self.assertIn(r"\text{+1=}", document.markdown)
+                self.assertIn(r"\mathit{𝑦}", document.markdown)
+
     def test_sources_results_and_ocr(self):
         data = "<h1>Привет</h1>".encode()
         reader = BytesIO(b"x" + data)

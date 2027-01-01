@@ -153,6 +153,18 @@ def convert(source: _Input, format: FileFormat, ocr: Ocr = Ocr()) -> MarkdownDoc
     return MarkdownDocument(markdown, _report(report))
 
 
+def convert_docx(
+    source: _Input, ocr: Ocr = Ocr(), *, backend: str = "native",
+    pandoc: str | PathLike[str] = "pandoc",
+    pandoc_data_dir: str | PathLike[str] | None = None,
+    media_dir: str | PathLike[str] | None = None,
+) -> MarkdownDocument:
+    markdown, report = _native.convert_docx_backend(
+        _args(source, FileFormat.Docx, ocr), backend, pandoc, pandoc_data_dir, media_dir
+    )
+    return MarkdownDocument(markdown, _report(report))
+
+
 def convert_to(source: _Input, format: FileFormat, ocr: Ocr, output: _Writer) -> ConversionReport:
     return _report(_native.convert_to(_args(source, format, ocr), output))
 
@@ -188,6 +200,7 @@ __all__ = [
     "OcrMode",
     "Source",
     "convert",
+    "convert_docx",
     "convert_docx_to_with_images",
     "convert_many",
     "convert_odt_to_with_images",

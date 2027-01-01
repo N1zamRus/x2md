@@ -22,6 +22,8 @@ mod markdown;
 mod ocr;
 mod odt;
 mod package;
+#[cfg(not(target_arch = "wasm32"))]
+mod pandoc_docx;
 mod pdf;
 mod pptx;
 mod table;
@@ -37,6 +39,8 @@ pub use conversion::{
     iter_markdown,
 };
 pub use error::ConversionError;
+#[cfg(not(target_arch = "wasm32"))]
+pub use pandoc_docx::{DocxBackend, PandocOptions, convert_docx_with_backend};
 
 /// Input formats supported by x2md.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

@@ -203,13 +203,22 @@ Exceeding a limit returns `InvalidDocument`.
 
 ## DOCX
 
-Use `FileFormat::Docx` for the main body of a Word document. Headings, flat
-bulleted and numbered lists, external `http`, `https` and `mailto` links, and
-simple tables follow the order of the source. The first table row becomes the
-Markdown header. Literal Markdown punctuation is escaped. A missing or unsupported
-link target leaves the label as text and adds a warning. Nested lists are flattened
-and merged cells are simplified. x2md omits headers and footers and does
-not fetch linked content.
+Use `FileFormat::Docx` for the main body of a Word document. Headings, nested
+bulleted and decimal lists, external `http`, `https` and `mailto` links, internal
+links to unambiguous supported bookmarks, and tables follow the source order.
+The first table row usually becomes the Markdown header. Merged cells in supported
+grids are expanded by repeating their contents, so Markdown does not retain the
+original merging; x2md reports `docx_table_simplified`. Complex grids use a
+simplified fallback. Single-row layout tables with multiple lines also flatten
+line breaks and report `docx_table_simplified`. A missing or unsupported link target leaves the label as text
+and adds a warning. x2md omits headers and footers and does not fetch linked content.
+
+Composite Word list labels such as `3.1.` use embedded HTML list roles so their
+full labels remain visible. Decimal, zero-padded decimal, Roman numerals (up to
+3999), and alphabetic counters are supported, including common starting and
+restart settings. A Markdown viewer must allow embedded HTML for the intended
+nesting and spacing. Unsupported label formats or unresolved referenced levels
+are simplified with `docx_list_simplified`.
 
 Footnotes become Markdown references numbered by first use, with their definitions
 at the end. Repeated references share one definition; separator and unreferenced
@@ -223,8 +232,10 @@ tracked insertions and moves. It does not include deleted revision content.
 Heading levels and list properties follow paragraph styles and their `basedOn`
 chains unless overridden on the paragraph.
 
-Bold and italic use `<strong>` and `<em>` after applying document defaults,
-paragraph and character styles, and direct run formatting. `basedOn` chains
+Bold and italic use Markdown markers for simple runs and `<strong>` and `<em>`
+for more complex runs after applying document defaults, paragraph and character
+styles, and direct run formatting. Heading-level bold is represented by the heading
+itself unless directly applied to a run. `basedOn` chains
 respect Word's toggle rules; direct run formatting takes precedence. Cyclic
 chains are ignored with a warning. Table and numbering styles are not resolved
 for bold and italic.

@@ -3,7 +3,7 @@ use crate::conversion::warn;
 use crate::markdown::{escape_paragraph_start, push_destination, push_inline_math, push_text};
 use crate::{ConversionError, ConversionWarning, MarkdownChunk};
 use roxmltree::{Document, Node};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 mod footnotes;
 mod styles;
@@ -19,6 +19,7 @@ const MAX_MARKDOWN_BYTES: usize = 64 << 20;
 
 struct References<'a, 'i> {
     links: HashMap<&'a str, &'a str>,
+    anchors: HashMap<&'a str, String>,
     footnotes: Footnotes<'a, 'i>,
 }
 
@@ -27,6 +28,15 @@ enum MathLayout {
     Paragraph,
     Inline,
     Cell,
+}
+
+fn restarts_after(definition: Option<Node<'_, '_>>, parent_level: usize, level: usize) -> bool {
+    let restart = definition.and_then(|node| value(node, "lvlRestart"));
+    match restart.and_then(|value| value.parse::<usize>().ok()) {
+        Some(0) => false,
+        Some(value) if value <= level => parent_level < value,
+        _ => parent_level < level,
+    }
 }
 
 pub(super) fn render(
@@ -53,40 +63,80 @@ pub(super) fn render(
         .flat_map(|(id, n)| {
             n.children()
                 .filter(|n| n.has_tag_name((W, "lvl")))
-                .filter_map(move |level| {
-                    Some(((id, level.attribute((W, "ilvl"))?), value(level, "numFmt")?))
-                })
+                .filter_map(move |level| Some(((id, level.attribute((W, "ilvl"))?), level)))
+        })
+        .collect();
+    let overrides: HashMap<_, _> = elements(numbering, W, "num")
+        .flat_map(|num| {
+            num.attribute((W, "numId")).into_iter().flat_map(move |id| {
+                num.children()
+                    .filter(|child| child.has_tag_name((W, "lvlOverride")))
+                    .filter_map(move |node| Some(((id, node.attribute((W, "ilvl"))?), node)))
+            })
         })
         .collect();
     let mut references = References {
         links: hyperlinks(rels),
+        anchors: internal_anchors(body, &styles),
         footnotes: Footnotes::new(footnotes)?,
     };
 
     let mut markdown = String::new();
     let mut warnings = Vec::new();
     let mut previous_list = false;
+    let mut previous_checkbox = false;
+    let mut list_widths: Vec<usize> = Vec::new();
+    let mut counters: HashMap<(&str, usize), u64> = HashMap::new();
+    let mut restarted_lists: HashMap<(&str, usize), (&str, u64)> = HashMap::new();
     let mut text = String::new();
-    for node in visible_children(body, false) {
+    let mut nodes = visible_children(body, false).peekable();
+    while let Some(node) = nodes.next() {
         if node.has_tag_name((W, "p")) {
             let style = styles.paragraph(child(node, "pPr"), &mut warnings);
-            let mut marker = "";
+            let mut list_info = None;
             let mut simplified_list = false;
             if style.heading.is_none()
                 && let Some((id, level)) = style.numbering
             {
-                let format = numbers
-                    .get(id)
-                    .and_then(|&id| formats.get(&(id, level)).copied());
-                marker = match format {
-                    Some("bullet") => "- ",
-                    Some("decimal") => "1. ",
-                    _ => "",
-                };
-                // shortcut: Flatten nested items and use Markdown numbering; extend if Word counters matter.
-                simplified_list = level != "0" || marker.is_empty();
+                let override_level = overrides.get(&(id, level)).copied();
+                let definition = override_level
+                    .and_then(|node| child(node, "lvl"))
+                    .or_else(|| {
+                        numbers
+                            .get(id)
+                            .and_then(|&id| formats.get(&(id, level)).copied())
+                    });
+                let parsed = level.parse::<usize>().ok().filter(|level| *level <= 8);
+                if let (Some(level), Some(definition)) = (parsed, definition)
+                    && matches!(
+                        value(definition, "numFmt"),
+                        Some(
+                            "bullet"
+                                | "decimal"
+                                | "decimalZero"
+                                | "lowerLetter"
+                                | "upperLetter"
+                                | "lowerRoman"
+                                | "upperRoman"
+                        )
+                    )
+                {
+                    if value(definition, "lvlRestart")
+                        .is_some_and(|restart| restart.parse::<usize>().is_err())
+                    {
+                        simplified_list = true;
+                    }
+                    let start_override =
+                        override_level.and_then(|node| value(node, "startOverride"));
+                    if start_override.is_some_and(|start| start.parse::<u64>().is_err()) {
+                        simplified_list = true;
+                    }
+                    list_info = Some((id, level, definition, start_override));
+                } else {
+                    simplified_list = true;
+                }
             }
-            let list = !marker.is_empty();
+            let mut list = list_info.is_some();
             let layout = if list || style.heading.is_some() {
                 MathLayout::Inline
             } else {
@@ -103,7 +153,142 @@ pub(super) fn render(
                 style.run,
             )?;
             if text.trim().is_empty() {
+                previous_checkbox = false;
                 continue;
+            }
+            let mut marker = String::new();
+            // shortcut: Infer unlisted checkboxes only in adjacent paragraphs; native Word controls need separate handling.
+            let bullet = list_info
+                .is_some_and(|(_, _, definition, _)| value(definition, "numFmt") == Some("bullet"));
+            let checkbox =
+                (bullet || !list) && style.heading.is_none() && checkbox_marker(&text).is_some();
+            let next_checkbox = nodes.peek().is_some_and(|next| {
+                if !next.has_tag_name((W, "p")) {
+                    return false;
+                }
+                let mut ignored = Vec::new();
+                let style = styles.paragraph(child(*next, "pPr"), &mut ignored);
+                if style.heading.is_some() || style.numbering.is_some() {
+                    return false;
+                }
+                next.children()
+                    .find(|n| n.has_tag_name((W, "r")))
+                    .is_some_and(|run| {
+                        let emphasis = style.run.emphasis(child(run, "rPr"), &mut ignored);
+                        let starts_with_symbol = child(run, "t")
+                            .and_then(|node| node.text())
+                            .is_some_and(|text| text.starts_with(['☑', '☒', '☐']));
+                        let text: String = next
+                            .descendants()
+                            .filter(|node| node.has_tag_name((W, "t")))
+                            .filter(|node| {
+                                !node.ancestors().any(|parent| {
+                                    parent.tag_name().namespace() == Some(W)
+                                        && matches!(
+                                            parent.tag_name().name(),
+                                            "del" | "moveFrom" | "drawing" | "pict" | "object"
+                                        )
+                                })
+                            })
+                            .filter_map(|node| node.text())
+                            .collect();
+                        !emphasis.bold
+                            && !emphasis.italic
+                            && starts_with_symbol
+                            && checkbox_marker(&text).is_some()
+                    })
+            });
+            let task = checkbox && (bullet || previous_checkbox || next_checkbox);
+            let mut checked_task = false;
+            if task {
+                let (checked, remainder) = checkbox_marker(&text).expect("checkbox checked above");
+                checked_task = checked;
+                if !bullet {
+                    marker.push_str(if checked { "- [x] " } else { "- [ ] " });
+                }
+                text = remainder.to_owned();
+                list = true;
+            }
+            if let Some((id, level, definition, start_override)) = list_info {
+                if !previous_list {
+                    list_widths.clear();
+                    restarted_lists.clear();
+                }
+                let actual_level = level.min(list_widths.len());
+                if actual_level != level {
+                    simplified_list = true;
+                }
+                counters.retain(|(candidate, existing_level), _| {
+                    if *existing_level <= level {
+                        return true;
+                    }
+                    let key = existing_level.to_string();
+                    let child_definition = overrides
+                        .get(&(*candidate, key.as_str()))
+                        .and_then(|node| child(*node, "lvl"))
+                        .or_else(|| {
+                            numbers
+                                .get(candidate)
+                                .and_then(|id| formats.get(&(*id, key.as_str())).copied())
+                        });
+                    !restarts_after(child_definition, level, *existing_level)
+                });
+                restarted_lists.retain(|(abstract_id, existing_level), _| {
+                    if *existing_level <= level {
+                        return true;
+                    }
+                    let key = existing_level.to_string();
+                    !restarts_after(
+                        formats.get(&(*abstract_id, key.as_str())).copied(),
+                        level,
+                        *existing_level,
+                    )
+                });
+                let format = value(definition, "numFmt");
+                if format != Some("bullet") {
+                    let start = start_override
+                        .or_else(|| value(definition, "start"))
+                        .and_then(|s| s.parse::<u64>().ok())
+                        .unwrap_or(1);
+                    let abstract_id = numbers.get(id).copied().unwrap_or(id);
+                    let bridge_key = (abstract_id, level);
+                    let previous_restart = restarted_lists.get(&bridge_key).copied();
+                    let counter = counters.entry((id, level)).or_insert(start);
+                    if start_override.is_some() && previous_restart.map(|state| state.0) != Some(id)
+                    {
+                        *counter = start;
+                    } else if start_override.is_none()
+                        && let Some((previous_id, next)) = previous_restart
+                        && previous_id != id
+                    {
+                        *counter = next;
+                    }
+                    let format = format.unwrap_or("decimal");
+                    let current_number = *counter;
+                    marker = format!("{}. ", *counter);
+                    *counter = counter.saturating_add(1);
+                    if start_override.is_some() || previous_restart.is_some() {
+                        restarted_lists.insert(bridge_key, (id, *counter));
+                    }
+                    let default_pattern = format!("%{}.", level + 1);
+                    let pattern = value(definition, "lvlText").unwrap_or(&default_pattern);
+                    if format != "decimal"
+                        || pattern != default_pattern
+                        || !matches!(value(definition, "suff"), None | Some("tab" | "space"))
+                        || current_number > 999_999_999
+                    {
+                        simplified_list = true;
+                    }
+                } else {
+                    marker.push_str("- ");
+                }
+                let indent: usize = list_widths.iter().take(actual_level).sum();
+                list_widths.truncate(actual_level);
+                list_widths.push(marker.len());
+                marker.insert_str(0, &" ".repeat(indent));
+            }
+            if task && bullet {
+                marker.push_str(if checked_task { "[x] " } else { "[ ] " });
             }
             if simplified_list {
                 warn(
@@ -119,12 +304,13 @@ pub(super) fn render(
                 markdown.push_str(&"######"[..level]);
                 markdown.push(' ');
             } else if list {
-                markdown.push_str(marker);
+                markdown.push_str(&marker);
             } else {
                 escape_paragraph_start(&mut text, 0);
             }
             markdown.push_str(text.trim_end_matches('\n'));
             previous_list = list;
+            previous_checkbox = task && !bullet;
         } else if node.has_tag_name((W, "tbl")) {
             table(
                 &mut markdown,
@@ -135,6 +321,7 @@ pub(super) fn render(
                 &styles,
             )?;
             previous_list = false;
+            previous_checkbox = false;
         }
         check_size(&markdown)?;
     }
@@ -156,6 +343,132 @@ pub(super) fn render(
     })
 }
 
+fn checkbox_marker(text: &str) -> Option<(bool, &str)> {
+    let mut chars = text.chars();
+    let checked = match chars.next()? {
+        '☑' | '☒' => true,
+        '☐' => false,
+        _ => return None,
+    };
+    let rest = chars.as_str().strip_prefix(' ')?;
+    (!rest.trim().is_empty()).then_some((checked, rest))
+}
+
+fn safe_anchor(anchor: &str) -> bool {
+    !anchor.is_empty()
+        && anchor.len() <= 128
+        && anchor
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'.'))
+}
+
+fn internal_anchors<'a>(body: Node<'a, '_>, styles: &Styles<'_>) -> HashMap<&'a str, String> {
+    let targets: HashSet<_> = body
+        .descendants()
+        .filter(|node| node.has_tag_name((W, "hyperlink")))
+        .filter_map(|node| node.attribute((W, "anchor")))
+        .filter(|name| safe_anchor(name))
+        .collect();
+    let mut counts = HashMap::new();
+    for bookmark in body
+        .descendants()
+        .filter(|node| node.has_tag_name((W, "bookmarkStart")))
+    {
+        if !bookmark
+            .parent()
+            .is_some_and(|node| node.has_tag_name((W, "p")))
+            || bookmark.ancestors().any(|node| {
+                node.tag_name().namespace() == Some(W)
+                    && matches!(
+                        node.tag_name().name(),
+                        "del" | "moveFrom" | "drawing" | "object" | "pict"
+                    )
+            })
+        {
+            continue;
+        }
+        if let Some(name) = bookmark
+            .attribute((W, "name"))
+            .filter(|name| targets.contains(name))
+        {
+            *counts.entry(name).or_insert(0usize) += 1;
+        }
+    }
+    let mut headings = HashMap::<String, usize>::new();
+    let mut result = HashMap::new();
+    for paragraph in body
+        .descendants()
+        .filter(|node| node.has_tag_name((W, "p")))
+    {
+        if paragraph.ancestors().any(|node| {
+            node.has_tag_name((W, "tbl"))
+                || node.tag_name().namespace() == Some(W)
+                    && matches!(
+                        node.tag_name().name(),
+                        "del" | "moveFrom" | "drawing" | "object" | "pict"
+                    )
+        }) {
+            continue;
+        }
+        let mut ignored = Vec::new();
+        if styles
+            .paragraph(child(paragraph, "pPr"), &mut ignored)
+            .heading
+            .is_none()
+        {
+            continue;
+        }
+        // shortcut: Only plain text headings get automatic links; complex bookmarks remain plain text.
+        if paragraph.descendants().any(|node| {
+            node.tag_name().namespace() == Some(M)
+                || node.has_tag_name((W, "drawing"))
+                || node.has_tag_name((W, "footnoteReference"))
+        }) {
+            continue;
+        }
+        let title: String = paragraph
+            .descendants()
+            .filter(|node| node.has_tag_name((W, "t")))
+            .filter_map(|node| node.text())
+            .collect();
+        let slug: String = title
+            .trim()
+            .to_lowercase()
+            .chars()
+            .filter_map(|ch| {
+                if ch.is_alphanumeric() || matches!(ch, '-' | '_') {
+                    Some(ch)
+                } else if ch.is_whitespace() {
+                    Some('-')
+                } else {
+                    None
+                }
+            })
+            .collect();
+        if slug.is_empty() {
+            continue;
+        }
+        let count = headings.entry(slug.clone()).or_default();
+        let target = if *count == 0 {
+            slug
+        } else {
+            format!("{slug}-{count}")
+        };
+        *count += 1;
+        for bookmark in visible_children(paragraph, false)
+            .filter(|node| node.has_tag_name((W, "bookmarkStart")))
+        {
+            if let Some(name) = bookmark
+                .attribute((W, "name"))
+                .filter(|name| counts.get(name) == Some(&1))
+            {
+                result.insert(name, target.clone());
+            }
+        }
+    }
+    result
+}
+
 fn table(
     out: &mut String,
     table: Node<'_, '_>,
@@ -164,6 +477,9 @@ fn table(
     images: &mut Option<&mut ExportImage<'_>>,
     styles: &Styles<'_>,
 ) -> Result<(), ConversionError> {
+    if merged_table(out, table, references, warnings, images, styles)? {
+        return Ok(());
+    }
     let rows = visible_children(table, false).filter(|n| n.has_tag_name((W, "tr")));
     let cells = |row| visible_children(row, false).filter(|n| n.has_tag_name((W, "tc")));
     let columns = rows
@@ -174,8 +490,38 @@ fn table(
     if columns == 0 {
         return Ok(());
     }
+    // shortcut: A single row with multi-line cells is treated as a layout table.
+    let layout = columns > 1
+        && rows.clone().count() == 1
+        && rows.clone().next().is_some_and(|row| {
+            cells(row).any(|cell| {
+                visible_children(cell, true)
+                    .filter(|n| n.has_tag_name((W, "p")))
+                    .count()
+                    > 1
+                    || cell
+                        .descendants()
+                        .any(|node| node.has_tag_name((W, "br")) || node.has_tag_name((W, "cr")))
+            })
+        });
     if !out.is_empty() {
         out.push_str("\n\n");
+    }
+    if layout {
+        warn(
+            warnings,
+            "docx_table_simplified",
+            "Line breaks in a layout table were flattened.",
+        );
+        out.push('|');
+        for _ in 0..columns {
+            out.push_str("  |");
+        }
+        out.push_str("\n|");
+        for _ in 0..columns {
+            out.push_str(" --- |");
+        }
+        out.push('\n');
     }
     for (index, row) in rows.enumerate() {
         if index > 0 {
@@ -200,9 +546,23 @@ fn table(
                 .enumerate()
             {
                 if index > 0 {
-                    out.push_str("<br>");
+                    out.push(' ');
+                    if !layout {
+                        warn(
+                            warnings,
+                            "docx_table_simplified",
+                            "Paragraph breaks in a table cell were flattened.",
+                        );
+                    }
                 }
                 let style = styles.paragraph(child(p, "pPr"), warnings);
+                let run_style = if child(p, "pPr").and_then(|props| value(props, "pStyle"))
+                    == Some("TableHeading")
+                {
+                    style.run.without_inherited_bold()
+                } else {
+                    style.run
+                };
                 inline(
                     out,
                     p,
@@ -210,7 +570,7 @@ fn table(
                     warnings,
                     MathLayout::Cell,
                     images,
-                    style.run,
+                    run_style,
                 )?;
             }
             out.push_str(" |");
@@ -223,7 +583,7 @@ fn table(
                 "Some table formatting was not preserved.",
             );
         }
-        if index == 0 {
+        if index == 0 && !layout {
             for _ in count..columns {
                 out.push_str("  |");
             }
@@ -235,6 +595,202 @@ fn table(
         check_size(out)?;
     }
     Ok(())
+}
+
+struct MergedCell<'a, 'i> {
+    node: Node<'a, 'i>,
+    column: usize,
+    colspan: usize,
+    rowspan: usize,
+}
+
+fn merged_table(
+    out: &mut String,
+    table: Node<'_, '_>,
+    references: &mut References<'_, '_>,
+    warnings: &mut Vec<ConversionWarning>,
+    images: &mut Option<&mut ExportImage<'_>>,
+    styles: &Styles<'_>,
+) -> Result<bool, ConversionError> {
+    let has_merge = table
+        .descendants()
+        .any(|node| node.has_tag_name((W, "gridSpan")) || node.has_tag_name((W, "vMerge")));
+    if !has_merge {
+        return Ok(false);
+    }
+    // shortcut: Complex cell contents use the existing renderer until HTML math, images and notes are supported.
+    if table.descendants().any(|node| {
+        node.has_tag_name((W, "tbl")) && node != table
+            || node.has_tag_name((W, "drawing"))
+            || node.has_tag_name((W, "pict"))
+            || node.has_tag_name((W, "object"))
+            || node.has_tag_name((W, "footnoteReference"))
+            || node.has_tag_name((M, "oMath"))
+            || node.has_tag_name((M, "oMathPara"))
+    }) {
+        return Ok(false);
+    }
+    let mut grid: Vec<Vec<MergedCell<'_, '_>>> = Vec::new();
+    let mut active: HashMap<usize, (usize, usize, usize)> = HashMap::new();
+    let mut expected_width = None;
+    let mut total_cells = 0usize;
+    for row in visible_children(table, false).filter(|node| node.has_tag_name((W, "tr"))) {
+        if child(row, "trPr").is_some_and(|props| {
+            child(props, "gridBefore").is_some() || child(props, "gridAfter").is_some()
+        }) {
+            return Ok(false);
+        }
+        let row_index = grid.len();
+        grid.push(Vec::new());
+        let mut next_active = HashMap::new();
+        let mut column = 0usize;
+        for cell in visible_children(row, false).filter(|node| node.has_tag_name((W, "tc"))) {
+            total_cells += 1;
+            let props = child(cell, "tcPr");
+            let span = match props.and_then(|props| child(props, "gridSpan")) {
+                None => 1,
+                Some(span) => match span
+                    .attribute((W, "val"))
+                    .and_then(|v| v.parse::<usize>().ok())
+                {
+                    Some(span @ 1..=512) => span,
+                    _ => return Ok(false),
+                },
+            };
+            if column + span > 512 || total_cells > 10_000 {
+                return Ok(false);
+            }
+            let merge = props.and_then(|props| child(props, "vMerge"));
+            let continuation = match merge.map(|node| node.attribute((W, "val"))) {
+                None | Some(Some("restart")) => false,
+                Some(None | Some("continue")) => true,
+                _ => return Ok(false),
+            };
+            if continuation {
+                if cell.descendants().any(|node| {
+                    node.has_tag_name((W, "t")) && !node.text().unwrap_or_default().is_empty()
+                        || node.tag_name().namespace() == Some(W)
+                            && matches!(
+                                node.tag_name().name(),
+                                "tab" | "br" | "cr" | "noBreakHyphen" | "bookmarkStart"
+                            )
+                }) {
+                    return Ok(false);
+                }
+                let Some(&(origin_row, origin_cell, width)) = active.get(&column) else {
+                    return Ok(false);
+                };
+                if width != span {
+                    return Ok(false);
+                }
+                grid[origin_row][origin_cell].rowspan += 1;
+                next_active.insert(column, (origin_row, origin_cell, span));
+            } else {
+                let cell_index = grid[row_index].len();
+                grid[row_index].push(MergedCell {
+                    node: cell,
+                    column,
+                    colspan: span,
+                    rowspan: 1,
+                });
+                if merge.is_some() {
+                    next_active.insert(column, (row_index, cell_index, span));
+                }
+            }
+            column += span;
+        }
+        if column == 0 || expected_width.is_some_and(|width| width != column) {
+            return Ok(false);
+        }
+        expected_width = Some(column);
+        active = next_active;
+    }
+    if grid.is_empty() {
+        return Ok(false);
+    }
+    let columns = expected_width.unwrap_or(0);
+    let mut rows = vec![vec![None; columns]; grid.len()];
+    for (row_index, row) in grid.iter().enumerate() {
+        for (cell_index, cell) in row.iter().enumerate() {
+            for grid_row in rows.iter_mut().skip(row_index).take(cell.rowspan) {
+                for slot in grid_row.iter_mut().skip(cell.column).take(cell.colspan) {
+                    if slot.replace((row_index, cell_index)).is_some() {
+                        return Ok(false);
+                    }
+                }
+            }
+        }
+    }
+    if rows.iter().any(|row| row.iter().any(Option::is_none)) {
+        return Ok(false);
+    }
+    let mut rendered = Vec::new();
+    for row in &grid {
+        let mut rendered_row = Vec::new();
+        for cell in row {
+            let mut markdown = String::new();
+            for (index, paragraph) in visible_children(cell.node, true)
+                .filter(|node| node.has_tag_name((W, "p")))
+                .enumerate()
+            {
+                if index > 0 {
+                    markdown.push(' ');
+                    warn(
+                        warnings,
+                        "docx_table_simplified",
+                        "Paragraph breaks in a table cell were flattened.",
+                    );
+                }
+                let style = styles.paragraph(child(paragraph, "pPr"), warnings);
+                let run_style = if child(paragraph, "pPr").and_then(|props| value(props, "pStyle"))
+                    == Some("TableHeading")
+                {
+                    style.run.without_inherited_bold()
+                } else {
+                    style.run
+                };
+                inline(
+                    &mut markdown,
+                    paragraph,
+                    references,
+                    warnings,
+                    MathLayout::Cell,
+                    images,
+                    run_style,
+                )?;
+            }
+            rendered_row.push(markdown);
+        }
+        rendered.push(rendered_row);
+    }
+    if !out.is_empty() {
+        out.push_str("\n\n");
+    }
+    for (row_index, row) in rows.iter().enumerate() {
+        if row_index > 0 {
+            out.push('\n');
+        }
+        out.push('|');
+        for &(origin_row, origin_cell) in row.iter().flatten() {
+            out.push(' ');
+            out.push_str(&rendered[origin_row][origin_cell]);
+            out.push_str(" |");
+            check_size(out)?;
+        }
+        if row_index == 0 {
+            out.push_str("\n|");
+            for _ in 0..columns {
+                out.push_str(" --- |");
+            }
+        }
+    }
+    warn(
+        warnings,
+        "docx_table_simplified",
+        "Merged cells were expanded into repeated Markdown cells.",
+    );
+    check_size(out)?;
+    Ok(true)
 }
 
 fn inline(
@@ -254,6 +810,7 @@ fn inline(
                 warnings,
                 images,
                 style,
+                math_layout,
                 &mut references.footnotes,
             )?;
         } else if node.has_tag_name((M, "oMath")) || node.has_tag_name((M, "oMathPara")) {
@@ -263,7 +820,10 @@ fn inline(
                 .attribute((R, "id"))
                 .and_then(|id| references.links.get(id).copied())
                 .filter(|url| crate::markdown::safe_external_link(url));
-            if url.is_some() {
+            let anchor = node
+                .attribute((W, "anchor"))
+                .and_then(|name| references.anchors.get(name));
+            if url.is_some() || anchor.is_some() {
                 out.push('[');
             }
             for child in visible_children(node, false).filter(|n| n.has_tag_name((W, "r"))) {
@@ -273,12 +833,18 @@ fn inline(
                     warnings,
                     images,
                     style,
+                    math_layout,
                     &mut references.footnotes,
                 )?;
             }
-            if let Some(url) = url {
+            if url.is_some() || anchor.is_some() {
                 out.push_str("](");
-                push_limited(out, url, push_destination)?;
+                if let Some(url) = url {
+                    push_limited(out, url, push_docx_destination)?;
+                } else if let Some(anchor) = anchor {
+                    out.push('#');
+                    out.push_str(anchor);
+                }
                 out.push(')');
                 check_size(out)?;
             } else {
@@ -313,18 +879,106 @@ fn math(
         return check_size(out);
     };
 
+    let latex = normalize_simple_formula(latex);
     let display = node.has_tag_name((M, "oMathPara"));
     if display && matches!(layout, MathLayout::Paragraph) {
         if !out.is_empty() && !out.ends_with("\n\n") {
             out.push_str("\n\n");
         }
         out.push_str("$$\n");
-        out.push_str(latex);
+        out.push_str(&latex);
         out.push_str("\n$$\n\n");
     } else {
-        push_inline_math(out, latex, matches!(layout, MathLayout::Cell), display);
+        push_inline_math(out, &latex, matches!(layout, MathLayout::Cell), display);
     }
     check_size(out)
+}
+
+fn normalize_simple_formula(latex: &str) -> String {
+    // shortcut: Only normalize the known minus spelling; complex TeX keeps the library output.
+    if !latex.contains(r"\mathbin {−}")
+        || [r"\text", r"\operatorname", r"\begin", r"\verb"]
+            .iter()
+            .any(|part| latex.contains(part))
+    {
+        return latex.to_owned();
+    }
+    let input = latex.replace(r"\mathbin {−}", "-");
+    let mut result = String::new();
+    let mut chars = input.chars().peekable();
+    while let Some(ch) = chars.next() {
+        if ch == '\\' && chars.clone().take(2).collect::<String>() == "pm" {
+            let mut probe = chars.clone();
+            probe.next();
+            probe.next();
+            if probe.peek().is_none_or(|next| !next.is_ascii_alphabetic()) {
+                chars.next();
+                chars.next();
+                while result.ends_with(' ') {
+                    result.pop();
+                }
+                if !result.is_empty() && !result.ends_with(['{', '(', '[']) {
+                    result.push(' ');
+                }
+                result.push_str(r"\pm");
+                while chars.peek() == Some(&' ') {
+                    chars.next();
+                }
+                if chars
+                    .peek()
+                    .is_some_and(|next| !matches!(next, '}' | ')' | ']'))
+                {
+                    result.push(' ');
+                }
+                continue;
+            }
+        }
+        if ch == '=' || ch == '-' {
+            let previous = result.chars().rev().find(|c| !c.is_whitespace());
+            let unary = ch == '-'
+                && previous
+                    .is_none_or(|c| matches!(c, '{' | '(' | '[' | '=' | '+' | '-' | '^' | '_'));
+            if !unary && previous != Some('\\') {
+                while result.ends_with(' ') {
+                    result.pop();
+                }
+                if !result.is_empty() {
+                    result.push(' ');
+                }
+                result.push(ch);
+                while chars.peek() == Some(&' ') {
+                    chars.next();
+                }
+                if chars.peek().is_some() {
+                    result.push(' ');
+                }
+                continue;
+            }
+        }
+        result.push(ch);
+    }
+    result
+}
+
+#[cfg(test)]
+mod formula_tests {
+    use super::normalize_simple_formula;
+
+    #[test]
+    fn normalizes_binary_and_unary_minus_without_reordering() {
+        let input = r"x=\frac{\mathbin {−}b\pm \sqrt{b^2\mathbin {−}4ac}}{2a}";
+        let output = normalize_simple_formula(input);
+        assert_eq!(output, r"x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}");
+        assert_eq!(
+            mt_tex::parse(&input.replace('−', "-")).unwrap(),
+            mt_tex::parse(&output).unwrap()
+        );
+        assert_eq!(
+            normalize_simple_formula(r"\text{a\mathbin {−}b}"),
+            r"\text{a\mathbin {−}b}"
+        );
+        assert_eq!(normalize_simple_formula(r"x^-2\mathbin {−}y"), r"x^-2 - y");
+    }
 }
 
 fn run(
@@ -333,30 +987,40 @@ fn run(
     warnings: &mut Vec<ConversionWarning>,
     images: &mut Option<&mut ExportImage<'_>>,
     style: RunStyle<'_, '_>,
+    layout: MathLayout,
     footnotes: &mut Footnotes<'_, '_>,
 ) -> Result<(), ConversionError> {
     let start = out.len();
     let props = child(run, "rPr");
     let emphasis = style.emphasis(props, warnings);
-    let tags = [
-        emphasis.bold.then_some(("<strong>", "</strong>")),
-        emphasis.italic.then_some(("<em>", "</em>")),
-        match props.and_then(|p| value(p, "vertAlign")) {
-            Some("superscript") => Some(("<sup>", "</sup>")),
-            Some("subscript") => Some(("<sub>", "</sub>")),
-            _ => None,
-        },
-    ];
-    for (open, _) in tags.iter().flatten() {
-        out.push_str(open);
+    if matches!(
+        props.and_then(|p| value(p, "vertAlign")),
+        Some("superscript" | "subscript")
+    ) {
+        warn(
+            warnings,
+            "docx_inline_format_simplified",
+            "Superscript or subscript formatting was omitted.",
+        );
     }
-    let content_start = out.len();
     for node in run
         .children()
         .filter(|n| n.tag_name().namespace() == Some(W))
     {
         match node.tag_name().name() {
-            "t" => push_limited(out, node.text().unwrap_or_default(), push_text)?,
+            "t" => {
+                let text = node.text().unwrap_or_default();
+                if !matches!(layout, MathLayout::Paragraph) && text.contains(['\n', '\r']) {
+                    warn(
+                        warnings,
+                        "docx_inline_format_simplified",
+                        "A line break was flattened inside a list, heading or table cell.",
+                    );
+                    push_limited(out, text, push_docx_inline_text)?;
+                } else {
+                    push_limited(out, text, push_docx_text)?;
+                }
+            }
             "drawing" | "pict" | "object" => {
                 let Some(export) = images.as_deref_mut() else {
                     continue;
@@ -367,7 +1031,18 @@ fn run(
             "footnoteRef" => footnotes.after_marker = true,
             "tab" if std::mem::take(&mut footnotes.after_marker) => continue,
             "tab" => out.push_str("&#9;"),
-            "br" | "cr" => out.push_str("<br>"),
+            "br" | "cr" => {
+                if matches!(layout, MathLayout::Paragraph) {
+                    out.push_str("  \n");
+                } else {
+                    out.push(' ');
+                    warn(
+                        warnings,
+                        "docx_inline_format_simplified",
+                        "A line break was flattened inside a list, heading or table cell.",
+                    );
+                }
+            }
             "noBreakHyphen" => out.push('\u{2011}'),
             _ => continue,
         }
@@ -376,11 +1051,30 @@ fn run(
         }
         check_size(out)?;
     }
-    if out.len() == content_start {
-        out.truncate(start);
-    } else {
-        for (_, close) in tags.into_iter().rev().flatten() {
-            out.push_str(close);
+    if out.len() > start && (emphasis.bold || emphasis.italic) {
+        let content = &out[start..];
+        let trimmed = content.trim_matches(char::is_whitespace);
+        let trailing_space = content.len() > content.trim_end_matches(char::is_whitespace).len();
+        let prior_marker = out[..start].ends_with('*');
+        let safe_start = trimmed.chars().next().is_some_and(char::is_alphanumeric);
+        let safe_end = trimmed.chars().last().is_some_and(char::is_alphanumeric) || trailing_space;
+        if safe_start && safe_end && !prior_marker && !trimmed.contains(['\n', '[', ']', '`']) {
+            let leading = content.len() - content.trim_start_matches(char::is_whitespace).len();
+            let trailing = content.len() - content.trim_end_matches(char::is_whitespace).len();
+            let marker = match (emphasis.bold, emphasis.italic) {
+                (true, true) => "***",
+                (true, false) => "**",
+                _ => "*",
+            };
+            let end = out.len() - trailing;
+            out.insert_str(end, marker);
+            out.insert_str(start + leading, marker);
+        } else {
+            warn(
+                warnings,
+                "docx_inline_format_simplified",
+                "Some inline formatting was omitted.",
+            );
         }
     }
     check_size(out)
@@ -435,6 +1129,29 @@ fn drawing(
         }
     }
     Ok(())
+}
+
+fn push_docx_text(out: &mut String, text: &str) {
+    let start = out.len();
+    push_text(out, text);
+    let fixed = out[start..].replace("<br>", "  \n").replace(" \\$ ", " $ ");
+    out.replace_range(start.., &fixed);
+}
+
+fn push_docx_inline_text(out: &mut String, text: &str) {
+    let start = out.len();
+    push_docx_text(out, text);
+    let fixed = out[start..].replace("  \n", " ");
+    out.replace_range(start.., &fixed);
+}
+
+fn push_docx_destination(out: &mut String, destination: &str) {
+    let start = out.len();
+    push_destination(out, destination);
+    if !destination.contains(';') {
+        let fixed = out[start..].replace("&amp;", "&");
+        out.replace_range(start.., &fixed);
+    }
 }
 
 fn push_description(out: &mut String, text: &str) -> Result<(), ConversionError> {

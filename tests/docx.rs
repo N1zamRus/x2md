@@ -137,8 +137,27 @@ fn preserves_literal_text_and_links_in_markdown_cells() {
         concat!(
             "\\*\\*literal stars\\*\\* &lt;tag&gt;\n\n1\\. Not a list\n\n",
             "| A \\| B |\n| --- |\n",
-            "| First<br>line<br>[A \\[link\\]](https://example.invalid/a_\\(b\\)?x=1&amp;y=2) |\n",
+            "| First line [A \\[link\\]](https://example.invalid/a_\\(b\\)?x=1&y=2) |\n",
         )
+    );
+}
+
+#[test]
+fn preserves_link_destinations_that_resemble_html_entities() {
+    let bytes = docx(
+        r#"<w:p><w:hyperlink r:id="rId1"><w:r><w:t>Link</w:t></w:r></w:hyperlink></w:p>"#,
+        &[(RELS, &links("https://example.invalid/?a=1&amp;copy;"))],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    let target = pulldown_cmark::Parser::new(&result.markdown).find_map(|event| match event {
+        pulldown_cmark::Event::Start(pulldown_cmark::Tag::Link { dest_url, .. }) => {
+            Some(dest_url.into_string())
+        }
+        _ => None,
+    });
+    assert_eq!(
+        target.as_deref(),
+        Some("https://example.invalid/?a=1&copy;")
     );
 }
 
@@ -167,6 +186,436 @@ fn keeps_visible_controls_fields_and_revisions_in_order() {
         "Total: 100 EUR\n\n[Reference](https://example.invalid/docx)\n\n| Table value |\n| --- |\n\nEnd.\n"
     );
     assert!(doc.report.warnings.is_empty());
+}
+
+#[test]
+fn avoids_raw_html_in_project_docx_outputs() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("e2e/fixtures/docx");
+    for case in ["footnotes", "formulas", "merged-cells", "multilingual-report", "nested-lists"] {
+        let result = convert(root.join(case).join("input.docx"), FileFormat::Docx, Ocr::default()).unwrap();
+        let events = pulldown_cmark::Parser::new_ext(&result.markdown, pulldown_cmark::Options::all());
+        assert!(!events.into_iter().any(|e| matches!(e, pulldown_cmark::Event::Html(_) | pulldown_cmark::Event::InlineHtml(_))), "{case}: {}", result.markdown);
+    }
+}
+
+#[test]
+fn uses_unique_markdown_heading_anchors() {
+    let styles = format!(r#"<w:styles xmlns:w="{W}"><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style></w:styles>"#);
+    let bytes = docx(
+        r#"<w:p><w:hyperlink w:anchor="one"><w:r><w:t>First</w:t></w:r></w:hyperlink><w:r><w:t> </w:t></w:r><w:hyperlink w:anchor="two"><w:r><w:t>Second</w:t></w:r></w:hyperlink></w:p>
+        <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:bookmarkStart w:id="1" w:name="one"/><w:r><w:t>Target</w:t></w:r></w:p>
+        <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:bookmarkStart w:id="2" w:name="two"/><w:r><w:t>Target</w:t></w:r></w:p>"#,
+        &[("word/styles.xml", &styles)],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(result.markdown, "[First](#target) [Second](#target-1)\n\n# Target\n\n# Target\n");
+    assert!(result.report.warnings.is_empty());
+}
+
+#[test]
+fn preserves_valid_internal_links_without_inventing_missing_anchors() {
+    let styles = format!(r#"<w:styles xmlns:w="{W}"><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style></w:styles>"#);
+    let bytes = docx(
+        r##"<w:p><w:hyperlink w:anchor="section1"><w:r><w:t>Contents</w:t></w:r></w:hyperlink></w:p>
+        <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:bookmarkStart w:id="1" w:name="section1"/><w:r><w:t>Target</w:t></w:r><w:bookmarkEnd w:id="1"/></w:p>
+        <w:p><w:hyperlink w:anchor="missing"><w:r><w:t>Missing</w:t></w:r></w:hyperlink></w:p>"##,
+        &[("word/styles.xml", &styles)],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(
+        result.markdown,
+        "[Contents](#target)\n\n# Target\n\nMissing\n"
+    );
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_skipped_link")
+    );
+}
+
+#[test]
+fn rejects_ambiguous_or_unsafe_bookmark_targets() {
+    let bytes = docx(
+        r#"<w:p><w:hyperlink w:anchor="duplicate"><w:r><w:t>Label</w:t></w:r></w:hyperlink></w:p>
+        <w:p><w:bookmarkStart w:id="1" w:name="duplicate"/><w:r><w:t>One</w:t></w:r></w:p>
+        <w:p><w:bookmarkStart w:id="2" w:name="duplicate"/><w:r><w:t>Two</w:t></w:r></w:p>
+        <w:p><w:hyperlink w:anchor="bad&amp;name"><w:r><w:t>Unsafe</w:t></w:r></w:hyperlink>
+        <w:bookmarkStart w:id="3" w:name="bad&amp;name"/></w:p>"#,
+        &[],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert!(!result.markdown.contains("<a id="));
+    assert!(!result.markdown.contains("](#"));
+    assert!(result.markdown.contains("Label"));
+    assert!(result.markdown.contains("Unsafe"));
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_skipped_link")
+    );
+}
+
+#[test]
+fn expands_horizontal_and_vertical_merges_in_markdown() {
+    let bytes = docx(
+        r#"<w:tbl>
+          <w:tr><w:trPr><w:tblHeader/></w:trPr><w:tc><w:tcPr><w:vMerge w:val="restart"/></w:tcPr><w:p><w:r><w:t>Team &amp; &lt;script&gt; </w:t></w:r><w:hyperlink r:id="rId1"><w:r><w:t>Reference</w:t></w:r></w:hyperlink></w:p></w:tc>
+            <w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr><w:p><w:r><w:t>Results</w:t></w:r></w:p></w:tc></w:tr>
+          <w:tr><w:tc><w:tcPr><w:vMerge/></w:tcPr><w:p/></w:tc><w:tc><w:p><w:r><w:t>Q1</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Q2</w:t></w:r></w:p></w:tc></w:tr>
+        </w:tbl>"#,
+        &[(RELS, &links("https://example.invalid/docx"))],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(
+        result.markdown,
+        concat!(
+            "| Team &amp; &lt;script&gt; [Reference](https://example.invalid/docx) | Results | Results |\n",
+            "| --- | --- | --- |\n",
+            "| Team &amp; &lt;script&gt; [Reference](https://example.invalid/docx) | Q1 | Q2 |\n"
+        )
+    );
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_table_simplified")
+    );
+}
+
+#[test]
+fn warns_and_keeps_text_when_a_merge_continuation_contains_text() {
+    let bytes = docx(
+        r#"<w:tbl><w:tr><w:tc><w:tcPr><w:vMerge w:val="restart"/></w:tcPr><w:p><w:r><w:t>First</w:t></w:r></w:p></w:tc></w:tr>
+        <w:tr><w:tc><w:tcPr><w:vMerge/></w:tcPr><w:p><w:r><w:t>Also present</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"#,
+        &[],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert!(result.markdown.contains("First"));
+    assert!(result.markdown.contains("Also present"));
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_table_simplified")
+    );
+}
+
+#[test]
+fn converts_checkbox_symbols_in_inherited_bullet_styles() {
+    let styles = format!(
+        r#"<w:styles xmlns:w="{W}"><w:style w:type="paragraph" w:styleId="ListBullet"><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr></w:pPr></w:style></w:styles>"#
+    );
+    let numbering = format!(
+        r#"<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:numFmt w:val="bullet"/></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>"#
+    );
+    let bytes = docx(
+        r#"<w:p><w:pPr><w:pStyle w:val="ListBullet"/></w:pPr><w:r><w:t>☑ Отмечено</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="ListBullet"/></w:pPr><w:r><w:t>☐ Не отмечено</w:t></w:r></w:p>"#,
+        &[
+            ("word/styles.xml", &styles),
+            ("word/numbering.xml", &numbering),
+        ],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(result.markdown, "- [x] Отмечено\n- [ ] Не отмечено\n");
+}
+
+#[test]
+fn converts_checkbox_symbols_in_bullet_items_to_task_lists() {
+    let numbering = format!(
+        r#"<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0">
+        <w:lvl w:ilvl="0"><w:numFmt w:val="bullet"/></w:lvl>
+        <w:lvl w:ilvl="1"><w:numFmt w:val="bullet"/></w:lvl>
+        </w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>
+        <w:abstractNum w:abstractNumId="2"><w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl></w:abstractNum>
+        <w:num w:numId="2"><w:abstractNumId w:val="2"/></w:num></w:numbering>"#
+    );
+    let item = |id, level, text| {
+        format!(
+            r#"<w:p><w:pPr><w:numPr><w:numId w:val="{id}"/><w:ilvl w:val="{level}"/></w:numPr></w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>"#
+        )
+    };
+    let body = [
+        item(1, 0, "☑ Done"),
+        item(1, 1, "☐ Nested"),
+        item(1, 0, "☒ Checked"),
+        item(2, 0, "☑ Numbered"),
+    ]
+    .concat();
+    let bytes = docx(&body, &[("word/numbering.xml", &numbering)]);
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(
+        result.markdown,
+        "- [x] Done\n  - [ ] Nested\n- [x] Checked\n1. ☑ Numbered\n"
+    );
+    assert!(result.report.warnings.is_empty());
+}
+
+#[test]
+fn groups_consecutive_checkbox_paragraphs_without_changing_single_symbols() {
+    let bytes = docx(
+        r#"<w:p><w:r><w:t>☑ Done</w:t></w:r></w:p>
+        <w:p><w:r><w:t xml:space="preserve">☐ </w:t></w:r><w:r><w:t>Open</w:t></w:r></w:p>
+        <w:p><w:r><w:t>Separator</w:t></w:r></w:p>
+        <w:p><w:r><w:t>☑ Single</w:t></w:r></w:p>"#,
+        &[],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(
+        result.markdown,
+        "- [x] Done\n- [ ] Open\n\nSeparator\n\n☑ Single\n"
+    );
+}
+
+#[test]
+fn honours_word_list_restart_policies() {
+    for (restart, expected_last) in [("0", "      3. H"), ("1", "      1. H")] {
+        let numbering = format!(
+            r#"<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0">
+          <w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/></w:lvl>
+          <w:lvl w:ilvl="1"><w:numFmt w:val="decimal"/><w:lvlText w:val="%1.%2."/></w:lvl>
+          <w:lvl w:ilvl="2"><w:numFmt w:val="decimal"/><w:lvlText w:val="%1.%2.%3."/><w:lvlRestart w:val="{restart}"/></w:lvl>
+          </w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>"#
+        );
+        let paragraph = |level, text| {
+            format!(
+                r#"<w:p><w:pPr><w:numPr><w:ilvl w:val="{level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>"#
+            )
+        };
+        let body = [
+            (0, "A"),
+            (1, "B"),
+            (2, "C"),
+            (1, "D"),
+            (2, "E"),
+            (0, "F"),
+            (1, "G"),
+            (2, "H"),
+        ]
+        .into_iter()
+        .map(|(level, text)| paragraph(level, text))
+        .collect::<String>();
+        let bytes = docx(&body, &[("word/numbering.xml", &numbering)]);
+        let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+        assert!(result.markdown.contains("      2. E"), "{}", result.markdown);
+        assert!(result.markdown.contains(expected_last), "{}", result.markdown);
+        assert!(
+            result
+                .report
+                .warnings
+                .iter()
+                .any(|w| w.code == "docx_list_simplified")
+        );
+    }
+}
+
+#[test]
+fn composite_list_keeps_inline_links_notes_and_images_parseable() {
+    let numbering = format!(
+        r#"<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0">
+      <w:lvl w:ilvl="0"><w:start w:val="3"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/></w:lvl>
+      <w:lvl w:ilvl="1"><w:numFmt w:val="decimal"/><w:lvlText w:val="%1.%2."/></w:lvl>
+      <w:lvl w:ilvl="2"><w:numFmt w:val="bullet"/></w:lvl>
+      </w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>"#
+    );
+    let notes = format!(
+        r#"<w:footnotes xmlns:w="{W}"><w:footnote w:id="1"><w:p><w:r><w:t>Note</w:t></w:r></w:p></w:footnote></w:footnotes>"#
+    );
+    let body = format!(
+        r#"<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Parent</w:t></w:r></w:p>
+      <w:p><w:pPr><w:numPr><w:ilvl w:val="1"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Child</w:t></w:r>
+      <w:hyperlink r:id="rId1"><w:r><w:t>Link</w:t></w:r></w:hyperlink><w:r><w:footnoteReference w:id="1"/>{DRAWING}</w:r></w:p>
+      <w:p><w:pPr><w:numPr><w:ilvl w:val="2"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>☑ Task</w:t></w:r></w:p>"#
+    );
+    let bytes = image_fixture(
+        &body,
+        &format!(
+            r#"<Relationship Id="rImage" Type="{R}/image" Target="media/plot.png"/><Relationship Id="rId1" Type="{R}/hyperlink" Target="https://example.invalid/" TargetMode="External"/>"#
+        ),
+        Some(PNG),
+    );
+    let mut zip = ZipWriter::new_append(Cursor::new(bytes)).unwrap();
+    for (name, value) in [
+        ("word/numbering.xml", &numbering),
+        ("word/footnotes.xml", &notes),
+    ] {
+        zip.start_file(name, SimpleFileOptions::default()).unwrap();
+        zip.write_all(value.as_bytes()).unwrap();
+    }
+    let bytes = zip.finish().unwrap().into_inner();
+    let mut output = Vec::new();
+    let report =
+        convert_docx_to_with_images(bytes.as_slice(), Ocr::default(), &mut output, |_, image| {
+            let mut saved = Vec::new();
+            io::copy(image, &mut saved)?;
+            assert_eq!(saved, PNG);
+            Ok("images/plot.png".into())
+        })
+        .unwrap();
+    let markdown = String::from_utf8(output).unwrap();
+    let options =
+        pulldown_cmark::Options::ENABLE_FOOTNOTES | pulldown_cmark::Options::ENABLE_TASKLISTS;
+    let events: Vec<_> = pulldown_cmark::Parser::new_ext(&markdown, options).collect();
+    assert!(
+        events
+            .iter()
+            .any(|e| matches!(e, pulldown_cmark::Event::Start(pulldown_cmark::Tag::Strong)))
+    );
+    assert!(events.iter().any(|e| matches!(e, pulldown_cmark::Event::Start(pulldown_cmark::Tag::Link { dest_url, .. }) if dest_url.as_ref() == "https://example.invalid/")));
+    assert!(events.iter().any(|e| matches!(e, pulldown_cmark::Event::Start(pulldown_cmark::Tag::Image { dest_url, .. }) if dest_url.as_ref() == "images/plot.png")));
+    assert!(
+        events
+            .iter()
+            .any(|e| matches!(e, pulldown_cmark::Event::TaskListMarker(true)))
+    );
+    assert!(
+        events
+            .iter()
+            .any(|e| matches!(e, pulldown_cmark::Event::FootnoteReference(_)))
+    );
+    assert!(
+        report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_list_simplified")
+    );
+}
+
+#[test]
+fn simplifies_roman_and_alphabetic_labels_to_ordered_lists() {
+    let numbering = format!(
+        r#"<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0">
+      <w:lvl w:ilvl="0"><w:start w:val="4"/><w:numFmt w:val="upperRoman"/><w:lvlText w:val="%1)"/></w:lvl>
+      <w:lvl w:ilvl="1"><w:start w:val="27"/><w:numFmt w:val="lowerLetter"/><w:lvlText w:val="%1.%2)"/></w:lvl>
+      </w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>"#
+    );
+    let paragraph = |level, text| {
+        format!(
+            r#"<w:p><w:pPr><w:numPr><w:ilvl w:val="{level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>"#
+        )
+    };
+    let body = [
+        (0, "Parent"),
+        (1, "First"),
+        (1, "Second"),
+        (0, "Next"),
+        (1, "Reset"),
+    ]
+    .into_iter()
+    .map(|(level, text)| paragraph(level, text))
+    .collect::<String>();
+    let bytes = docx(&body, &[("word/numbering.xml", &numbering)]);
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(result.markdown, "4. Parent\n   27. First\n   28. Second\n5. Next\n   27. Reset\n");
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_list_simplified")
+    );
+}
+
+#[test]
+fn keeps_nested_lists_and_restarts_with_simplified_numbering() {
+    let numbering = format!(
+        r#"<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0">
+      <w:lvl w:ilvl="0"><w:start w:val="3"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1."/></w:lvl>
+      <w:lvl w:ilvl="1"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1.%2."/></w:lvl>
+      <w:lvl w:ilvl="2"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:lvlText w:val="%1.%2.%3."/></w:lvl>
+      </w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>"#
+    );
+    let paragraph = |level, text| {
+        format!(
+            r#"<w:p><w:pPr><w:numPr><w:ilvl w:val="{level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>"#
+        )
+    };
+    let body = [
+        (0, "Parent"),
+        (1, "First"),
+        (2, "Deep"),
+        (1, "Second"),
+        (0, "Next"),
+        (1, "Reset"),
+    ]
+    .into_iter()
+    .map(|(level, text)| paragraph(level, text))
+    .collect::<String>();
+    let bytes = docx(&body, &[("word/numbering.xml", &numbering)]);
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(result.markdown, "3. Parent\n   1. First\n      1. Deep\n   2. Second\n4. Next\n   1. Reset\n");
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_list_simplified")
+    );
+}
+
+#[test]
+fn preserves_nested_lists_and_restarts_children() {
+    let numbering = format!(
+        r#"<w:numbering xmlns:w="{W}">
+          <w:abstractNum w:abstractNumId="0">
+            <w:lvl w:ilvl="0"><w:numFmt w:val="bullet"/></w:lvl>
+            <w:lvl w:ilvl="1"><w:start w:val="3"/><w:numFmt w:val="decimal"/></w:lvl>
+          </w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>
+        </w:numbering>"#
+    );
+    let paragraph = |level, text| {
+        format!(
+            r#"<w:p><w:pPr><w:numPr><w:ilvl w:val="{level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>"#
+        )
+    };
+    let body = [(0, "First"), (1, "A"), (1, "B"), (0, "Second"), (1, "C")]
+        .into_iter()
+        .map(|(level, text)| paragraph(level, text))
+        .collect::<String>();
+    let bytes = docx(&body, &[("word/numbering.xml", &numbering)]);
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(
+        result.markdown,
+        "- First\n  3. A\n  4. B\n- Second\n  3. C\n"
+    );
+    assert!(result.report.warnings.is_empty());
+}
+
+#[test]
+fn applies_word_numbering_start_override() {
+    let numbering = format!(
+        r#"<w:numbering xmlns:w="{W}"><w:abstractNum w:abstractNumId="0">
+          <w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl>
+        </w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/>
+          <w:lvlOverride w:ilvl="0"><w:startOverride w:val="5"/></w:lvlOverride>
+        </w:num><w:num w:numId="2"><w:abstractNumId w:val="0"/></w:num></w:numbering>"#
+    );
+    let bytes = docx(
+        r#"<w:p><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Item</w:t></w:r></w:p>
+        <w:p><w:pPr><w:numPr><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Next</w:t></w:r></w:p>"#,
+        &[("word/numbering.xml", &numbering)],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(result.markdown, "5. Item\n6. Next\n");
+    assert!(result.report.warnings.is_empty());
+}
+
+#[test]
+fn table_heading_style_keeps_bold_outside_tables() {
+    let styles = format!(
+        r#"<w:styles xmlns:w="{W}"><w:style w:type="paragraph" w:styleId="TableHeading"><w:rPr><w:b/></w:rPr></w:style></w:styles>"#
+    );
+    let bytes = docx(
+        r#"<w:p><w:pPr><w:pStyle w:val="TableHeading"/></w:pPr><w:r><w:t>Caption</w:t></w:r></w:p>"#,
+        &[("word/styles.xml", &styles)],
+    );
+    let result = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
+    assert_eq!(result.markdown, "**Caption**\n");
 }
 
 #[test]
@@ -274,6 +723,34 @@ fn streams_each_png_once_and_keeps_its_document_positions() {
     let plain = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
     assert_eq!(plain.markdown, "Before  after.\n");
     assert!(plain.report.warnings.is_empty());
+}
+
+#[test]
+fn keeps_exported_images_when_a_merged_table_needs_fallback() {
+    let bytes = image_fixture(
+        &format!(
+            r#"<w:tbl><w:tr><w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr><w:p><w:r><w:t>Before </w:t>{DRAWING}<w:t> after</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"#
+        ),
+        &format!(r#"<Relationship Id="rImage" Type="{R}/image" Target="media/plot.png"/>"#),
+        Some(PNG),
+    );
+    let mut output = Vec::new();
+    let report =
+        convert_docx_to_with_images(bytes.as_slice(), Ocr::default(), &mut output, |_, image| {
+            let mut saved = Vec::new();
+            io::copy(image, &mut saved)?;
+            assert_eq!(saved, PNG);
+            Ok("images/plot.png".into())
+        })
+        .unwrap();
+    let markdown = String::from_utf8(output).unwrap();
+    assert!(markdown.contains("Before ![Plot \\[1\\]](images/plot.png) after"));
+    assert!(
+        report
+            .warnings
+            .iter()
+            .any(|w| w.code == "docx_table_simplified")
+    );
 }
 
 #[test]
@@ -412,7 +889,8 @@ fn preserves_word_run_indices_and_literal_dollars() {
         &[],
     );
     let doc = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
-    assert_eq!(doc.markdown, "A<sub>i</sub><sup>2</sup> costs \\$5.\n");
+    assert_eq!(doc.markdown, "Ai2 costs \\$5.\n");
+    assert!(doc.report.warnings.iter().any(|w| w.code == "docx_inline_format_simplified"));
 }
 
 #[test]
@@ -429,9 +907,9 @@ fn preserves_direct_bold_and_italic_runs_with_explicit_off_values() {
     let doc = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
     assert_eq!(
         doc.markdown,
-        "Before <strong>a\\*</strong><em>b</em><strong><em><sup>2</sup></em></strong> after.\n"
+        "Before a\\*b***2*** after.\n"
     );
-    assert!(doc.report.warnings.is_empty());
+    assert!(doc.report.warnings.iter().any(|w| w.code == "docx_inline_format_simplified"));
 }
 
 #[test]
@@ -470,9 +948,9 @@ fn inherits_emphasis_through_styles_and_applies_direct_overrides_last() {
     assert_eq!(
         doc.markdown,
         concat!(
-            "<em>Defaults</em>\n\n",
-            "<strong><em>Caption </em></strong><strong>term </strong><strong><em>base </em></strong>plain\n\n",
-            "| [<strong>Link</strong>](https://example.invalid/docx) |\n| --- |\n",
+            "*Defaults*\n\n",
+            "***Caption*** **term** ***base*** plain\n\n",
+            "| [**Link**](https://example.invalid/docx) |\n| --- |\n",
         )
     );
     assert!(doc.report.warnings.is_empty());
@@ -492,7 +970,7 @@ fn ignores_cyclic_styles_and_still_applies_direct_emphasis() {
         &[("word/styles.xml", &styles)],
     );
     let doc = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
-    assert_eq!(doc.markdown, "Plain\n\n<strong>Direct</strong>\n");
+    assert_eq!(doc.markdown, "Plain\n\n**Direct**\n");
     let [warning] = doc.report.warnings.as_slice() else {
         panic!("expected one style warning")
     };
@@ -681,7 +1159,7 @@ fn keeps_footnote_paragraphs_and_their_own_hyperlink_targets() {
         doc.markdown,
         concat!(
             "[Main](https://example.invalid/main)[^1]\n\n",
-            "[^1]: Note [<strong>source</strong>](https://example.invalid/note)\n    \n    Second paragraph.<br>Next line.\n"
+            "[^1]: Note [**source**](https://example.invalid/note)\n    \n    Second paragraph.  \n    Next line.\n"
         )
     );
     assert!(doc.report.warnings.is_empty());
@@ -767,7 +1245,7 @@ fn skips_only_the_tab_after_a_visible_footnote_marker() {
     let doc = convert(bytes.as_slice(), FileFormat::Docx, Ocr::default()).unwrap();
     assert_eq!(
         doc.markdown,
-        "Body[^1]\n\n[^1]: <strong>Bold note.</strong>\n    \n    &#9;Indented paragraph.\n"
+        "Body[^1]\n\n[^1]: **Bold note.**\n    \n    &#9;Indented paragraph.\n"
     );
     assert!(doc.report.warnings.is_empty());
 }
