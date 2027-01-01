@@ -21,6 +21,7 @@ mod input;
 mod markdown;
 mod ocr;
 mod odt;
+mod odt_anydoc;
 mod package;
 mod pdf;
 mod pptx;
@@ -37,6 +38,7 @@ pub use conversion::{
     iter_markdown,
 };
 pub use error::ConversionError;
+pub use odt_anydoc::{convert_odt_with_anydoc, convert_odt_with_anydoc_to_with_images};
 
 /// Input formats supported by x2md.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

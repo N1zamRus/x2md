@@ -33,6 +33,15 @@ def docx(body, **parts):
 
 
 class ConversionTests(unittest.TestCase):
+    def test_selects_anydoc_for_odt(self):
+        path = Path(__file__).resolve().parents[3] / "e2e/fixtures/odt/nested-lists/input.odt"
+        for source in (path, path.read_bytes(), BytesIO(path.read_bytes())):
+            with self.subTest(source=type(source).__name__):
+                result = x2md.convert_odt_with_anydoc(source)
+                self.assertEqual(result.report.source_format, FileFormat.Odt)
+                self.assertEqual(result.report.backends, ["anydoc"])
+                self.assertIn("городской прогулки", result.markdown)
+
     def test_formats_match_the_core_and_reach_its_handlers(self):
         self.assertCountEqual([fmt.value for fmt in FileFormat], x2md._native.SUPPORTED_FORMATS)
         for fmt in FileFormat:
@@ -196,6 +205,7 @@ class ConversionTests(unittest.TestCase):
         for fn, data, fmt in (
             (x2md.convert_docx_to_with_images, word, FileFormat.Docx),
             (x2md.convert_odt_to_with_images, writer, FileFormat.Odt),
+            (x2md.convert_odt_with_anydoc_to_with_images, writer, FileFormat.Odt),
         ):
             with self.subTest(fmt=fmt):
                 handles = []

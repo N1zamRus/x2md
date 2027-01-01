@@ -1,5 +1,5 @@
 [workspace]
-members = [".", "bindings/python"]
+members = [".", "bindings/python", "vendor/anydoc"]
 default-members = ["."]
 resolver = "3"
 
@@ -23,6 +23,7 @@ name = "e2e"
 path = "e2e/main.rs"
 
 [dependencies]
+anydoc = { path = "vendor/anydoc" }
 csv = "1.4"
 djvu-rs = "0.46.0"
 encoding_rs = "0.8.42"
@@ -35,6 +36,7 @@ mt-tex = "0.4"
 pdf_oxide = "0.3.78"
 percent-encoding = "2.3"
 png = "0.18"
+pulldown-cmark = { version = "0.13", default-features = false }
 quick-xml = "0.42"
 roxmltree = "0.21"
 tempfile = "3"
@@ -50,9 +52,6 @@ pdfium-render = { version = "0.9.6", default-features = false, features = ["pdfi
 cap-fs-ext = "4.0.3"
 cap-std = "4.0.3"
 thiserror = "2"
-
-[dev-dependencies]
-pulldown-cmark = { version = "0.13", default-features = false }
 
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies]
 wasm-bindgen-test = "0.3"

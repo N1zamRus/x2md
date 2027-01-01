@@ -210,6 +210,18 @@ fn convert(py: Python<'_>, args: RawJob) -> PyResult<(String, Report)> {
 }
 
 #[pyfunction]
+fn convert_odt_with_anydoc(py: Python<'_>, args: RawJob) -> PyResult<(String, Report)> {
+    let mut job = Job::new(py, args)?;
+    let doc = py
+        .detach(move || {
+            let (source, _, ocr) = job.args();
+            core::convert_odt_with_anydoc(source, ocr)
+        })
+        .map_err(|e| error(py, e))?;
+    Ok((doc.markdown, report(doc.report)))
+}
+
+#[pyfunction]
 fn convert_to(py: Python<'_>, args: RawJob, output: Py<PyAny>) -> PyResult<Report> {
     let mut job = Job::new(py, args)?;
     py.detach(move || {
@@ -221,11 +233,13 @@ fn convert_to(py: Python<'_>, args: RawJob, output: Py<PyAny>) -> PyResult<Repor
 }
 
 #[pyfunction]
+#[pyo3(signature = (args, output, callback, anydoc = false))]
 fn with_images(
     py: Python<'_>,
     args: RawJob,
     output: Py<PyAny>,
     callback: Py<PyAny>,
+    anydoc: bool,
 ) -> PyResult<Report> {
     let mut job = Job::new(py, args)?;
     py.detach(move || {
@@ -236,6 +250,9 @@ fn with_images(
         };
         match fmt {
             FileFormat::Docx => core::convert_docx_to_with_images(src, ocr, &mut output, save),
+            FileFormat::Odt if anydoc => {
+                core::convert_odt_with_anydoc_to_with_images(src, ocr, &mut output, save)
+            }
             FileFormat::Odt => core::convert_odt_to_with_images(src, ocr, &mut output, save),
             _ => Err(core::ConversionError::UnsupportedFormat(fmt)),
         }
@@ -336,6 +353,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     module.add("ConversionError", module.py().get_type::<ConversionError>())?;
     module.add_function(wrap_pyfunction!(convert, module)?)?;
+    module.add_function(wrap_pyfunction!(convert_odt_with_anydoc, module)?)?;
     module.add_function(wrap_pyfunction!(convert_to, module)?)?;
     module.add_function(wrap_pyfunction!(iter_markdown, module)?)?;
     module.add_function(wrap_pyfunction!(with_images, module)?)?;

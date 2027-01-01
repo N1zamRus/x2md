@@ -272,6 +272,29 @@ Use `convert_odt_to_with_images` to save embedded PNGs from `Pictures/` without
 re-encoding, with the same callback and limits as DOCX. The other conversion
 functions keep only image descriptions, when available.
 
+For a selectable AnyDoc backend, call `convert_odt_with_anydoc` instead of
+`convert`. AnyDoc extracts the text and structure; x2md converts checkbox
+symbols at the start of list items to Markdown task markers. The Rust API and
+the corresponding Python function accept paths, bytes, or readers. This is a
+separate backend: the existing ODT conversion APIs continue to use native x2md.
+To export embedded PNGs with AnyDoc, use
+`convert_odt_with_anydoc_to_with_images` with the same output and image callback
+contract as `convert_odt_to_with_images`. The Python binding has the same name.
+Each referenced PNG is saved once and linked at its position in the Markdown.
+Without a callback, embedded assets are omitted with an
+`odt_anydoc_assets_omitted` warning. Unsupported or oversized embedded images
+are also reported with that warning. External images are not downloaded.
+AnyDoc may emit HTML; this backend reports `odt_anydoc_html` when it does.
+AnyDoc's recoverable parser events are logged by that library and are not
+included in the conversion report. The selectable backend currently does not
+match the project's ODT e2e goldens.
+
+It caps input at 128 MiB and Markdown at 64 MiB. The patched AnyDoc 0.2.5
+renderer reuses the parsed document. Its MIT-licensed source is in
+`vendor/anydoc`; see `X2MD-PATCH.md`. The path dependency works from this
+repository. Publishing x2md to crates.io requires an upstream release or a
+separately published patched AnyDoc crate.
+
 ### Limits
 
 ODT returns one chunk. x2md checks the package type and text body, rejecting

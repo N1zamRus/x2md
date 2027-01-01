@@ -80,16 +80,40 @@ impl<'a, 'callback> Pngs<'a, 'callback> {
                 "{format} PNG data exceeds its declared ZIP size."
             )));
         }
-        if !relative_path(&path) {
-            return Err(output_error(
-                "The image callback must return a safe relative path.",
-            ));
-        }
-        let path = path.replace('%', "%25");
+        let path = image_path(path)?;
         self.total += size;
         self.exported.insert(part.into(), path.clone());
         Ok(Some(path))
     }
+}
+
+// Export an already parsed PNG using the same callback contract as ZIP images.
+pub(crate) fn export_png_bytes(
+    bytes: &[u8],
+    index: usize,
+    save: &mut SaveImage<'_>,
+) -> Result<Option<String>, ConversionError> {
+    if !bytes.starts_with(PNG) || bytes.len() as u64 > MAX_PNG_BYTES {
+        return Ok(None);
+    }
+    let mut reader = std::io::Cursor::new(bytes);
+    let path =
+        save(&format!("image-{index:03}.png"), &mut reader).map_err(ConversionError::Write)?;
+    if reader.position() != bytes.len() as u64 {
+        return Err(output_error(
+            "The image callback did not read all PNG bytes.",
+        ));
+    }
+    image_path(path).map(Some)
+}
+
+fn image_path(path: String) -> Result<String, ConversionError> {
+    if !relative_path(&path) {
+        return Err(output_error(
+            "The image callback must return a safe relative path.",
+        ));
+    }
+    Ok(path.replace('%', "%25"))
 }
 
 struct ImageReader<R> {

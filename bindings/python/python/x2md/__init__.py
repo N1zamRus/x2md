@@ -153,6 +153,12 @@ def convert(source: _Input, format: FileFormat, ocr: Ocr = Ocr()) -> MarkdownDoc
     return MarkdownDocument(markdown, _report(report))
 
 
+def convert_odt_with_anydoc(source: _Input, ocr: Ocr = Ocr()) -> MarkdownDocument:
+    """Convert ODT with the selectable AnyDoc backend."""
+    markdown, report = _native.convert_odt_with_anydoc(_args(source, FileFormat.Odt, ocr))
+    return MarkdownDocument(markdown, _report(report))
+
+
 def convert_to(source: _Input, format: FileFormat, ocr: Ocr, output: _Writer) -> ConversionReport:
     return _report(_native.convert_to(_args(source, format, ocr), output))
 
@@ -176,6 +182,12 @@ def convert_odt_to_with_images(
     return _report(_native.with_images(_args(source, FileFormat.Odt, ocr), output, save_image))
 
 
+def convert_odt_with_anydoc_to_with_images(
+    source: _Input, ocr: Ocr, output: _Writer, save_image: _SaveImage
+) -> ConversionReport:
+    return _report(_native.with_images(_args(source, FileFormat.Odt, ocr), output, save_image, True))
+
+
 __all__ = [
     "ConversionError",
     "ConversionReport",
@@ -191,6 +203,8 @@ __all__ = [
     "convert_docx_to_with_images",
     "convert_many",
     "convert_odt_to_with_images",
+    "convert_odt_with_anydoc",
+    "convert_odt_with_anydoc_to_with_images",
     "convert_to",
     "iter_markdown",
 ]

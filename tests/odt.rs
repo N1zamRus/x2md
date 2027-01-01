@@ -3,7 +3,7 @@ use std::io::{self, Cursor, Read, Write};
 use tempfile::NamedTempFile;
 use x2md::{
     ConversionError, FileFormat::Odt, Ocr, OcrMode, Source, convert, convert_odt_to_with_images,
-    convert_to,
+    convert_odt_with_anydoc, convert_to,
 };
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
@@ -51,6 +51,88 @@ fn odt(body: &str, automatic_styles: &str, parts: &[(&str, &[u8])]) -> Vec<u8> {
             .into_iter()
             .chain(parts.iter().copied()),
     )
+}
+
+#[test]
+fn anydoc_converts_checklists_for_every_source() {
+    let bytes = odt(
+        r#"<text:p>☑ Ordinary text</text:p><text:list><text:list-item><text:p>☑ Done</text:p></text:list-item><text:list-item><text:p>☐ Open</text:p></text:list-item></text:list>"#,
+        "",
+        &[],
+    );
+    let mut file = NamedTempFile::new().unwrap();
+    file.write_all(&bytes).unwrap();
+    let mut reader = bytes.as_slice();
+    for source in [
+        file.path().into(),
+        bytes.as_slice().into(),
+        Source::Reader(&mut reader),
+    ] {
+        let result = convert_odt_with_anydoc(source, Ocr::default()).unwrap();
+        assert!(result.markdown.contains("☑ Ordinary text"));
+        assert!(
+            result.markdown.contains("- [x] Done"),
+            "{}",
+            result.markdown
+        );
+        assert!(
+            result.markdown.contains("- [ ] Open"),
+            "{}",
+            result.markdown
+        );
+        assert_eq!(result.report.backends, ["anydoc"]);
+    }
+}
+
+#[test]
+fn anydoc_warns_when_embedded_images_are_not_exported() {
+    let bytes = odt(
+        r#"<text:p>Before <draw:frame><draw:image xlink:href="Pictures/pixel.png"/><svg:desc>Plot</svg:desc></draw:frame> after.</text:p>"#,
+        "",
+        &[("Pictures/pixel.png", PNG)],
+    );
+    let result = convert_odt_with_anydoc(bytes.as_slice(), Ocr::default()).unwrap();
+    let document = anydoc::to_document(&bytes, anydoc::Format::Odt).unwrap();
+    assert!(document.assets.iter().any(|asset| asset.bytes == PNG));
+    assert!(result.markdown.contains("Before"));
+    assert!(result.markdown.contains("after"));
+    assert!(!result.markdown.contains("!["));
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "odt_anydoc_assets_omitted")
+    );
+}
+
+#[test]
+fn anydoc_rejects_forced_ocr_and_wrong_input() {
+    let error = convert_odt_with_anydoc(
+        b"wrong".as_slice(),
+        Ocr {
+            mode: OcrMode::Force,
+            ..Ocr::default()
+        },
+    )
+    .unwrap_err();
+    assert!(matches!(error, ConversionError::UnsupportedOcrMode { .. }));
+    let error = convert_odt_with_anydoc(b"wrong".as_slice(), Ocr::default()).unwrap_err();
+    assert!(matches!(error, ConversionError::InvalidDocument(_)));
+}
+
+#[test]
+fn anydoc_reports_html_instead_of_hiding_it() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("e2e/fixtures/odt/combined/input.odt");
+    let result = convert_odt_with_anydoc(path, Ocr::default()).unwrap();
+    assert!(
+        result
+            .report
+            .warnings
+            .iter()
+            .any(|w| w.code == "odt_anydoc_html")
+    );
 }
 
 #[test]
@@ -380,4 +462,111 @@ fn bounds_the_total_xml_read_from_distinct_packaged_formulas() {
     let input = odt(&body, "", &parts);
     assert!(matches!(convert(input.as_slice(), Odt, Ocr::default()),
         Err(ConversionError::InvalidDocument(reason)) if reason.contains("formula XML exceeds 128 MiB")));
+}
+
+#[test]
+fn anydoc_exports_images_in_place_and_reuses_the_file() {
+    let bytes = odt(
+        r#"<text:p>Before <draw:frame><draw:image xlink:href="Pictures/p.png"/><svg:desc>Plot</svg:desc></draw:frame> after.</text:p>
+        <text:p>Again <draw:frame><draw:image xlink:href="Pictures/p.png"/><svg:desc>Plot</svg:desc></draw:frame>.</text:p>"#,
+        "",
+        &[("Pictures/p.png", PNG)],
+    );
+    let mut output = Vec::new();
+    let mut calls = 0;
+    let report = x2md::convert_odt_with_anydoc_to_with_images(
+        bytes.as_slice(),
+        Ocr::default(),
+        &mut output,
+        |name, reader| {
+            calls += 1;
+            assert_eq!(name, "image-001.png");
+            let mut image = Vec::new();
+            reader.read_to_end(&mut image)?;
+            assert_eq!(image, PNG);
+            Ok("images/p.png".into())
+        },
+    )
+    .unwrap();
+    let output = String::from_utf8(output).unwrap();
+    assert_eq!(calls, 1);
+    assert_eq!(output.matches("](images/p.png)").count(), 2, "{output}");
+    assert!(output.find("Before").unwrap() < output.find("](images/p.png)").unwrap());
+    assert!(output.find("](images/p.png)").unwrap() < output.find("after.").unwrap());
+    assert!(report.warnings.is_empty(), "{:?}", report.warnings);
+}
+
+#[test]
+fn anydoc_image_callback_errors_are_reported() {
+    let bytes = odt(
+        r#"<text:p><draw:frame><draw:image xlink:href="Pictures/p.png"/></draw:frame></text:p>"#,
+        "",
+        &[("Pictures/p.png", PNG)],
+    );
+    for read_all in [false, true] {
+        let error = x2md::convert_odt_with_anydoc_to_with_images(
+            bytes.as_slice(),
+            Ocr::default(),
+            &mut Vec::new(),
+            |_, reader| {
+                if read_all {
+                    io::copy(reader, &mut io::sink())?;
+                    Ok("../outside.png".into())
+                } else {
+                    Ok("images/p.png".into())
+                }
+            },
+        )
+        .unwrap_err();
+        assert!(matches!(error, ConversionError::Write(_)));
+    }
+}
+
+#[test]
+fn anydoc_exports_images_inside_lists_and_tables() {
+    let bytes = odt(
+        r#"<text:list><text:list-item><text:p>List <draw:frame><draw:image xlink:href="Pictures/p.png"/></draw:frame></text:p></text:list-item></text:list>
+        <table:table xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"><table:table-row><table:table-cell><text:p>Cell <draw:frame><draw:image xlink:href="Pictures/p.png"/></draw:frame></text:p></table:table-cell></table:table-row></table:table>"#,
+        "",
+        &[("Pictures/p.png", PNG)],
+    );
+    let mut output = Vec::new();
+    let mut calls = 0;
+    x2md::convert_odt_with_anydoc_to_with_images(
+        bytes.as_slice(),
+        Ocr::default(),
+        &mut output,
+        |_, reader| {
+            calls += 1;
+            io::copy(reader, &mut io::sink())?;
+            Ok("images/p.png".into())
+        },
+    )
+    .unwrap();
+    let output = String::from_utf8(output).unwrap();
+    assert_eq!(calls, 1);
+    assert_eq!(output.matches("](images/p.png)").count(), 2, "{output}");
+    assert!(output.contains("List") && output.contains("Cell"));
+}
+
+#[test]
+fn anydoc_warns_for_unsupported_embedded_images() {
+    let bytes = odt(
+        r#"<text:p><draw:frame><draw:image xlink:href="Pictures/p.jpg"/></draw:frame></text:p>"#,
+        "",
+        &[("Pictures/p.jpg", b"not a PNG")],
+    );
+    let report = x2md::convert_odt_with_anydoc_to_with_images(
+        bytes.as_slice(),
+        Ocr::default(),
+        &mut Vec::new(),
+        |_, _| panic!("unsupported image must not be exported"),
+    )
+    .unwrap();
+    assert!(
+        report
+            .warnings
+            .iter()
+            .any(|w| w.code == "odt_anydoc_assets_omitted")
+    );
 }
